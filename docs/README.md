@@ -1,5 +1,8 @@
 # docs
 
-Documentación del proyecto. Hoy tiene las [capturas](capturas/) que muestra el [README principal](../README.md).
+La documentación del proyecto:
 
-En [decisiones](decisiones/README.md) está el porqué de las decisiones importantes.
+- [Decisiones](decisiones/README.md): el porqué de las decisiones importantes.
+- [Capturas](capturas/README.md): cómo se veía el sitio original.
+
+[Volver al inicio](../README.md)
