@@ -24,7 +24,7 @@ Son capturas de esa época. [Ver las 12](docs/capturas/README.md).
 
 ## Hacia dónde va
 
-Ahora se está ordenando el repositorio, y el sitio original ya se puede ver en Docker. **Todo lo que sigue está planeado, no hecho:**
+El repositorio ya está ordenado y el sitio original se puede ver en Docker. **Todo lo que sigue está planeado, no hecho:**
 
 1. Documentar el sitio original.
 2. Rehacer el backend como un solo programa ordenado por módulos, con pruebas y una base de datos nueva.
@@ -68,7 +68,7 @@ Si solo querés el archivo compilado, con Docker no hace falta instalar Java ni 
 
 ```powershell
 cd legacy
-docker run --rm -v "${PWD}:/app" -w /app maven:3.9-eclipse-temurin-8 mvn package
+docker run --rm -v "${PWD}:/app" -w /app maven:3.9.16-eclipse-temurin-8 mvn package
 ```
 
 Este comando está comprobado en PowerShell. Con Java 8 y Maven instalados, alcanza con `mvn package` dentro de `legacy/`. El resultado es un archivo `.war` en `legacy/target/`.
