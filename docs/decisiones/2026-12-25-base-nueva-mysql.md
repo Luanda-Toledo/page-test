@@ -19,7 +19,7 @@ Qué hacer con la base:
 | Adaptar la vieja | Se conserva la tabla | Hay que deducir su esquema, y no guarda preguntas ni resultados |
 | Empezar de cero | Se diseña con reglas claras desde el principio | Si hubiera usuarios en una base vieja, no se pasan |
 
-Qué MySQL usar, según las [fechas de soporte](https://endoflife.date/mysql). LTS significa soporte largo. Tiene dos partes: el activo y, después, uno extendido de tres años. Para la edición gratuita, Oracle no promete por escrito los arreglos:
+Qué MySQL usar, según las [fechas de soporte](https://endoflife.date/mysql). LTS significa soporte largo. Tiene dos partes: [cinco años de soporte activo y tres de extendido](https://dev.mysql.com/doc/refman/9.7/en/mysql-releases.html). En la tabla, "final" es cuando termina el extendido:
 
 | Opción | A favor | En contra |
 |---|---|---|
