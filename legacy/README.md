@@ -2,7 +2,7 @@
 
 El sitio original, en Java con Servlets y JSP. Se retira cuando el nuevo haga todo lo que hace.
 
-Cómo compilarlo y qué variables necesita está en el [README principal](../README.md#compilar-el-sitio-original).
+Para verlo funcionando en tu máquina, con Docker, seguí [infra/legacy](../infra/legacy/README.md). Cómo compilarlo y qué variables necesita está en el [README principal](../README.md#compilar-el-sitio-original).
 
 ## Dónde está cada cosa
 
