@@ -26,3 +26,5 @@ Acá está el porqué de las decisiones importantes del proyecto: qué problema 
 2. Usá las mismas partes que las demás: problema, opciones, decisión, consecuencias y cuándo revisarla. Una página o menos.
 3. Dejala en `propuesta` y sumala al índice.
 4. Si una decisión cambia, no la borres: escribí una nueva y marcá la vieja como reemplazada, con el enlace.
+
+[Volver a docs](../README.md)
