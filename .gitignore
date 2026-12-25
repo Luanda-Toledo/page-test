@@ -17,7 +17,7 @@ npm-debug.log*
 .settings/
 .classpath
 .project
-nbproject/private/
+**/nbproject/private/
 nb-configuration.xml
 *~
 .DS_Store
