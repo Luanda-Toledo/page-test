@@ -6,7 +6,7 @@ Proyecto con Java (Servlet y JSP's), Bootstrap, HTML, CSS, JavaScript, MySQL.
 | Carpeta | Que hay |
 |---|---|
 | [`legacy/`](legacy/README.md) | El sitio actual, en Java con Servlets y JSP |
-| [`docs/`](docs/README.md) | Documentacion: hoy, las capturas |
+| [`docs/`](docs/README.md) | Documentacion: las capturas y las [decisiones](docs/decisiones/README.md) |
 | [`apps/`](apps/README.md) | Planeado: sitio y panel de administracion |
 | [`services/`](services/README.md) | Planeado: backend |
 | [`packages/`](packages/README.md) | Planeado: diseño, textos y tipos compartidos |

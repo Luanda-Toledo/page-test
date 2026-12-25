@@ -2,8 +2,9 @@
 
 - **Estado:** propuesta
 - **Fecha:** 2026-12-25
-- **Quién decidió:** Lu
-- **Tarea:** BASE-6
+- **Quién decidió:** la dueña del proyecto
+- **Tarea:** BASE-6, su código en el plan del proyecto
+- **Motivos:** propuesta; falta que la dueña del proyecto los confirme
 
 ## Problema
 
@@ -13,7 +14,7 @@ Las pantallas actuales son JSP: páginas que arma el servidor, con las preguntas
 
 | Opción | A favor | En contra |
 |---|---|---|
-| Seguir con JSP | Las pantallas ya existen | Spring Boot recomienda [evitarlas si se puede](https://docs.spring.io/spring-boot/reference/web/servlet.html), y no funcionan si el programa se empaqueta como un jar ejecutable |
+| Seguir con JSP | Las pantallas ya existen | Spring Boot recomienda [evitarlas si se puede](https://docs.spring.io/spring-boot/reference/web/servlet.html), y no funcionan si el programa se empaqueta como jar ejecutable: un solo archivo que trae el programa y su servidor |
 | React con JavaScript | No hay que aprender TypeScript | Muchos errores de tipos aparecen recién al usar la página |
 | React con TypeScript 7 | Es la versión más nueva | El analizador de código [typescript-eslint](https://typescript-eslint.io/users/dependency-versions/) todavía no la admite |
 | React con TypeScript 6.0.3 | La admite ese analizador | No es la última versión |

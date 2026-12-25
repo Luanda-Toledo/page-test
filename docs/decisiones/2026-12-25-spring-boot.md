@@ -2,8 +2,9 @@
 
 - **Estado:** propuesta
 - **Fecha:** 2026-12-25
-- **Quién decidió:** Lu
-- **Tarea:** BASE-6
+- **Quién decidió:** la dueña del proyecto
+- **Tarea:** BASE-6, su código en el plan del proyecto
+- **Motivos:** propuesta; falta que la dueña del proyecto los confirme
 
 ## Problema
 
@@ -24,7 +25,7 @@ Las fechas son las del soporte gratuito que [publica Spring](https://api.spring.
 
 Spring Boot 4.2.1. De las tres ramas, es la que tiene el soporte gratuito más largo, y [admite Java 25](2026-12-25-java.md). También trae [definidas las versiones de muchas librerías](https://docs.spring.io/spring-boot/appendix/dependency-versions/coordinates.html), como el conector de MySQL, en vez de tener que elegirlas una por una.
 
-Se empieza con un monolito dividido en módulos: un solo programa, con cada tema en su lugar. Los microservicios vienen después. Esa decisión se escribirá aparte, al definir los módulos (tarea MONO-1).
+Se empieza con un monolito dividido en módulos: un solo programa, con cada tema en su lugar. Los microservicios vienen después. Esa decisión se escribirá aparte, al definir los módulos (tarea MONO-1, la primera de la etapa del monolito).
 
 ## Consecuencias
 

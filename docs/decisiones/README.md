@@ -14,7 +14,7 @@ Acá está el porqué de las decisiones importantes del proyecto: qué problema 
 
 ## Cómo leerlas
 
-- **Propuesta:** la elección es de Lu, pero falta que confirme el texto y los motivos. **Aceptada:** Lu lo confirmó. **Reemplazada:** hay otra más nueva, con su enlace.
+- **Propuesta:** la elección es de la dueña del proyecto, pero falta que confirme el texto y los motivos. **Aceptada:** los confirmó, y se saca la línea "Motivos". **Reemplazada:** hay otra más nueva, con su enlace.
 - La fecha es la del registro.
 - El sistema nuevo todavía no existe. Lo que dice "planeado" no está hecho, y las versiones elegidas todavía no se probaron juntas.
 - Las tablas de opciones comparan alternativas que existían a esa fecha. No son el resultado de una prueba.
