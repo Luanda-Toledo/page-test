@@ -4,7 +4,7 @@ Una página para practicar programación e informática con cuestionarios y mate
 
 ## En qué estado está
 
-- **Sitio original (2019-2020):** su código está en [`legacy/`](legacy/README.md). Compila, pero todavía no se volvió a probar en funcionamiento.
+- **Sitio original (2019-2020):** su código está en [`legacy/`](legacy/README.md). Se puede [ver funcionando en tu máquina, con Docker](infra/legacy/README.md). Ahí se probaron el inicio, el registro, el inicio de sesión, que abran los 9 cuestionarios y completar el de CSS. Las fallas encontradas están en esa misma página.
 - **Versión nueva:** se está preparando y todavía no tiene código. Por ahora están la estructura de carpetas y las [decisiones técnicas](docs/decisiones/README.md).
 - **Demo:** todavía no hay una publicada.
 
@@ -24,9 +24,9 @@ Son capturas de esa época. [Ver las 12](docs/capturas/README.md).
 
 ## Hacia dónde va
 
-Ahora se está ordenando el repositorio. **Todo lo que sigue está planeado, no hecho:**
+Ahora se está ordenando el repositorio, y el sitio original ya se puede ver en Docker. **Todo lo que sigue está planeado, no hecho:**
 
-1. Documentar el sitio original y verlo funcionando en Docker.
+1. Documentar el sitio original.
 2. Rehacer el backend como un solo programa ordenado por módulos, con pruebas y una base de datos nueva.
 3. Definir una identidad visual nueva.
 4. Rehacer las pantallas y retirar el sitio original cuando la versión nueva haga todo lo que hace.
@@ -57,12 +57,14 @@ Todas las partes van a estar en [este mismo repositorio](docs/decisiones/2026-12
 | [`apps/`](apps/README.md) | Las pantallas: el sitio y el panel de administración | Planeado |
 | [`services/`](services/README.md) | El backend | Planeado |
 | [`packages/`](packages/README.md) | Diseño, textos y tipos compartidos | Planeado |
-| [`infra/`](infra/README.md) | Docker y configuración local | Planeado |
+| [`infra/`](infra/README.md) | Docker y configuración local | Levanta el sitio original; el resto, planeado |
 | [`.github/`](.github/pull_request_template.md) | La plantilla para proponer cambios | En uso |
 
 ## Compilar el sitio original
 
-Con Docker no hace falta instalar Java ni Maven. En Windows, desde PowerShell:
+Para verlo funcionando no hace falta este paso: seguí [infra/legacy](infra/legacy/README.md).
+
+Si solo querés el archivo compilado, con Docker no hace falta instalar Java ni Maven. En Windows, desde PowerShell:
 
 ```powershell
 cd legacy
@@ -71,10 +73,10 @@ docker run --rm -v "${PWD}:/app" -w /app maven:3.9-eclipse-temurin-8 mvn package
 
 Este comando está comprobado en PowerShell. Con Java 8 y Maven instalados, alcanza con `mvn package` dentro de `legacy/`. El resultado es un archivo `.war` en `legacy/target/`.
 
-**Todavía no está comprobado** que arranque ni que se conecte a una base. Para intentarlo hacen falta:
+**En otro servidor** no está probado. Hacen falta:
 
-- Un servidor Java donde instalar el `.war`. Según el código, tiene que admitir `javax.servlet` (Servlet 4, de Java EE 8). Tomcat 10 o posterior no sirve, porque usa `jakarta.servlet`.
-- Una base MySQL con la tabla `usuarios`. El repositorio no trae las instrucciones para crearla, y la página de inicio ya la consulta.
+- Un servidor Java que admita `javax.servlet` (Servlet 4, de Java EE 8). Tomcat 10 o posterior no sirve, porque usa `jakarta.servlet`. Tomcat 9 necesita el ajuste que está en el [`Dockerfile`](infra/legacy/Dockerfile).
+- Una base MySQL llamada `infotest` con la tabla `usuarios`, que se crea con [`01-esquema.sql`](infra/legacy/db/01-esquema.sql), deducido del código.
 - Tres variables de entorno, definidas en ese servidor:
 
 | Variable | Qué es |

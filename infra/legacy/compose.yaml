@@ -1,0 +1,51 @@
+# Levanta el sitio original (legacy/) con una base nueva. Solo para uso local.
+name: infotest-legacy
+
+services:
+  db:
+    image: mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
+    environment:
+      MYSQL_DATABASE: infotest
+      MYSQL_USER: infotest
+      MYSQL_PASSWORD: ${LEGACY_DB_PASSWORD:?falta en infra/legacy/.env, copialo de .env.example y completalo}
+      MYSQL_ROOT_PASSWORD: ${LEGACY_DB_ROOT_PASSWORD:?falta en infra/legacy/.env, copialo de .env.example y completalo}
+      MYSQL_ROOT_HOST: localhost
+    volumes:
+      - db-datos:/var/lib/mysql
+      # Se ejecutan en orden y solo cuando el volumen está vacío.
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Entra por red con el usuario de la aplicación: mientras se crea la base, MySQL no escucha ahí.
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -h127.0.0.1 -u\"$$MYSQL_USER\" -e 'SELECT 1 FROM infotest.usuarios LIMIT 1'"]
+      interval: 3s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
+    security_opt: ["no-new-privileges:true"]
+
+  app:
+    build:
+      context: ../../legacy
+      dockerfile: ../infra/legacy/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://db:3306/infotest
+      DB_USER: infotest
+      DB_PASSWORD: ${LEGACY_DB_PASSWORD:?falta en infra/legacy/.env, copialo de .env.example y completalo}
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      # index.jsp no consulta la base: dice que Tomcat responde, no que el login ande.
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8080/PaginaTest/index.jsp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 2s
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+
+volumes:
+  db-datos:
