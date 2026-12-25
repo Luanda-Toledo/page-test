@@ -6,11 +6,11 @@ Acá está el porqué de las decisiones importantes del proyecto: qué problema 
 
 | Fecha | Decisión | Estado |
 |---|---|---|
-| 2026-12-25 | [Java 25 para el backend nuevo](2026-12-25-java.md) | propuesta |
-| 2026-12-25 | [Spring Boot 4.2.1 como framework del backend](2026-12-25-spring-boot.md) | propuesta |
-| 2026-12-25 | [React con TypeScript 6.0.3 para las pantallas](2026-12-25-react-typescript.md) | propuesta |
-| 2026-12-25 | [Un solo repositorio para todo (monorepo)](2026-12-25-monorepo.md) | propuesta |
-| 2026-12-25 | [Base nueva, desde cero, con MySQL 9.7.4.1](2026-12-25-base-nueva-mysql.md) | propuesta |
+| 2026-12-25 | [Java 25 para el backend nuevo](2026-12-25-java.md) | aceptada |
+| 2026-12-25 | [Spring Boot 4.2.1 como framework del backend](2026-12-25-spring-boot.md) | aceptada |
+| 2026-12-25 | [React con TypeScript 6.0.3 para las pantallas](2026-12-25-react-typescript.md) | aceptada |
+| 2026-12-25 | [Un solo repositorio para todo (monorepo)](2026-12-25-monorepo.md) | aceptada |
+| 2026-12-25 | [Base nueva, desde cero, con MySQL 9.7.4.1](2026-12-25-base-nueva-mysql.md) | aceptada |
 
 ## Cómo leerlas
 

@@ -1,10 +1,9 @@
 # Base nueva, desde cero, con MySQL 9.7.4.1
 
-- **Estado:** propuesta
+- **Estado:** aceptada
 - **Fecha:** 2026-12-25
 - **Quién decidió:** la dueña del proyecto
 - **Tarea:** BASE-6, su código en el plan del proyecto
-- **Motivos:** propuesta; falta que la dueña del proyecto los confirme
 
 ## Problema
 

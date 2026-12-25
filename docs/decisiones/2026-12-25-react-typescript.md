@@ -1,10 +1,9 @@
 # React con TypeScript 6.0.3 para las pantallas
 
-- **Estado:** propuesta
+- **Estado:** aceptada
 - **Fecha:** 2026-12-25
 - **Quién decidió:** la dueña del proyecto
 - **Tarea:** BASE-6, su código en el plan del proyecto
-- **Motivos:** propuesta; falta que la dueña del proyecto los confirme
 
 ## Problema
 
