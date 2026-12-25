@@ -12,6 +12,8 @@ Proyecto con Java (Servlet y JSP's), Bootstrap, HTML, CSS, JavaScript, MySQL.
 | [`packages/`](packages/README.md) | Planeado: diseño, textos y tipos compartidos |
 | [`infra/`](infra/README.md) | Planeado: Docker y configuracion local |
 
+Antes de hacer un cambio, leé [como colaborar](CONTRIBUTING.md).
+
 ## Esta pagina contiene:
 
 - 9 tests, los cuales proporcionan la cantidad de fallos, aciertos, respuestas sin responder, puntuacion total y la nota final con porcentaje.
