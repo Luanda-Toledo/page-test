@@ -22,4 +22,4 @@ Tarea (código):
 - [ ] El PR resuelve una sola cosa
 - [ ] Si aplica: agregué o actualicé pruebas, o explico arriba por qué no
 - [ ] Si aplica: actualicé la documentación
-- [ ] Sin archivos `.env`, claves ni datos reales
+- [ ] Sin archivos `.env`, claves ni datos reales, tampoco en esta descripción ni en las salidas pegadas

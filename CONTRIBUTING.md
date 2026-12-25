@@ -12,6 +12,8 @@ Cada cambio responde a una tarea con un código, por ejemplo `BASE-4`. Los códi
 | Commit | `tipo(CÓDIGO): qué cambia` | `chore(BASE-4): agrega la plantilla de PR` |
 | Título del PR | `tipo(CÓDIGO): qué cambia` | `chore(BASE-4): agrega la plantilla de PR` |
 
+El commit de merge lo escribe GitHub y no sigue este formato: el código queda en el título del PR.
+
 ## Tipos
 
 - `feat`: agrega una funcionalidad.
@@ -24,6 +26,8 @@ Cada cambio responde a una tarea con un código, por ejemplo `BASE-4`. Los códi
 Si el cambio rompe algo que ya funcionaba, se agrega `!` antes de los dos puntos: `tipo(CÓDIGO)!: qué cambia`.
 
 ## Recorrido de un cambio
+
+Por ahora los cambios los hace la dueña del repo. Más adelante se va a explicar cómo aportan otras personas.
 
 1. Creá la rama desde `master` actualizado.
 2. Hacé el cambio. Un PR resuelve una sola cosa.
