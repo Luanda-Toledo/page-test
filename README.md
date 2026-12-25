@@ -1,6 +1,17 @@
 # page-test
 Proyecto con Java (Servlet y JSP's), Bootstrap, HTML, CSS, JavaScript, MySQL.
 
+## Carpetas
+
+| Carpeta | Que hay |
+|---|---|
+| [`legacy/`](legacy/README.md) | El sitio actual, en Java con Servlets y JSP |
+| [`docs/`](docs/README.md) | Documentacion: hoy, las capturas |
+| [`apps/`](apps/README.md) | Planeado: sitio y panel de administracion |
+| [`services/`](services/README.md) | Planeado: backend |
+| [`packages/`](packages/README.md) | Planeado: diseño, textos y tipos compartidos |
+| [`infra/`](infra/README.md) | Planeado: Docker y configuracion local |
+
 ## Esta pagina contiene:
 
 - 9 tests, los cuales proporcionan la cantidad de fallos, aciertos, respuestas sin responder, puntuacion total y la nota final con porcentaje.
@@ -53,5 +64,5 @@ Ademas, se espera seguir avanzando con el proyecto agregandole la funcionalidad 
 ![preg y resp 2](docs/capturas/72195449-1d4de300-33f1-11ea-9a7c-5a21ccf1026f.png)
 
 # Advertencia: 
-- La conexion con la base de datos no esta en el codigo: se lee de las variables de entorno `DB_URL`, `DB_USER` y `DB_PASSWORD`. Si falta alguna, la aplicacion avisa cual. En `.env.example` estan los nombres con valores de ejemplo; la aplicacion no lee ese archivo por su cuenta, asi que hay que definirlas en el servidor.
+- La conexion con la base de datos no esta en el codigo: se lee de las variables de entorno `DB_URL`, `DB_USER` y `DB_PASSWORD`. Si falta alguna, la aplicacion avisa cual. En `legacy/.env.example` estan los nombres con valores de ejemplo; la aplicacion no lee ese archivo por su cuenta, asi que hay que definirlas en el servidor.
 - Los datos de los "usuarios" son de ejemplo.
