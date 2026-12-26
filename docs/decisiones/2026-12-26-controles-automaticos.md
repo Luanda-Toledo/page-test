@@ -29,7 +29,7 @@ Hasta ahora cada control se corría a mano. Si alguien se olvidaba, un error pod
 - **Cualquier falla conocida de una librería frena**, sin importar la gravedad. Una excepción se escribe con motivo y vencimiento.
 - **`legacy/` avisa y no frena** en librerías y código. Frenar por algo que no se puede arreglar dejaría todo en rojo hasta retirarlo.
 - **Dependabot abre PR solo para la imagen de Java del backend**, una vez por semana y sin cambiar de versión mayor. Para lo demás no está activado: en `legacy/` podría proponer actualizar el conector, y con eso nadie podría iniciar sesión.
-- **Todo con versión fija:** las acciones por su commit y las imágenes por su `sha256`.
+- **Versiones fijas:** las acciones por su commit, las imágenes por su `sha256` y Node por su número. **Chrome no:** se usa el que trae la máquina de GitHub, y una versión nueva puede cambiar el resultado de las pruebas de diseño.
 
 ## Consecuencias
 

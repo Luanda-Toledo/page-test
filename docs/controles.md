@@ -1,6 +1,6 @@
 # Controles automáticos
 
-En cada PR, y en cada cambio que entra a `master`, GitHub corre los controles de [`controles.yml`](../.github/workflows/controles.yml). Si uno falla, el último, **Controles**, queda en rojo. Es el que hay que marcar como obligatorio en la configuración de GitHub: hasta que eso se haga, avisa pero no impide mergear.
+En cada PR hacia `master`, y en cada cambio que entra a `master`, GitHub corre los controles de [`controles.yml`](../.github/workflows/controles.yml). Si uno falla, el último, **Controles**, queda en rojo. Es el que hay que marcar como obligatorio en la configuración de GitHub: hasta que eso se haga, avisa pero no impide mergear.
 
 El porqué de cada herramienta está en [su decisión](decisiones/2026-12-26-controles-automaticos.md).
 
@@ -8,7 +8,7 @@ El porqué de cada herramienta está en [su decisión](decisiones/2026-12-26-con
 
 | Control | Falla si |
 |---|---|
-| Backend, pruebas y cobertura | No compila, una prueba falla o la cobertura baja de 80 % en líneas o en ramas |
+| Backend, pruebas y cobertura | No compila, una prueba falla, las pruebas o la cobertura no corrieron, o la cobertura baja de 80 % en líneas o en ramas |
 | Diseño, pruebas y cobertura | Falla algo de `npm run comprobar`: [la lista](../packages/diseno/README.md#controles) |
 | Datos iniciales | Las preguntas o los enlaces tienen un [error de forma](../services/contenido-inicial/README.md#comprobar-los-datos) |
 | Análisis de código | CodeQL encuentra un problema de seguridad en Java, JavaScript, TypeScript o estos mismos controles. Por ejemplo, una consulta a la base armada pegando texto (**inyección SQL**) |
@@ -16,7 +16,7 @@ El porqué de cada herramienta está en [su decisión](decisiones/2026-12-26-con
 | Claves expuestas | Un commit nuevo trae algo con forma de clave, aunque otro commit la haya borrado después |
 | **Controles** | Alguno de los anteriores falló, se canceló o no corrió |
 
-Corren todos siempre, sin mirar qué carpeta cambió.
+Corren todos siempre, sin mirar qué carpeta cambió. Un PR hacia otra rama no los corre. Si después lo cambiás a `master`, cerralo y volvelo a abrir para que corran. **Sin probar:** sale de la [documentación de GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request).
 
 **Cobertura** es qué parte del código recorren las pruebas. Una **rama** es cada camino de un `if`. La del backend no cuenta `InfotestApplication`, que solo arranca Spring. Como hoy no hay otra clase, el control pasa **sin medir nada**: empieza a exigir con la primera clase que se agregue. El mínimo está en `cobertura.minima`, en el [`pom.xml`](../services/monolito/pom.xml).
 
@@ -44,8 +44,10 @@ Con Docker abierto, desde la carpeta principal del repo, en PowerShell. No hace 
 **Backend.** El detalle de la cobertura queda en `services/monolito/target/site/jacoco/index.html`.
 
 ```powershell
-docker run --rm -v "${PWD}/services/monolito:/src" -w /src maven:3.9.16-eclipse-temurin-25 mvn -B -ntp verify
+docker run --rm -v "${PWD}/services/monolito:/src" -w /src maven:3.9.16-eclipse-temurin-25 mvn -B -ntp clean verify "-DfailIfNoTests=true" "-DskipTests=false" "-Dmaven.test.skip=false" "-Djacoco.skip=false"
 ```
+
+Al final tiene que decir `Tests run` con un número mayor que 0 y `All coverage checks have been met`. Si falta alguna de las dos, en GitHub falla aunque diga `BUILD SUCCESS`.
 
 **Diseño y datos.** Necesitan [Node](../packages/diseno/README.md#ver-el-catálogo), y el de diseño, también Chrome.
 
@@ -67,7 +69,7 @@ docker run --rm -v "${PWD}:/src:ro" -w /src ghcr.io/google/osv-scanner:v2.8.1 sc
 
 ```powershell
 git fetch origin
-docker run --rm -v "${PWD}:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --log-opts="-m origin/master..HEAD" --redact=100 --verbose
+docker run --rm -v "${PWD}:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --log-opts="-m --text origin/master..HEAD" --ignore-gitleaks-allow --redact=100 --verbose
 ```
 
 Fijate que `commits scanned` no diga 0 si tenés commits nuevos: si gitleaks no puede leerlos, igual termina diciendo que no encontró nada.
@@ -82,10 +84,18 @@ En el PR, abrí el control en rojo y leé el final del paso que falló.
 - **Cobertura:** agregá pruebas de lo que falta. Bajar el mínimo es una decisión, no un arreglo.
 - **Análisis de código:** el aviso dice el archivo, la línea y la regla. Buscá la regla en la [ayuda de CodeQL](https://codeql.github.com/codeql-query-help/). Si es una falsa alarma, descartarla en la web no alcanza: hay que [apagar la regla](https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options) con `query-filters`, y eso es una decisión.
 - **Librerías:** subí a la versión de la columna `FIXED VERSION`. Si todavía no hay arreglo, o no nos afecta, se puede aceptar por un tiempo en [`osv-scanner.toml`](../.github/osv-scanner.toml), con motivo y fecha de vencimiento. Puede fallar sin que hayas tocado nada: es que se publicó una falla nueva.
-- **Claves:** si es de verdad, **tratala como pública. Cambiala primero donde se usa**; borrarla del código no alcanza. Si es una falsa alarma, agregá el `Fingerprint` que muestra el control en un archivo `.gitleaksignore`, en la carpeta principal, con el motivo en un comentario.
+- **Claves:** si es de verdad, **tratala como pública. Cambiala primero donde se usa**; borrarla del código no alcanza. Si es una falsa alarma, agregá el `Fingerprint` que muestra el control en un archivo `.gitleaksignore`, en la carpeta principal, con el motivo en un comentario. Mientras ese archivo exista, el control muestra una advertencia. Un comentario `gitleaks:allow` o un `.gitleaks.toml` no lo apagan.
 - **Una descarga que falló:** usá **Re-run failed jobs**.
 
+## Qué mirar siempre a mano
+
+- **Cambios en `.github/`, `pom.xml`, `package.json` o `.gitleaksignore`.** Un PR puede cambiar sus propios controles, y corren como quedaron en ese PR. Por ejemplo, puede bajar un mínimo o sacar un control.
+- **Un control nuevo** se suma también a `needs`, en el job `controles`. Si no, puede fallar sin frenar nada.
+- **Un `package.json` nuevo** tiene que venir con su `package-lock.json`. Sin él, sus librerías no se revisan y nadie avisa.
+
 ## Qué no cubren
+
+- En un PR, CodeQL informa solo los avisos en las líneas que cambiaron. Los demás aparecen al correr en `master`.
 
 - CodeQL y gitleaks reconocen problemas y formas conocidas. Una contraseña corta y común, escrita en el código, puede pasar.
 - CodeQL no trae la forma nueva de Spring de consultar la base, `JdbcClient`. Se la enseñamos en [`jdbc-client.yml`](../.github/codeql/extensions/jdbc-client/models/jdbc-client.yml). Si se empieza a usar otra librería para consultar la base, hay que probar que la vea.

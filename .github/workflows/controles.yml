@@ -2,7 +2,9 @@
 name: Controles
 
 on:
+  # Solo hacia master: un control en verde contra otra rama no serviría para master.
   pull_request:
+    branches: [master]
   push:
     branches: [master]
 
@@ -35,7 +37,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: docker run --rm -v "$PWD/services/monolito:/src" -w /src "$MAVEN" mvn -B -ntp verify
+      - name: Compilar, probar y medir la cobertura
+        run: >-
+          docker run --rm -v "$PWD/services/monolito:/src" -w /src "$MAVEN"
+          mvn -B -ntp clean verify -DfailIfNoTests=true -DskipTests=false -Dmaven.test.skip=false -Djacoco.skip=false
+          | tee "$RUNNER_TEMP/maven.txt"
+      # El pom.xml puede saltear pruebas o cobertura y terminar en verde, aunque el comando diga lo contrario.
+      - name: Exigir que las pruebas y la cobertura hayan corrido
+        run: |
+          grep -E 'Tests run: [1-9][0-9]*, Failures: 0, Errors: 0, Skipped: [0-9]+$' "$RUNNER_TEMP/maven.txt" \
+            || { echo '::error::Las pruebas no corrieron o alguna falló.'; exit 1; }
+          grep -F 'All coverage checks have been met.' "$RUNNER_TEMP/maven.txt" \
+            || { echo '::error::La cobertura no se controló.'; exit 1; }
 
   diseno:
     name: Diseño, pruebas y cobertura
@@ -158,19 +171,26 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       # Mira cada commit nuevo: también encuentra una clave que se agregó y se borró después.
+      # El PR no puede apagarlo con un .gitleaks.toml, un comentario gitleaks:allow o un .gitattributes.
       - name: Buscar claves en los commits nuevos
         env:
           DESDE: ${{ github.event.pull_request.base.sha || github.event.before }}
           HASTA: ${{ github.event.pull_request.head.sha || github.sha }}
+          GITLEAKS_CONFIG_TOML: |
+            [extend]
+            useDefault = true
         run: |
           cantidad=$(git rev-list --count "$DESDE..$HASTA")
           echo "Commits a mirar: $cantidad"
-          docker run --rm -v "$PWD:/repo:ro" "$GITLEAKS" git /repo --log-opts="-m $DESDE..$HASTA" \
-            --redact=100 --verbose --no-banner --no-color 2>&1 | tee "$RUNNER_TEMP/gitleaks.txt"
+          docker run --rm -e GITLEAKS_CONFIG_TOML -v "$PWD:/repo:ro" "$GITLEAKS" git /repo \
+            --log-opts="-m --text $DESDE..$HASTA" --ignore-gitleaks-allow --redact=100 --verbose --no-banner --no-color 2>&1 | tee "$RUNNER_TEMP/gitleaks.txt"
           # Si git falla, gitleaks lo escribe pero termina en verde.
           if grep -q ' ERR ' "$RUNNER_TEMP/gitleaks.txt"; then
             echo '::error::gitleaks no pudo leer los commits.'
             exit 1
+          fi
+          if [ -e .gitleaksignore ]; then
+            echo '::warning file=.gitleaksignore::Hay avisos de claves descartados. Revisá que sean falsas alarmas.'
           fi
 
   # El único obligatorio para mergear. Lleva always(): sin eso, si otro falla, este se saltea y GitHub lo da por bueno.

@@ -21,6 +21,7 @@ El commit de merge lo escribe GitHub y no sigue este formato: el código queda e
 - `docs`: cambia solo documentación.
 - `test`: agrega o corrige pruebas.
 - `refactor`: reordena el código sin cambiar lo que hace.
+- `ci`: cambia los controles automáticos.
 - `chore`: mantenimiento y configuración.
 
 Si el cambio rompe algo que ya funcionaba, se agrega `!` antes de los dos puntos: `tipo(CÓDIGO)!: qué cambia`.
