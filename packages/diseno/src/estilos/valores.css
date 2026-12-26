@@ -1,0 +1,181 @@
+/* Generado con "npm run valores" desde valores/valores.json. No editar a mano. */
+:root {
+  --letra-titulo: 'Overpass Variable', 'Trebuchet MS', sans-serif;
+  --letra-texto: 'Overpass Variable', 'Trebuchet MS', sans-serif;
+  --letra-codigo: 'Overpass Mono Variable', Consolas, monospace;
+  --peso-texto: 400;
+  --peso-medio: 600;
+  --peso-fuerte: 700;
+  --peso-titulo: 800;
+  --tamano-chico: 0.9375rem;
+  --tamano-nota: 1rem;
+  --tamano-base: 1.125rem;
+  --tamano-destacado: 1.25rem;
+  --tamano-grande: 1.6875rem;
+  --tamano-titulo: clamp(1.5625rem, 1.3rem + 1.2vw, 2.125rem);
+  --tamano-portada: clamp(2.125rem, 1.5rem + 3vw, 3.75rem);
+  --interlinea-ajustada: 1;
+  --interlinea-junta: 1.15;
+  --interlinea-media: 1.25;
+  --interlinea-texto: 1.5;
+  --interlinea-codigo: 1.65;
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 12px;
+  --espacio-4: 16px;
+  --espacio-5: 24px;
+  --espacio-6: 32px;
+  --espacio-7: 48px;
+  --borde-fino: 1px;
+  --borde-foco: 3px;
+  --borde-medio: 4px;
+  --borde-grueso: 6px;
+  --borde-via: 12px;
+  --corte-chico: 14px;
+  --corte-grande: 22px;
+  --radio-parada: 50%;
+  --medida-toque: 44px;
+  --medida-contenido: 1200px;
+  --medida-dibujo: 640px;
+  --medida-lectura: 35em;
+  --duracion-corta: 120ms;
+  color-scheme: only light;
+  --color-fondo: #FAFCFF;
+  --color-superficie: #EBF0FA;
+  --color-texto: #101E39;
+  --color-texto2: #4D5B75;
+  --color-linea: #CBD5E5;
+  --color-borde: #6C7B96;
+  --color-principal: #11264D;
+  --color-sobre-principal: #F3F7FE;
+  --color-sobre-principal2: #BECBE2;
+  --color-via: #6D81A5;
+  --color-hecho: #6DE1E8;
+  --color-senal: #F9968F;
+  --color-sobre-senal: #2A0F0D;
+  --color-borde-senal: #CA5551;
+  --color-enlace: #037795;
+  --color-foco: #101E39;
+  --color-acierto: #0E421B;
+  --color-acierto-suave: #D9F6DC;
+  --color-error: #BB297A;
+  --color-error-suave: #FCE3ED;
+  --color-aviso: #7A5103;
+  --color-aviso-suave: #FFECCD;
+  --color-acierto-campo: #97ECA3;
+  --color-error-campo: #EE79B0;
+  --color-logo: #11264D;
+  --color-simbolo: #11264D;
+  --color-simbolo-i: #F3F7FE;
+  --color-simbolo-senal: #F9968F;
+  --color-simbolo-linea: #6DE1E8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+    color-scheme: dark;
+    --color-fondo: #0A1428;
+    --color-superficie: #15223B;
+    --color-texto: #EEF2F9;
+    --color-texto2: #A8B5CB;
+    --color-linea: #29354D;
+    --color-borde: #7384A2;
+    --color-principal: #0F2144;
+    --color-sobre-principal: #F3F7FE;
+    --color-sobre-principal2: #BECBE2;
+    --color-via: #6D81A5;
+    --color-hecho: #6DE1E8;
+    --color-senal: #F9968F;
+    --color-sobre-senal: #2A0F0D;
+    --color-borde-senal: #F9968F;
+    --color-enlace: #6DE1E8;
+    --color-foco: #EEF2F9;
+    --color-acierto: #97ECA3;
+    --color-acierto-suave: #1B301E;
+    --color-error: #EE79B0;
+    --color-error-suave: #401C2D;
+    --color-aviso: #F0C781;
+    --color-aviso-suave: #3B2B0D;
+    --color-acierto-campo: #97ECA3;
+    --color-error-campo: #EE79B0;
+    --color-logo: #F3F7FE;
+    --color-simbolo: #6DE1E8;
+    --color-simbolo-i: #11264D;
+    --color-simbolo-senal: #11264D;
+    --color-simbolo-linea: #11264D;
+  }
+}
+
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+  --color-fondo: #0A1428;
+  --color-superficie: #15223B;
+  --color-texto: #EEF2F9;
+  --color-texto2: #A8B5CB;
+  --color-linea: #29354D;
+  --color-borde: #7384A2;
+  --color-principal: #0F2144;
+  --color-sobre-principal: #F3F7FE;
+  --color-sobre-principal2: #BECBE2;
+  --color-via: #6D81A5;
+  --color-hecho: #6DE1E8;
+  --color-senal: #F9968F;
+  --color-sobre-senal: #2A0F0D;
+  --color-borde-senal: #F9968F;
+  --color-enlace: #6DE1E8;
+  --color-foco: #EEF2F9;
+  --color-acierto: #97ECA3;
+  --color-acierto-suave: #1B301E;
+  --color-error: #EE79B0;
+  --color-error-suave: #401C2D;
+  --color-aviso: #F0C781;
+  --color-aviso-suave: #3B2B0D;
+  --color-acierto-campo: #97ECA3;
+  --color-error-campo: #EE79B0;
+  --color-logo: #F3F7FE;
+  --color-simbolo: #6DE1E8;
+  --color-simbolo-i: #11264D;
+  --color-simbolo-senal: #11264D;
+  --color-simbolo-linea: #11264D;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duracion-corta: 0ms;
+  }
+}
+
+/* El triple :root le gana al tema elegido a mano. */
+@media (forced-colors: active) {
+  :root:root:root {
+    --color-fondo: Canvas;
+    --color-superficie: Canvas;
+    --color-texto: CanvasText;
+    --color-texto2: CanvasText;
+    --color-linea: GrayText;
+    --color-borde: GrayText;
+    --color-principal: Canvas;
+    --color-sobre-principal: CanvasText;
+    --color-sobre-principal2: CanvasText;
+    --color-via: GrayText;
+    --color-hecho: CanvasText;
+    --color-senal: Highlight;
+    --color-sobre-senal: HighlightText;
+    --color-borde-senal: CanvasText;
+    --color-enlace: CanvasText;
+    --color-foco: Highlight;
+    --color-acierto: CanvasText;
+    --color-acierto-suave: Canvas;
+    --color-error: CanvasText;
+    --color-error-suave: Canvas;
+    --color-aviso: CanvasText;
+    --color-aviso-suave: Canvas;
+    --color-acierto-campo: CanvasText;
+    --color-error-campo: CanvasText;
+    --color-logo: CanvasText;
+    --color-simbolo: CanvasText;
+    --color-simbolo-i: Canvas;
+    --color-simbolo-senal: Canvas;
+    --color-simbolo-linea: Canvas;
+  }
+}

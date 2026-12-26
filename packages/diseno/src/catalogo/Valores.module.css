@@ -1,0 +1,75 @@
+/* Solo para las páginas de valores del catálogo. */
+.pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-5);
+  max-width: var(--medida-contenido);
+  padding: var(--espacio-6) var(--espacio-5);
+}
+
+.pagina {
+  overflow-wrap: anywhere;
+}
+
+.pagina h1,
+.pagina h2 {
+  line-height: var(--interlinea-junta);
+}
+
+.pagina code {
+  font-family: var(--letra-codigo);
+  font-size: var(--tamano-chico);
+}
+
+.muestras {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--espacio-4);
+  margin-top: var(--espacio-4);
+  list-style: none;
+}
+
+.muestras li {
+  display: grid;
+}
+
+.muestra {
+  height: 64px;
+  border: var(--borde-fino) solid var(--color-borde);
+}
+
+.tabla {
+  overflow-x: auto;
+}
+
+.tabla table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+  padding: var(--espacio-2) var(--espacio-3) var(--espacio-2) 0;
+  border-bottom: var(--borde-fino) solid var(--color-linea);
+  text-align: left;
+}
+
+.lista,
+.lista dd {
+  margin: 0;
+}
+
+.lista div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--espacio-4);
+  align-items: center;
+  padding-block: var(--espacio-2);
+  border-bottom: var(--borde-fino) solid var(--color-linea);
+}
+
+.barra {
+  display: block;
+  height: var(--espacio-4);
+  background: var(--color-enlace);
+}

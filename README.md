@@ -5,7 +5,7 @@ Una página para practicar programación e informática con cuestionarios y mate
 ## En qué estado está
 
 - **Sitio original (2019-2020):** su código está en [`legacy/`](legacy/README.md). Se puede [ver funcionando en tu máquina, con Docker](infra/legacy/README.md). Ahí se probaron el inicio, el registro, el inicio de sesión, que abran los 9 cuestionarios y completar el de CSS. Las primeras fallas encontradas están en esa misma página. Las que aparecieron al documentarlo, en sus [flujos](docs/sitio-original/flujos.md), paso a paso.
-- **Versión nueva:** se está preparando y todavía no tiene código. Por ahora están la estructura de carpetas, las [decisiones técnicas](docs/decisiones/README.md) y las [preguntas y el material de estudio pasados a datos](services/contenido-inicial/README.md).
+- **Versión nueva:** se está preparando y todavía no se puede usar. Por ahora están el [diseño, con sus piezas y su catálogo](packages/diseno/README.md), la estructura de carpetas, las [decisiones técnicas](docs/decisiones/README.md) y las [preguntas y el material de estudio pasados a datos](services/contenido-inicial/README.md).
 - **Demo:** todavía no hay una publicada.
 
 ## Qué hace el sitio original
@@ -24,11 +24,11 @@ Son capturas de esa época. [Ver las 12](docs/capturas/README.md).
 
 ## Hacia dónde va
 
-El repositorio ya está ordenado y el sitio original se puede ver en Docker. **El punto 1 está hecho. Todo lo demás está planeado, no hecho:**
+El repositorio ya está ordenado y el sitio original se puede ver en Docker. **El punto 1 está hecho y el 3, empezado. Todo lo demás está planeado, no hecho:**
 
 1. Documentar el sitio original: sus [flujos](docs/sitio-original/flujos.md), su [base de datos](docs/sitio-original/base-de-datos.md) y sus [preguntas y material de estudio pasados a datos](services/contenido-inicial/README.md).
 2. Rehacer el backend como un solo programa ordenado por módulos, con pruebas y una base de datos nueva.
-3. Definir una identidad visual nueva.
+3. Definir una identidad visual nueva: están las [piezas y su catálogo](packages/diseno/README.md); faltan los avatares y el diseño de las pantallas.
 4. Rehacer las pantallas y retirar el sitio original cuando la versión nueva haga todo lo que hace.
 5. Sumar un panel para administrar preguntas y usuarios.
 6. Agregar rutas de estudio y repaso de lo que se falló.
@@ -40,10 +40,14 @@ El repositorio ya está ordenado y el sitio original se puede ver en Docker. **E
 
 **Sitio original:** Java 8, Servlets, JSP, JavaScript, Bootstrap 4, MySQL y Maven.
 
-**Versión nueva**, elegidas pero todavía sin usar. Cada enlace explica el porqué:
+**Versión nueva.** Cada enlace explica el porqué. En uso:
+
+- [React con TypeScript](docs/decisiones/2026-12-25-react-typescript.md) para las piezas y, más adelante, las pantallas.
+- [Storybook](docs/decisiones/2026-12-26-storybook.md) para el catálogo.
+
+Elegidas, todavía sin usar:
 
 - [Java 25](docs/decisiones/2026-12-25-java.md) y [Spring Boot](docs/decisiones/2026-12-25-spring-boot.md) para el backend.
-- [React con TypeScript](docs/decisiones/2026-12-25-react-typescript.md) para las pantallas.
 - [MySQL, con una base nueva](docs/decisiones/2026-12-25-base-nueva-mysql.md), dentro de Docker.
 
 Todas las partes van a estar en [este mismo repositorio](docs/decisiones/2026-12-25-monorepo.md).
@@ -56,7 +60,7 @@ Todas las partes van a estar en [este mismo repositorio](docs/decisiones/2026-12
 | [`docs/`](docs/README.md) | Las decisiones técnicas, la documentación del sitio original y las capturas | Con contenido |
 | [`apps/`](apps/README.md) | Las pantallas: el sitio y el panel de administración | Planeado |
 | [`services/`](services/README.md) | El backend | Con las preguntas y los enlaces en datos; el código, planeado |
-| [`packages/`](packages/README.md) | Diseño, textos y tipos compartidos | Planeado |
+| [`packages/`](packages/README.md) | Diseño, textos y tipos compartidos | El diseño; el resto, planeado |
 | [`infra/`](infra/README.md) | Docker y configuración local | Levanta el sitio original; el resto, planeado |
 | [`.github/`](.github/pull_request_template.md) | La plantilla para proponer cambios | En uso |
 

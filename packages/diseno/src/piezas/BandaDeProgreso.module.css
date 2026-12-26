@@ -1,0 +1,82 @@
+.banda {
+  padding-block: var(--espacio-7);
+}
+
+.titulo {
+  font: var(--peso-titulo) var(--tamano-titulo) / var(--interlinea-junta) var(--letra-titulo);
+}
+
+.nota {
+  margin-top: var(--espacio-1);
+  color: var(--color-texto2);
+  font-size: var(--tamano-nota);
+}
+
+.trayecto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--espacio-5) var(--espacio-7);
+  align-items: center;
+  margin-top: var(--espacio-5);
+}
+
+.riel {
+  --parada: 28px;
+  --separacion: 36px;
+
+  position: relative;
+  height: var(--borde-via);
+  width: calc(100% - var(--parada));
+  margin: var(--espacio-2) auto var(--espacio-5);
+  /* Lo pendiente es una línea fina del color de las paradas: llega a 3 de contraste y se distingue de lo hecho por el grosor. */
+  background: linear-gradient(var(--color-borde), var(--color-borde)) center / 100% var(--borde-medio) no-repeat;
+}
+
+/* Paradas: la salida, la llegada y, al final de lo hecho, dónde está ahora. */
+.riel::before,
+.riel::after,
+.hecho::after {
+  content: '';
+  position: absolute;
+  top: calc((var(--borde-via) - var(--parada)) / 2);
+  width: var(--parada);
+  height: var(--parada);
+  border: var(--espacio-2) solid var(--color-enlace);
+  border-radius: var(--radio-parada);
+  background: var(--color-fondo);
+}
+
+.riel::before {
+  z-index: 2;
+  left: calc(var(--parada) / -2);
+}
+
+.riel::after,
+.hecho::after {
+  right: calc(var(--parada) / -2);
+}
+
+.riel::after {
+  border-color: var(--color-borde);
+}
+
+.riel[data-completo]::after {
+  border-color: var(--color-enlace);
+}
+
+.hecho {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  background: var(--color-enlace);
+}
+
+.texto {
+  font-size: var(--tamano-destacado);
+}
+
+@media (max-width: 700px) {
+  .trayecto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

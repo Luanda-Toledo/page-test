@@ -1,0 +1,75 @@
+.marco {
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.marco:has(:focus-visible) {
+  outline: var(--borde-foco) solid var(--foco);
+  outline-offset: var(--borde-foco);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-4);
+  min-height: 58px;
+  padding: var(--espacio-2) var(--espacio-5);
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: var(--color-borde-senal);
+  color: var(--color-sobre-senal);
+  font: var(--peso-titulo) var(--tamano-base) / var(--interlinea-junta) var(--letra-texto);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:focus-visible {
+  outline: none;
+}
+
+/* El relleno va adentro del borde y sigue el mismo corte. */
+.boton::before {
+  content: '';
+  position: absolute;
+  inset: var(--borde-foco);
+  z-index: -1;
+  background: var(--color-senal);
+  clip-path: polygon(
+    var(--recorte) 0,
+    100% 0,
+    100% calc(100% - var(--recorte)),
+    calc(100% - var(--recorte)) 100%,
+    0 100%,
+    0 var(--recorte)
+  );
+}
+
+.boton svg {
+  flex: none;
+}
+
+.boton:hover:enabled,
+a.boton:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+.boton:disabled {
+  background: var(--color-borde);
+  color: var(--color-texto2);
+  cursor: not-allowed;
+}
+
+.boton:disabled::before {
+  background: var(--color-superficie);
+}
+
+@media (max-width: 700px) {
+  .marco,
+  .boton {
+    width: 100%;
+  }
+}

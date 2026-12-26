@@ -1,0 +1,19 @@
+.saltar {
+  position: absolute;
+  left: var(--espacio-2);
+  top: 0;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  min-height: var(--medida-toque);
+  padding-inline: var(--espacio-4);
+  background: var(--color-senal);
+  color: var(--color-sobre-senal);
+  transform: translateY(-100%);
+}
+
+.saltar:focus {
+  outline-color: var(--color-sobre-senal);
+  outline-offset: calc(-2 * var(--borde-foco));
+  transform: translateY(var(--espacio-2));
+}

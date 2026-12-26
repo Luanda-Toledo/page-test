@@ -1,0 +1,41 @@
+.completo,
+.simbolo {
+  display: block;
+  height: 46px;
+  width: auto;
+}
+
+.simbolo {
+  --logo-letras: var(--logo-simbolo-i);
+  --logo-senal: var(--logo-simbolo-senal);
+  --logo-linea: var(--logo-simbolo-linea);
+}
+
+.placa {
+  fill: var(--logo-simbolo);
+}
+
+.letras {
+  fill: var(--logo-letras);
+}
+
+.linea {
+  fill: var(--logo-linea);
+}
+
+.punto {
+  fill: none;
+  stroke: var(--logo-senal);
+}
+
+[data-un-color] {
+  --logo-letras: currentColor;
+  --logo-senal: currentColor;
+  --logo-linea: currentColor;
+}
+
+@media (max-width: 700px) {
+  .completo {
+    height: 40px;
+  }
+}

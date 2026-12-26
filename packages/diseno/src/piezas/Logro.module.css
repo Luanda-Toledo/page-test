@@ -1,0 +1,42 @@
+.logro {
+  padding-block: var(--espacio-6);
+}
+
+.dibujo {
+  display: block;
+  width: 100%;
+  max-width: var(--medida-dibujo);
+  height: auto;
+  margin-bottom: var(--espacio-4);
+}
+
+.linea {
+  stroke: var(--color-hecho);
+}
+
+.dibujo [data-marca='correcta'] {
+  fill: var(--color-acierto-campo);
+}
+
+.dibujo [data-marca='incorrecta'] {
+  fill: var(--color-principal);
+  stroke: var(--color-error-campo);
+}
+
+.placa {
+  fill: var(--color-senal);
+}
+
+.signo {
+  color: var(--color-sobre-senal);
+}
+
+.titulo {
+  font: var(--peso-titulo) var(--tamano-portada) / var(--interlinea-ajustada) var(--letra-titulo);
+  overflow-wrap: anywhere;
+}
+
+.texto {
+  margin-top: var(--espacio-3);
+  font-size: var(--tamano-destacado);
+}

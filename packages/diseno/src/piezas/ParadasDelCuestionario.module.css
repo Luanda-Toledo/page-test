@@ -1,0 +1,88 @@
+.tablero {
+  padding-block: var(--espacio-4) var(--espacio-5);
+}
+
+.donde {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--espacio-4);
+}
+
+.donde b {
+  font-weight: var(--peso-titulo);
+}
+
+/* Si no entran en un renglón siguen en el de abajo: el cuestionario más largo tiene 33. */
+.paradas {
+  --lugar: 34px;
+  --respondida: 24px;
+  --sin-responder: 14px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--lugar), 1fr));
+  margin-top: var(--espacio-2);
+  forced-color-adjust: none;
+}
+
+.lugar {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  position: relative;
+}
+
+.lugar::before {
+  content: '';
+  position: absolute;
+  inset: calc(50% - var(--borde-foco)) 0;
+  background: var(--color-via);
+}
+
+.parada {
+  position: relative;
+  width: var(--sin-responder);
+  height: var(--sin-responder);
+  border: var(--borde-foco) solid var(--color-via);
+  border-radius: var(--radio-parada);
+  background: var(--color-principal);
+  color: var(--color-principal);
+}
+
+[data-estado='correcta'] .parada,
+[data-estado='incorrecta'] .parada {
+  width: var(--respondida);
+  height: var(--respondida);
+  border: 0;
+}
+
+[data-estado='correcta'] .parada {
+  background: var(--color-acierto-campo);
+}
+
+[data-estado='incorrecta'] .parada {
+  background: var(--color-error-campo);
+}
+
+/* El anillo dice cuál es la pregunta actual; cómo salió lo dicen el signo y el color de adentro. */
+[data-actual] .parada {
+  box-shadow:
+    0 0 0 var(--borde-foco) var(--color-principal),
+    0 0 0 calc(2 * var(--borde-foco)) var(--color-senal);
+}
+
+.parada svg {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .paradas {
+    --lugar: 26px;
+    --respondida: 18px;
+    --sin-responder: 12px;
+  }
+
+  .lugar {
+    height: 36px;
+  }
+}

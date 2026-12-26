@@ -11,14 +11,15 @@ Acá está el porqué de las decisiones importantes del proyecto: qué problema 
 | 2026-12-25 | [React con TypeScript 6.0.3 para las pantallas](2026-12-25-react-typescript.md) | aceptada |
 | 2026-12-25 | [Un solo repositorio para todo (monorepo)](2026-12-25-monorepo.md) | aceptada |
 | 2026-12-25 | [Base nueva, desde cero, con MySQL 9.7.4.1](2026-12-25-base-nueva-mysql.md) | aceptada |
+| 2026-12-26 | [Storybook para el catálogo y un paquete propio para el diseño](2026-12-26-storybook.md) | propuesta |
 
 ## Cómo leerlas
 
 - **Propuesta:** la elección es de la dueña del proyecto, pero falta que confirme el texto y los motivos. **Aceptada:** los confirmó, y se saca la línea "Motivos". **Reemplazada:** hay otra más nueva, con su enlace.
 - La fecha es la del registro.
-- El sistema nuevo todavía no existe. Lo que dice "planeado" no está hecho, y las versiones elegidas todavía no se probaron juntas.
+- Del sistema nuevo existen las [preguntas y el material en datos](../../services/contenido-inicial/README.md) y el [paquete de diseño](../../packages/diseno/README.md), que ya usa React y la versión elegida de TypeScript. Lo que dice "planeado" no está hecho, y las versiones del backend todavía no se probaron juntas.
 - Las tablas de opciones comparan alternativas que existían a esa fecha. No son el resultado de una prueba.
-- Las versiones y fechas de soporte se consultaron el 2026-12-25 en las páginas enlazadas.
+- Las versiones y fechas de soporte se consultaron en la fecha de cada decisión, en las páginas enlazadas.
 
 ## Cómo agregar una
 

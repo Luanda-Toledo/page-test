@@ -1,0 +1,25 @@
+.bloque {
+  min-width: 0;
+}
+
+.codigo {
+  overflow-x: auto;
+  padding: var(--espacio-4) 0 var(--espacio-4) var(--espacio-4);
+  border-left: var(--borde-medio) solid var(--color-enlace);
+  font: var(--peso-texto) var(--tamano-nota) / var(--interlinea-codigo) var(--letra-codigo);
+}
+
+.codigo:focus-visible {
+  outline-offset: calc(-1 * var(--borde-foco));
+}
+
+.codigo code {
+  font: inherit;
+  font-variant-ligatures: none;
+}
+
+.leyenda {
+  margin-top: var(--espacio-3);
+  color: var(--color-texto2);
+  font-size: var(--tamano-nota);
+}
