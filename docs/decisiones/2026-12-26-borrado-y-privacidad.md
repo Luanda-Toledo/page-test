@@ -35,8 +35,8 @@ Las diez decisiones completas, con su porqué, están en [Módulos](../modulos.m
 ## Consecuencias
 
 - **Se gana:** la persona puede arrepentirse, sabe qué queda y elige qué pasa con sus mensajes.
-- **Se pierde:** el borrado no es inmediato. Contando las copias, puede tardar hasta 60 días.
-- **Riesgo aceptado:** con pocas personas, la administradora podría deducir de quién es un resultado que quedó. Ese detalle lo ve solo ella, y se avisa en la página de privacidad.
+- **Se pierde:** el borrado no es inmediato. Contando las copias, tarda unos 60 días, si no queda nada pendiente.
+- **Riesgo por confirmar:** con pocas personas, se podría deducir de quién es un resultado que quedó. Falta que la dueña del proyecto diga si lo acepta. Si lo acepta, se avisa en la página de privacidad.
 - **Hay que cuidar:** el remitente de un email se puede falsificar. Antes de borrar una consulta a pedido, hay que comprobar que lo pide su dueña. Cómo se hace se define en ADMIN-4.
 - **Hay que cambiar:** faltan [detalles por definir](../modulos.md#falta-definir), por ejemplo qué pasa con los textos libres y los duelos.
 
