@@ -2,23 +2,23 @@
   {
     "id": "css-01",
     "numero": 1,
-    "enunciado": "¿Que significa CSS?",
+    "enunciado": "¿Qué significa CSS?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Cascading Style Sheets (Hojas de estilo en cascadas)."
+        "texto": "Cascading Style Sheets (hojas de estilo en cascada)."
       },
       {
         "letra": "b",
-        "texto": "Color Style Sheets (Hojas de estilo de color)."
+        "texto": "Color Style Sheets (hojas de estilo de color)."
       },
       {
         "letra": "c",
-        "texto": "Code of Style Sheets (Codigo de hojas de estilo)."
+        "texto": "Code of Style Sheets (código de hojas de estilo)."
       },
       {
         "letra": "d",
-        "texto": "Cross-browser Style Sheets (Hojas de estilo Multi-navegador)."
+        "texto": "Cross-browser Style Sheets (hojas de estilo multinavegador)."
       }
     ],
     "correcta": "a"
@@ -26,23 +26,23 @@
   {
     "id": "css-02",
     "numero": 2,
-    "enunciado": "¿En que seccion de la pagina HTML podemos definir una hoja de estilo interna CSS?",
+    "enunciado": "¿En qué sección de la página HTML se coloca normalmente una hoja de estilo interna de CSS?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "En la seccion < footer >"
+        "texto": "En la sección <footer>."
       },
       {
         "letra": "b",
-        "texto": "En la seccion < head >"
+        "texto": "En la sección <head>."
       },
       {
         "letra": "c",
-        "texto": "En la seccion < body >"
+        "texto": "En la sección <body>."
       },
       {
         "letra": "d",
-        "texto": "Se pueden definir en cualquier seccion de la pagina."
+        "texto": "En cualquier sección de la página."
       }
     ],
     "correcta": "b"
@@ -50,23 +50,23 @@
   {
     "id": "css-03",
     "numero": 3,
-    "enunciado": "En HTML existe el atributo 'class'. En relacion con los estilos CSS. ¿Para que crees que sirve?",
+    "enunciado": "En HTML existe el atributo class. ¿Para qué sirve en relación con los estilos CSS?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "No tiene que ver con los estilos. Realmente se utiliza para clasificar el tipo de enlace (\"a\") que estamos definiendo: vinculo interno o a una pagina en nuestro mismo dominio o a un sitio web externo."
+        "texto": "No tiene que ver con los estilos: clasifica el tipo de enlace que se define, ya sea interno o a un sitio web externo."
       },
       {
         "letra": "b",
-        "texto": "Es especifico para indicar el color de la fuente que queremos aplicar, por ejemplo: < p class = \"red\" > < /p > representaria las letras en rojo de ese parrafo."
+        "texto": "Para indicar el color de la fuente. Por ejemplo, <p class=\"red\"></p> muestra en rojo las letras de ese párrafo."
       },
       {
         "letra": "c",
-        "texto": "Para aplicar unos estilos especificos (que se definen en una hoja CSS interna o externa) a los elementos que tenga la misma clase, es decir, el mismo valor en ese atributo."
+        "texto": "Para aplicar estilos, definidos en una hoja CSS interna o externa, a los elementos que tengan el mismo valor en ese atributo."
       },
       {
         "letra": "d",
-        "texto": "Para indicar la clase de estilo que vamos a aplicar al elemento/etiqueta HTML que lleva ese atributo: en linea, hoja interna o externa CSS."
+        "texto": "Para indicar el tipo de estilo que se aplica al elemento: en línea, de hoja interna o de hoja externa."
       }
     ],
     "correcta": "c"
@@ -74,11 +74,11 @@
   {
     "id": "css-04",
     "numero": 4,
-    "enunciado": "¿Que atributo nos sirve para definir estilos en linea?",
+    "enunciado": "¿Qué atributo de HTML sirve para definir estilos en línea?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "CSS"
+        "texto": "css"
       },
       {
         "letra": "b",
@@ -98,23 +98,23 @@
   {
     "id": "css-05",
     "numero": 5,
-    "enunciado": "¿Cual es la mejor manera de aplicar estilos a una pagina web?",
+    "enunciado": "¿Cuál es la manera recomendada de aplicar los mismos estilos a varias páginas de un sitio web?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Incluir los estilos en las etiquetas HTML para que se carguen y ejecuten antes."
+        "texto": "Escribirlos en el atributo style de cada etiqueta HTML."
       },
       {
         "letra": "b",
-        "texto": "Incluirlos en un fichero externo vinculado a ese fichero HTML."
+        "texto": "Escribirlos en un archivo CSS externo y vincularlo desde cada página."
       },
       {
         "letra": "c",
-        "texto": "Incluirlos en la seccion cabecera (\"head\") para agruparlos en un mismo sitio, en la misma pagina."
+        "texto": "Escribirlos en la sección <head> de cada página."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "b"
@@ -122,7 +122,7 @@
   {
     "id": "css-06",
     "numero": 6,
-    "enunciado": "En CSS, ¿Que valor define el margen derecho en la siguiente regla? {margin: 5px 10px 15px 20px}?",
+    "enunciado": "En CSS, ¿qué valor corresponde al margen derecho en la declaración margin: 5px 10px 15px 20px?",
     "opciones": [
       {
         "letra": "a",
@@ -146,11 +146,11 @@
   {
     "id": "css-07",
     "numero": 7,
-    "enunciado": "En CSS, para definir el espacio entre el borde de un elemento y su contenido se emplea la propiedad padding pero, ¿Se permiten valores negativos?",
+    "enunciado": "En CSS, la propiedad padding define el espacio entre el borde de un elemento y su contenido. ¿Admite valores negativos?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Si."
+        "texto": "Sí."
       },
       {
         "letra": "b",
@@ -162,7 +162,7 @@
   {
     "id": "css-08",
     "numero": 8,
-    "enunciado": "En CSS, a:hover y a:active son ejemplos de:",
+    "enunciado": "En CSS, :hover y :active son ejemplos de:",
     "opciones": [
       {
         "letra": "a",
@@ -178,7 +178,7 @@
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "b"
@@ -186,15 +186,15 @@
   {
     "id": "css-09",
     "numero": 9,
-    "enunciado": "¿Cual de las siguientes cosas no define CSS?",
+    "enunciado": "¿Cuál de estos aspectos de una página web no se define con CSS?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "La presentacion."
+        "texto": "La presentación."
       },
       {
         "letra": "b",
-        "texto": "El diseno."
+        "texto": "El diseño."
       },
       {
         "letra": "c",
@@ -210,7 +210,7 @@
   {
     "id": "css-10",
     "numero": 10,
-    "enunciado": "Los navegadores (Firefox, Chrome, Safari, etc) establecen valores CSS por defecto a las etiquetas HTML.",
+    "enunciado": "Los navegadores (Firefox, Chrome, Safari, etc.) aplican valores CSS por defecto a las etiquetas HTML.",
     "opciones": [
       {
         "letra": "a",

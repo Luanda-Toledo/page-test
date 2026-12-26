@@ -2,23 +2,23 @@
   {
     "id": "software-01",
     "numero": 1,
-    "enunciado": "¿Que es un Software?",
+    "enunciado": "¿Qué es el software?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Conjunto de programas y rutinas que permiten a la computadora realizar determinadas tareas."
+        "texto": "Un conjunto de programas y rutinas que permiten a la computadora realizar determinadas tareas."
       },
       {
         "letra": "b",
-        "texto": "Conjunto de elementos fisicos o materiales que constituyen una computadora o un sistema informatico."
+        "texto": "Un conjunto de elementos físicos o materiales que constituyen una computadora o un sistema informático."
       },
       {
         "letra": "c",
-        "texto": "Es un conjunto de computadoras para la comunicacion entre distintos dispositivos."
+        "texto": "Un conjunto de computadoras para la comunicación entre distintos dispositivos."
       },
       {
         "letra": "d",
-        "texto": "Es la union de computadoras que une varias redes locales aunque sus miembros no esten todos en una misma ubicacion fisica."
+        "texto": "Una unión de computadoras que enlaza varias redes locales, aunque sus miembros no estén todos en una misma ubicación física."
       }
     ],
     "correcta": "a"
@@ -26,19 +26,19 @@
   {
     "id": "software-02",
     "numero": 2,
-    "enunciado": "Algunos ejemplos del Software de aplicacion (Antivirus) son:",
+    "enunciado": "¿Cuáles de estos programas son antivirus?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Windows, Android, Mac-Os."
+        "texto": "Windows, Android y macOS."
       },
       {
         "letra": "b",
-        "texto": "Avg, Avira, Panda."
+        "texto": "AVG, Avira y Panda."
       },
       {
         "letra": "c",
-        "texto": "Google, Firefox, Internet explorer."
+        "texto": "Google Chrome, Firefox y Microsoft Edge."
       }
     ],
     "correcta": "b"
@@ -46,7 +46,7 @@
   {
     "id": "software-03",
     "numero": 3,
-    "enunciado": "En terminologia informatica el software de sistema, denominado tambien software de base, consiste en un software que sirve para controlar e interactuar con el sistema operativo, proporcionando control sobre el hardware y dando soporte a otros programas, en contraposicion del llamado software de aplicacion.",
+    "enunciado": "El software de sistema, también llamado software de base, controla el hardware y da soporte a otros programas, a diferencia del software de aplicación.",
     "opciones": [
       {
         "letra": "a",
@@ -62,19 +62,19 @@
   {
     "id": "software-04",
     "numero": 4,
-    "enunciado": "Algunos ejemplos del software de sistemas son:",
+    "enunciado": "Algunos ejemplos de software de sistema son:",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Windows, Android, Mac-Os."
+        "texto": "Windows, Android y macOS."
       },
       {
         "letra": "b",
-        "texto": "Avg, Avira, Panda."
+        "texto": "AVG, Avira y Panda."
       },
       {
         "letra": "c",
-        "texto": "Google, Firefox, Internet explorer."
+        "texto": "Google Chrome, Firefox y Microsoft Edge."
       }
     ],
     "correcta": "a"
@@ -82,7 +82,7 @@
   {
     "id": "software-05",
     "numero": 5,
-    "enunciado": "El software de aplicacion son los programas disenados para o por los usuarios con el fin de facilitar la realizacion de tareas especificas en la computadora, como pueden ser las aplicaciones ofimaticas.",
+    "enunciado": "El software de aplicación es el conjunto de programas diseñados para facilitar a los usuarios la realización de tareas específicas en la computadora, como las aplicaciones ofimáticas.",
     "opciones": [
       {
         "letra": "a",
@@ -98,19 +98,19 @@
   {
     "id": "software-06",
     "numero": 6,
-    "enunciado": "Al software se lo conoce tambien como:",
+    "enunciado": "El software también se conoce como:",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Puertos, perisfericos."
+        "texto": "Puertos y periféricos."
       },
       {
         "letra": "b",
-        "texto": "Windows, Android."
+        "texto": "Windows y Android."
       },
       {
         "letra": "c",
-        "texto": "Programas, aplicaciones."
+        "texto": "Programas y aplicaciones."
       }
     ],
     "correcta": "c"
@@ -118,19 +118,19 @@
   {
     "id": "software-07",
     "numero": 7,
-    "enunciado": "Algunos ejemplos del software de aplicacion (Navegadores) son:",
+    "enunciado": "¿Cuáles de estos programas son navegadores web?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Windows, Android, Mac-Os."
+        "texto": "Windows, Android y macOS."
       },
       {
         "letra": "b",
-        "texto": "Avg, Avira, Panda."
+        "texto": "AVG, Avira y Panda."
       },
       {
         "letra": "c",
-        "texto": "Google, Firefox, Internet explorer."
+        "texto": "Google Chrome, Firefox y Microsoft Edge."
       }
     ],
     "correcta": "c"
@@ -138,7 +138,7 @@
   {
     "id": "software-08",
     "numero": 8,
-    "enunciado": "Los tipos software de uso general, son las hojas electronicas de calculos, procesador de textos, gestor de graficos, administrador de base de datos y el gestor de comunicaciones.",
+    "enunciado": "Las hojas de cálculo, los procesadores de texto, los gestores de gráficos, los administradores de bases de datos y los gestores de comunicaciones son tipos de software de uso general.",
     "opciones": [
       {
         "letra": "a",
@@ -154,23 +154,23 @@
   {
     "id": "software-09",
     "numero": 9,
-    "enunciado": "¿A partir de cuando se considera que existe un tipo de software?",
+    "enunciado": "¿Qué criterio se usa para distinguir el software de sistema del software de aplicación?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "A partir de que tienen uso."
+        "texto": "El precio del programa."
       },
       {
         "letra": "b",
-        "texto": "A partir de que tienen aplicacion real para el usuario o sistema de computacion."
+        "texto": "El espacio que ocupa en el disco."
       },
       {
         "letra": "c",
-        "texto": "La respuesta a y b son correctas."
+        "texto": "La función que cumple."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "c"
@@ -178,23 +178,23 @@
   {
     "id": "software-10",
     "numero": 10,
-    "enunciado": "¿Que aplicaciones consumen mas recursos?",
+    "enunciado": "¿Cuál de estas tareas suele consumir más recursos de la computadora?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Creacion de un sitio web."
+        "texto": "Crear un sitio web sencillo."
       },
       {
         "letra": "b",
-        "texto": "Almacenamiento de expedientes y contabilidad de un Hospital."
+        "texto": "Registrar los expedientes y la contabilidad de un hospital."
       },
       {
         "letra": "c",
-        "texto": "Juegos de video usando la computadora."
+        "texto": "Jugar al solitario."
       },
       {
         "letra": "d",
-        "texto": "Diseno arquitectonico con la ayuda de un programa asistido por un computador (CAD)."
+        "texto": "Crear un modelo arquitectónico en 3D con un programa de diseño asistido por computadora (CAD)."
       }
     ],
     "correcta": "d"
