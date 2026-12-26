@@ -9,6 +9,8 @@ hs_err_pid*
 node_modules/
 dist/
 npm-debug.log*
+storybook-static/
+coverage/
 
 # IDE y sistema
 .idea/

@@ -1,0 +1,5 @@
+/* Entrada única: letras, valores y base. Las letras viajan con el paquete, no se piden a otro sitio. */
+@import '@fontsource-variable/overpass';
+@import '@fontsource-variable/overpass-mono';
+@import './valores.css';
+@import './base.css';

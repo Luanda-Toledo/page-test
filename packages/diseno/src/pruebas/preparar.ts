@@ -1,0 +1,1 @@
+import '../estilos/index.css';

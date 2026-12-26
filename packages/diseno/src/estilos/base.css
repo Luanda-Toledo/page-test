@@ -1,0 +1,89 @@
+:root {
+  --logo-letras: var(--color-logo);
+  --logo-senal: var(--color-borde-senal);
+  --logo-linea: var(--color-enlace);
+  --logo-simbolo: var(--color-simbolo);
+  --logo-simbolo-i: var(--color-simbolo-i);
+  --logo-simbolo-senal: var(--color-simbolo-senal);
+  --logo-simbolo-linea: var(--color-simbolo-linea);
+  --foco: var(--color-foco);
+  --recorte: var(--corte-chico);
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font: var(--peso-texto) var(--tamano-base) / var(--interlinea-texto) var(--letra-texto);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+pre,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: var(--borde-foco) solid var(--foco);
+  outline-offset: var(--borde-foco);
+}
+
+/* El campo azul de la marca. Cambia el foco y el logo para que se vean encima. */
+.campo {
+  --foco: var(--color-senal);
+  --logo-letras: var(--color-sobre-principal);
+  --logo-senal: var(--color-senal);
+  --logo-linea: var(--color-hecho);
+  --logo-simbolo: var(--color-hecho);
+  --logo-simbolo-i: var(--color-principal);
+  --logo-simbolo-senal: var(--color-principal);
+  --logo-simbolo-linea: var(--color-principal);
+
+  background: var(--color-principal);
+  color: var(--color-sobre-principal);
+}
+
+/* Ocupa todo el ancho, con el contenido centrado y margen a los costados. */
+.a-lo-ancho {
+  padding-inline: max(var(--espacio-5), (100% - var(--medida-contenido)) / 2);
+}
+
+/* Dos esquinas cortadas a 45 grados. */
+.recorte {
+  clip-path: polygon(
+    var(--recorte) 0,
+    100% 0,
+    100% calc(100% - var(--recorte)),
+    calc(100% - var(--recorte)) 100%,
+    0 100%,
+    0 var(--recorte)
+  );
+}
+
+/* Lo lee el lector de pantalla y no se ve. */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

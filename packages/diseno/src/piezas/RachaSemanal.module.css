@@ -1,0 +1,87 @@
+.racha {
+  padding-block: var(--espacio-6);
+}
+
+.titulo {
+  font: var(--peso-titulo) var(--tamano-titulo) / var(--interlinea-junta) var(--letra-titulo);
+}
+
+/* Si se agranda la letra y no entran, los días siguen en el renglón de abajo. */
+.dias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(2.6rem, 1fr));
+  row-gap: var(--espacio-4);
+  max-width: var(--medida-dibujo);
+  margin-top: var(--espacio-5);
+  list-style: none;
+}
+
+.dia {
+  --parada: 30px;
+
+  display: grid;
+  justify-items: center;
+  gap: var(--espacio-2);
+  position: relative;
+}
+
+/* La línea va en dos mitades por día, para que no se salga al cambiar de renglón. Cortada, salvo entre dos días practicados. */
+.dia:not(:first-child)::before,
+.dia:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 50%;
+  top: calc((var(--parada) - var(--borde-medio)) / 2);
+  border-top: var(--borde-medio) dashed var(--color-borde);
+}
+
+.dia:not(:last-child)::after {
+  left: 50%;
+}
+
+.dia[data-practicado] + [data-practicado]::before,
+.dia[data-practicado]:has(+ [data-practicado])::after {
+  top: calc((var(--parada) - var(--borde-via)) / 2);
+  border-top: var(--borde-via) solid var(--color-enlace);
+}
+
+.parada {
+  position: relative;
+  z-index: 1;
+  width: var(--parada);
+  height: var(--parada);
+  overflow: visible;
+  fill: none;
+  stroke-width: 4;
+}
+
+.parada circle {
+  fill: var(--color-fondo);
+  stroke: var(--color-borde);
+}
+
+.dia[data-practicado] circle {
+  fill: var(--color-enlace);
+  stroke: none;
+}
+
+.dia[data-practicado] path {
+  stroke: var(--color-fondo);
+}
+
+/* Hoy es siempre coral; si ya se practicó, lleva la tilde. */
+.dia[data-hoy] circle {
+  fill: var(--color-senal);
+  stroke: var(--color-sobre-senal);
+  stroke-width: 5;
+}
+
+.dia[data-hoy] path {
+  stroke: var(--color-sobre-senal);
+}
+
+.rotulo {
+  font-size: var(--tamano-chico);
+  font-weight: var(--peso-fuerte);
+}

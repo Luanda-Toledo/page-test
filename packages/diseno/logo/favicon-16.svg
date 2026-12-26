@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-labelledby="t">
+  <title id="t">Infotest</title>
+  <path fill="#11264D" d="M2 0h14v14l-2 2H0V2z"/>
+  <path fill="#F9968F" shape-rendering="crispEdges" d="M4 1h4v3H4z"/>
+  <path fill="#F3F7FE" shape-rendering="crispEdges" d="M4 5h4v5H4z"/>
+  <path fill="#6DE1E8" d="M4 11h4l1 1h7v3H8z"/>
+</svg>

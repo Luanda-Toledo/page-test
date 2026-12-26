@@ -1,0 +1,14 @@
+export { BandaDeProgreso, type BandaDeProgresoProps } from './piezas/BandaDeProgreso';
+export { BloqueDeCodigo, type BloqueDeCodigoProps } from './piezas/BloqueDeCodigo';
+export { Boton, type BotonProps } from './piezas/Boton';
+export { Cabecera, type CabeceraProps } from './piezas/Cabecera';
+export { Campo } from './piezas/Campo';
+export { CartelDeResultado, type CartelDeResultadoProps } from './piezas/CartelDeResultado';
+export { EnlaceDeSaltar, type EnlaceDeSaltarProps } from './piezas/EnlaceDeSaltar';
+export { LineaDeTema, type LineaDeTemaProps } from './piezas/LineaDeTema';
+export { Logo, type LogoProps } from './piezas/Logo';
+export { Logro, type LogroProps } from './piezas/Logro';
+export { OpcionesDeRespuesta, type Opcion, type OpcionesDeRespuestaProps } from './piezas/OpcionesDeRespuesta';
+export { ParadasDelCuestionario, type EstadoDeParada, type ParadasDelCuestionarioProps } from './piezas/ParadasDelCuestionario';
+export { RachaSemanal, type DiaDeRacha, type RachaSemanalProps } from './piezas/RachaSemanal';
+export { type Tema } from './piezas/signos';

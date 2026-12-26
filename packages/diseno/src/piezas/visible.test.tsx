@@ -1,0 +1,151 @@
+import type { ReactElement } from 'react';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import { render } from 'vitest-browser-react';
+import { corregidas, es } from '../catalogo/textos';
+import { contraste, diferencia, foto, pixelesDe } from '../pruebas/pantalla';
+import { BandaDeProgreso } from './BandaDeProgreso';
+import { BloqueDeCodigo } from './BloqueDeCodigo';
+import { Boton } from './Boton';
+import { Cabecera } from './Cabecera';
+import { Campo } from './Campo';
+import { EnlaceDeSaltar } from './EnlaceDeSaltar';
+import { LineaDeTema } from './LineaDeTema';
+import { Logo } from './Logo';
+import { Logro } from './Logro';
+import { OpcionesDeRespuesta } from './OpcionesDeRespuesta';
+import { ParadasDelCuestionario } from './ParadasDelCuestionario';
+import { RachaSemanal } from './RachaSemanal';
+
+// Corre tres veces: normal, y con los colores forzados de Windows en claro y en oscuro.
+const FORZADOS = matchMedia('(forced-colors: active)').matches;
+const TEMAS = FORZADOS ? (['sistema'] as const) : (['claro', 'oscuro'] as const);
+
+const opciones = (elegida: string | null, corregida = false) => (
+  <OpcionesDeRespuesta leyenda="x" opciones={corregida ? corregidas(es, 'a', elegida) : es.opciones} elegida={elegida} deshabilitadas={corregida} />
+);
+const enviando = <OpcionesDeRespuesta leyenda="x" opciones={es.opciones} elegida="b" deshabilitadas />;
+const paradas = (actual: number) => (
+  <ParadasDelCuestionario tema="CSS" posicion="x" descripcion="x" paradas={['correcta', 'incorrecta', 'pendiente', 'pendiente']} actual={actual} />
+);
+const linea = (estado: 'sin-empezar' | 'en-curso' | 'completo') => (
+  <Campo><LineaDeTema href="/" tema="css" nombre="CSS" cantidad="10" avance="x" estado={estado} /></Campo>
+);
+const racha = (
+  <RachaSemanal titulo="x" texto="x" dias={[
+    { rotulo: 'L', descripcion: 'lunes: practicaste', practicado: true },
+    { rotulo: 'M', descripcion: 'martes: sin práctica', practicado: false },
+    { rotulo: 'Hoy', descripcion: 'miércoles, hoy: practicaste', practicado: true, hoy: true },
+  ]} />
+);
+const banda = <BandaDeProgreso titulo="x" hechas={3} total={10} texto="x" />;
+const logro = <Logro tema="css" titulo="x" texto="x" marcas={['correcta', 'incorrecta']} />;
+
+/** Qué parte, en qué pieza, y cuántos píxeles tiene que poner como mínimo. */
+const PARTES: [string, ReactElement, string, number][] = [
+  ['tilde de la opción correcta', opciones('b', true), '[data-estado="correcta"] [data-parte="signo"]', 25],
+  ['cruz de la opción incorrecta', opciones('b', true), '[data-estado="incorrecta"] [data-parte="signo"]', 25],
+  ['desvío', opciones('b', true), '[data-parte="desvio"]', 100],
+  ['parada de una opción sin elegir', opciones(null), 'input', 100],
+  ['parada elegida mientras se envía', enviando, 'input:checked', 100],
+  ['parada sin elegir mientras se envía', enviando, 'input:not(:checked)', 100],
+  ['tilde de la parada', paradas(3), '[data-estado="correcta"] [data-parte="signo"]', 25],
+  ['cruz de la parada', paradas(3), '[data-estado="incorrecta"] [data-parte="signo"]', 25],
+  ['parada pendiente', paradas(3), '[data-estado="pendiente"] > span', 20],
+  ['línea sin empezar', linea('sin-empezar'), '[data-parte="parada"]', 100],
+  ['punto de la línea en curso', linea('en-curso'), '[data-parte="signo"]', 25],
+  ['tilde de la línea completa', linea('completo'), '[data-parte="signo"]', 25],
+  ['signo del tema', linea('completo'), '[data-parte="parada"] + svg', 50],
+  ['día practicado', racha, '[data-parte="tilde"]', 25],
+  ['día sin práctica', racha, 'li:nth-child(2) svg', 50],
+  ['tilde de hoy', racha, 'li:nth-child(3) [data-parte="tilde"]', 25],
+  ['tramo hecho', banda, '[data-parte="hecho"]', 200],
+  ['riel pendiente', banda, '[data-parte="riel"]', 500],
+  ['acierto del logro', logro, '[data-marca="correcta"]', 70],
+  ['error del logro', logro, '[data-marca="incorrecta"]', 40],
+  ['signo del distintivo', logro, '[data-parte="distintivo"] + g', 50],
+  ['flecha del botón', <Boton key="b" flecha="derecha">x</Boton>, 'button svg', 50],
+  ['logo', <Logo key="l" />, '[data-parte="letras"]', 500],
+  ['logo en el campo', <Campo key="c"><Logo /></Campo>, '[data-parte="letras"]', 500],
+  ['la i del símbolo', <Logo key="s" variante="simbolo" />, '[data-parte="i"]', 50],
+];
+
+/** Todo lo que recibe el foco. */
+const INTERACTIVAS: [string, ReactElement][] = [
+  ['botón', <Boton key="1">Responder</Boton>],
+  ['botón en el campo', <Campo key="2"><div style={{ padding: 'var(--espacio-5)' }}><Boton href="/">Seguir</Boton></div></Campo>],
+  ['enlace de saltar', <EnlaceDeSaltar key="3" href="#x">Saltar</EnlaceDeSaltar>],
+  ['cabecera', <Cabecera key="4" {...es.cabecera} />],
+  ['línea de tema', linea('en-curso')],
+  ['opciones', opciones(null)],
+  ['bloque de código', <BloqueDeCodigo key="5" codigo="x" etiqueta="x" />],
+];
+
+// Algunas piezas cambian por debajo de 700 px: se mide de los dos lados.
+describe.each(TEMAS.flatMap((tema) => [800, 360].map((ancho) => [tema, ancho] as const)))('en %s, a %i px', (tema, ancho) => {
+  beforeEach(async () => {
+    await page.viewport(ancho, 500);
+    if (tema !== 'sistema') document.documentElement.dataset.tema = tema;
+  });
+  afterEach(() => { delete document.documentElement.dataset.tema; });
+
+  it.each(PARTES)('se ve: %s', async (_, pieza, selector, minimo) => {
+    const { container } = await render(pieza);
+    const parte = container.querySelector(selector);
+    expect(parte).not.toBeNull();
+    expect(await pixelesDe(parte!)).toBeGreaterThanOrEqual(minimo);
+  });
+
+  it('la opción elegida no se ve como las demás', async () => {
+    const { container, rerender } = await render(opciones(null));
+    const centro = container.querySelectorAll('input')[1]!.getBoundingClientRect();
+    const libre = await foto();
+    await rerender(opciones('b'));
+    const elegida = await foto();
+    expect(diferencia(libre, elegida)).toBeGreaterThanOrEqual(100);
+    // Además del tamaño, cambia el centro: se distingue sin tener otra al lado para comparar.
+    const x = (centro.left + centro.right) / 2, y = (centro.top + centro.bottom) / 2;
+    expect(diferencia(libre, elegida, { left: x - 4, right: x + 4, top: y - 4, bottom: y + 4 })).toBeGreaterThanOrEqual(30);
+  });
+
+  it('se ve la línea que une las opciones', async () => {
+    const { container } = await render(opciones(null));
+    const { left, right, bottom } = container.querySelector('label')!.getBoundingClientRect();
+    const pantalla = await foto();
+    // Entre dos renglones, sobre la línea y en un lugar vacío a la derecha.
+    const y = Math.round(bottom);
+    expect(contraste(pantalla.color(Math.round(left) + 22, y), pantalla.color(Math.round(right) - 4, y))).toBeGreaterThanOrEqual(3);
+  });
+
+  it('la parada actual no se ve como las demás', async () => {
+    const { rerender } = await render(paradas(2));
+    const antes = await foto();
+    await rerender(paradas(3));
+    expect(diferencia(antes, await foto())).toBeGreaterThanOrEqual(100);
+  });
+
+  it('en el logro, acierto y error no se ven iguales', async () => {
+    const { rerender } = await render(<Logro tema="css" titulo="x" texto="x" marcas={['correcta']} />);
+    const acierto = await foto();
+    await rerender(<Logro tema="css" titulo="x" texto="x" marcas={['incorrecta']} />);
+    expect(diferencia(acierto, await foto())).toBeGreaterThanOrEqual(50);
+  });
+
+  it.each(INTERACTIVAS)('se ve el foco: %s', async (_, pieza) => {
+    // Un borde alrededor, para que entre el contorno, y algo antes desde donde llegar con Tab.
+    const { container } = await render(<><button type="button">antes</button><div data-zona style={{ padding: 'var(--espacio-5)' }}>{pieza}</div></>);
+    const zona = container.querySelector('[data-zona]')!;
+    const cantidad = zona.querySelector('input') ? 1 : zona.querySelectorAll('a, button, [tabindex]').length;
+    await userEvent.click(page.getByRole('button', { name: 'antes' }));
+    for (let i = 0; i < cantidad; i++) {
+      await userEvent.tab();
+      const conFoco = document.activeElement as HTMLElement;
+      expect(zona.contains(conFoco)).toBe(true);
+      const enfocado = await foto();
+      conFoco.blur();
+      const sinFoco = await foto();
+      expect(diferencia(enfocado, sinFoco, zona.getBoundingClientRect()), conFoco.outerHTML.slice(0, 80)).toBeGreaterThanOrEqual(200);
+      conFoco.focus();
+    }
+  });
+});

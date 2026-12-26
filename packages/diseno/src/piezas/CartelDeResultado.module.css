@@ -1,0 +1,24 @@
+.cartel {
+  --recorte: var(--corte-grande);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+  padding: var(--espacio-6);
+  background: var(--color-superficie);
+}
+
+.titulo {
+  font: var(--peso-titulo) var(--tamano-titulo) / var(--interlinea-junta) var(--letra-titulo);
+  text-wrap: balance;
+}
+
+.cartel > p {
+  max-width: var(--medida-lectura);
+}
+
+@media (max-width: 700px) {
+  .cartel {
+    padding: var(--espacio-5);
+  }
+}
