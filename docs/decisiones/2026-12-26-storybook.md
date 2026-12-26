@@ -1,9 +1,8 @@
 # Storybook para el catálogo y un paquete propio para el diseño
 
-- **Estado:** propuesta
+- **Estado:** aceptada
 - **Fecha:** 2026-12-26
 - **Quién decidió:** la dueña del proyecto eligió piezas en React con Storybook, en `packages/`
-- **Motivos:** falta que confirme el texto
 - **Tarea:** MARCA-2, su código en el plan del proyecto
 
 ## Problema

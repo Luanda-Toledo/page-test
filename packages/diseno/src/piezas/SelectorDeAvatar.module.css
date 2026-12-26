@@ -1,0 +1,103 @@
+.selector {
+  min-width: 0;
+  border: 0;
+}
+
+.leyenda {
+  padding: 0;
+  margin-bottom: var(--espacio-3);
+  font: var(--peso-titulo) var(--tamano-grande) / var(--interlinea-junta) var(--letra-titulo);
+}
+
+.fichas {
+  display: grid;
+  /* Seis por renglón como máximo. El mínimo va en rem: con la letra más grande entran menos. */
+  grid-template-columns: repeat(auto-fill, minmax(max(6.5rem, (100% - 5 * var(--espacio-2)) / 6), 1fr));
+  gap: var(--espacio-2);
+}
+
+.ficha {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--espacio-2);
+  min-width: 0;
+  min-height: var(--medida-toque);
+  padding: var(--espacio-4) var(--espacio-2) var(--espacio-3);
+  font-size: var(--tamano-chico);
+  font-weight: var(--peso-medio);
+  line-height: var(--interlinea-junta);
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* El borde va encima y no ocupa lugar: al elegir no se mueve nada. */
+.ficha::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--borde-fino) solid var(--color-borde);
+  pointer-events: none;
+}
+
+.ficha:hover:not(:has(:disabled)) {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+.ficha:has(:checked) {
+  background: var(--color-superficie);
+  font-weight: var(--peso-titulo);
+}
+
+.ficha:has(:checked)::after {
+  border: var(--borde-grueso) solid var(--color-enlace);
+}
+
+.ficha:has(:disabled) {
+  color: var(--color-texto2);
+  cursor: default;
+}
+
+/* Deshabilitado se nota sin el color: borde cortado y dibujos apagados, menos el elegido. */
+.ficha:has(:disabled)::after {
+  border-style: dashed;
+}
+
+.ficha:has(:disabled:not(:checked)) svg {
+  opacity: 0.4;
+}
+
+.ficha:has(:focus-visible) {
+  outline: var(--borde-foco) solid var(--foco);
+  outline-offset: var(--borde-foco);
+  /* Por encima de las vecinas, para que no tapen el contorno. */
+  z-index: 1;
+}
+
+/* El radio ocupa toda la ficha y no se ve: lo que se ve es la ficha. */
+.radio {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  outline: none;
+  cursor: inherit;
+}
+
+.tilde {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 26px;
+  height: 26px;
+  background: var(--color-enlace);
+  color: var(--color-fondo);
+}
+
+.tilde svg {
+  display: block;
+}

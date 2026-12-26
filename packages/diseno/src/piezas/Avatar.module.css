@@ -1,0 +1,33 @@
+.avatar {
+  display: block;
+  flex: none;
+}
+
+.fondo {
+  fill: var(--color-principal);
+  stroke: var(--color-via);
+}
+
+.punto {
+  stroke: var(--color-principal);
+}
+
+.placa {
+  color: var(--color-principal);
+}
+
+.turquesa {
+  color: var(--color-hecho);
+}
+
+.coral {
+  color: var(--color-senal);
+}
+
+.lila {
+  color: var(--color-lila);
+}
+
+.blanco {
+  color: var(--color-sobre-principal);
+}
