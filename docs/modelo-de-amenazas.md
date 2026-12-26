@@ -163,7 +163,7 @@ Al escribir este documento, ninguna tarea pedía esto. El 2026-12-26 la dueña d
 | F1 | Rechazar contraseñas de menos de 15 caracteres o de una lista de prohibidas (D1) | Alta / alta | MONO-5 |
 | F2 | Impedir que otro sitio haga que tu navegador mande un pedido con tu cookie (*CSRF*): no apagar la protección de Spring Security, y usar `SameSite`, que limita cuándo viaja la cookie | Alta / media | MONO-5 |
 | F3 | Que la cuenta administradora se cree fuera de la web y use siempre un segundo paso (D6), con una aplicación de códigos y códigos de respaldo (D9) | Alta / media | ADMIN-1 |
-| F4 | Volver a pedir la contraseña o un código para cambiar el email, descargar los datos o borrar la cuenta, y avisar al email anterior | Alta / media | MONO-12 |
+| F4 | Volver a pedir la contraseña o un código para cambiar el email, descargar los datos o borrar la cuenta, y avisar al email anterior. Para cambiar o quitar el segundo paso, pedir un código de ese paso o uno de respaldo, y avisar por email a la persona | Alta / media | MONO-12, ADMIN-1, COMU-7 |
 | F5 | HTTPS, la conexión cifrada, y reglas que limiten qué corre en la página (*CSP*) | Alta / media | WEB-1, FINAL-6 |
 | F6 | Una edad mínima para las conversaciones. Conviene consultarlo con alguien que sepa de leyes | Alta / media | WEB-10, COMU-8 |
 | F7 | Que una cuenta sin verificar venza, para que nadie deje ocupado un email ajeno | Media / alta | MONO-4, MONO-7 |
@@ -230,7 +230,7 @@ La **nube** son servidores y servicios que se alquilan a otra empresa. Esa empre
 | Claves en un gestor de secretos, un lugar cifrado hecho para guardarlas | 16 | Las claves no quedan en archivos sueltos, y se ve quién las usó | No escribirlas en el código ni en los logs, y cambiar la que se escape |
 | Copias cifradas y con vencimiento | 21 | Una copia robada no se lee sin su clave, y las viejas se borran solas | Repetir los borrados después de restaurar, y probar que la copia sirve |
 | Registro de accesos y alertas | F8 | Avisa cuando pasa algo raro. No lo frena | Decidir qué se avisa, y tener escritos los pasos a seguir |
-| Tope de gasto | Sección 5: muchísimos pedidos | Limita la cuenta a pagar si un ataque hace crecer el uso | Comprobar si el tope corta o solo avisa. Si corta, el sitio también se detiene |
+| Tope de gasto | Sección 5: muchísimos pedidos | Avisa o corta, según el proveedor, si un ataque hace crecer el gasto | Comprobar si el tope corta o solo avisa. Si corta, el sitio también se detiene |
 
 **Cuánto cubre:** ayuda con 9 de las 26 amenazas de la sección 3, 2 de las 12 cosas F de la sección 4 y 2 de los 6 riesgos de la sección 5. En todas resuelve una parte, no el problema entero.
 
