@@ -1,0 +1,218 @@
+[
+  {
+    "id": "hardware-01",
+    "numero": 1,
+    "enunciado": "Existen dos tipos de programas atendiendo al proceso de instalacion:",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Freeware e instalables."
+      },
+      {
+        "letra": "b",
+        "texto": "Portables e instalables."
+      },
+      {
+        "letra": "c",
+        "texto": "Portables y de pago."
+      },
+      {
+        "letra": "d",
+        "texto": "Todos se clasifican por igual."
+      }
+    ],
+    "correcta": "b"
+  },
+  {
+    "id": "hardware-02",
+    "numero": 2,
+    "enunciado": "¿Que componente se coloca en el socket (zocalo principal) de la placa base?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Chipset."
+      },
+      {
+        "letra": "b",
+        "texto": "Memoria."
+      },
+      {
+        "letra": "c",
+        "texto": "Procesador."
+      },
+      {
+        "letra": "d",
+        "texto": "Fuente de alimentacion."
+      }
+    ],
+    "correcta": "c"
+  },
+  {
+    "id": "hardware-03",
+    "numero": 3,
+    "enunciado": "El circuito impreso al que se conectan el resto de los componentes del ordenador, se denomina:",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Matriz de conexion."
+      },
+      {
+        "letra": "b",
+        "texto": "Ranura de espansion."
+      },
+      {
+        "letra": "c",
+        "texto": "Placa base."
+      },
+      {
+        "letra": "d",
+        "texto": "Placa de enlaces."
+      }
+    ],
+    "correcta": "c"
+  },
+  {
+    "id": "hardware-04",
+    "numero": 4,
+    "enunciado": "El ordenador se puede definir como una maquina compuesta de elementos fisicos (hardware), en su mayoria de origen electrico-electronico, capaz de realizar una gran variedad de trabajos a gran velocidad y gran precision.",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Verdadero."
+      },
+      {
+        "letra": "b",
+        "texto": "Falso."
+      }
+    ],
+    "correcta": "a"
+  },
+  {
+    "id": "hardware-05",
+    "numero": 5,
+    "enunciado": "Marca de los siguientes componentes de un ordenador los que se consideran unidades de almacenamiento.",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Tarjeta grafica."
+      },
+      {
+        "letra": "b",
+        "texto": "Disco duro y unidad de red."
+      },
+      {
+        "letra": "c",
+        "texto": "Chipset."
+      }
+    ],
+    "correcta": "b"
+  },
+  {
+    "id": "hardware-06",
+    "numero": 6,
+    "enunciado": "Las carpetas comprimidas ______ se identifican por el icono de tres libros de colores atados con cinturon.",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "arj"
+      },
+      {
+        "letra": "b",
+        "texto": "zip"
+      },
+      {
+        "letra": "c",
+        "texto": "rar"
+      },
+      {
+        "letra": "d",
+        "texto": "Iharc"
+      }
+    ],
+    "correcta": "c"
+  },
+  {
+    "id": "hardware-07",
+    "numero": 7,
+    "enunciado": "Con las carpetas comprimidas conseguimos siempre una nueva carpeta que ocupa mucho menos espacio que la original.",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Depende del tipo de archivo que contenga."
+      },
+      {
+        "letra": "b",
+        "texto": "No, nunca conseguimos ahorrar mas de 80% de espacio."
+      },
+      {
+        "letra": "c",
+        "texto": "Siempre se ahorra mucho espacio."
+      }
+    ],
+    "correcta": "a"
+  },
+  {
+    "id": "hardware-08",
+    "numero": 8,
+    "enunciado": "El hardware es:",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Conjuntos de dispositivos externos de la pc."
+      },
+      {
+        "letra": "b",
+        "texto": "CPU y placamadre."
+      },
+      {
+        "letra": "c",
+        "texto": "Los perifericos de entrada y el CPU."
+      },
+      {
+        "letra": "d",
+        "texto": "Todos los componentes que se pueden tocar de una pc."
+      }
+    ],
+    "correcta": "d"
+  },
+  {
+    "id": "hardware-09",
+    "numero": 9,
+    "enunciado": "¿Que es el CPU?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Una parte de la Placa Madre."
+      },
+      {
+        "letra": "b",
+        "texto": "Un dispositivo de entrada-salida."
+      },
+      {
+        "letra": "c",
+        "texto": "El periferico mas importante."
+      },
+      {
+        "letra": "d",
+        "texto": "Las anteriores respuestas no son correctas."
+      }
+    ],
+    "correcta": "d"
+  },
+  {
+    "id": "hardware-10",
+    "numero": 10,
+    "enunciado": "El perisferico de salida mas importante es el disco rigido.",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Verdadero."
+      },
+      {
+        "letra": "b",
+        "texto": "Falso."
+      }
+    ],
+    "correcta": "b"
+  }
+]

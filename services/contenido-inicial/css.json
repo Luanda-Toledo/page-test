@@ -1,0 +1,226 @@
+[
+  {
+    "id": "css-01",
+    "numero": 1,
+    "enunciado": "¿Que significa CSS?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Cascading Style Sheets (Hojas de estilo en cascadas)."
+      },
+      {
+        "letra": "b",
+        "texto": "Color Style Sheets (Hojas de estilo de color)."
+      },
+      {
+        "letra": "c",
+        "texto": "Code of Style Sheets (Codigo de hojas de estilo)."
+      },
+      {
+        "letra": "d",
+        "texto": "Cross-browser Style Sheets (Hojas de estilo Multi-navegador)."
+      }
+    ],
+    "correcta": "a"
+  },
+  {
+    "id": "css-02",
+    "numero": 2,
+    "enunciado": "¿En que seccion de la pagina HTML podemos definir una hoja de estilo interna CSS?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "En la seccion < footer >"
+      },
+      {
+        "letra": "b",
+        "texto": "En la seccion < head >"
+      },
+      {
+        "letra": "c",
+        "texto": "En la seccion < body >"
+      },
+      {
+        "letra": "d",
+        "texto": "Se pueden definir en cualquier seccion de la pagina."
+      }
+    ],
+    "correcta": "b"
+  },
+  {
+    "id": "css-03",
+    "numero": 3,
+    "enunciado": "En HTML existe el atributo 'class'. En relacion con los estilos CSS. ¿Para que crees que sirve?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "No tiene que ver con los estilos. Realmente se utiliza para clasificar el tipo de enlace (\"a\") que estamos definiendo: vinculo interno o a una pagina en nuestro mismo dominio o a un sitio web externo."
+      },
+      {
+        "letra": "b",
+        "texto": "Es especifico para indicar el color de la fuente que queremos aplicar, por ejemplo: < p class = \"red\" > < /p > representaria las letras en rojo de ese parrafo."
+      },
+      {
+        "letra": "c",
+        "texto": "Para aplicar unos estilos especificos (que se definen en una hoja CSS interna o externa) a los elementos que tenga la misma clase, es decir, el mismo valor en ese atributo."
+      },
+      {
+        "letra": "d",
+        "texto": "Para indicar la clase de estilo que vamos a aplicar al elemento/etiqueta HTML que lleva ese atributo: en linea, hoja interna o externa CSS."
+      }
+    ],
+    "correcta": "c"
+  },
+  {
+    "id": "css-04",
+    "numero": 4,
+    "enunciado": "¿Que atributo nos sirve para definir estilos en linea?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "CSS"
+      },
+      {
+        "letra": "b",
+        "texto": "font"
+      },
+      {
+        "letra": "c",
+        "texto": "script"
+      },
+      {
+        "letra": "d",
+        "texto": "style"
+      }
+    ],
+    "correcta": "d"
+  },
+  {
+    "id": "css-05",
+    "numero": 5,
+    "enunciado": "¿Cual es la mejor manera de aplicar estilos a una pagina web?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Incluir los estilos en las etiquetas HTML para que se carguen y ejecuten antes."
+      },
+      {
+        "letra": "b",
+        "texto": "Incluirlos en un fichero externo vinculado a ese fichero HTML."
+      },
+      {
+        "letra": "c",
+        "texto": "Incluirlos en la seccion cabecera (\"head\") para agruparlos en un mismo sitio, en la misma pagina."
+      },
+      {
+        "letra": "d",
+        "texto": "Las anteriores respuestas no son correctas."
+      }
+    ],
+    "correcta": "b"
+  },
+  {
+    "id": "css-06",
+    "numero": 6,
+    "enunciado": "En CSS, ¿Que valor define el margen derecho en la siguiente regla? {margin: 5px 10px 15px 20px}?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "5px"
+      },
+      {
+        "letra": "b",
+        "texto": "10px"
+      },
+      {
+        "letra": "c",
+        "texto": "15px"
+      },
+      {
+        "letra": "d",
+        "texto": "20px"
+      }
+    ],
+    "correcta": "b"
+  },
+  {
+    "id": "css-07",
+    "numero": 7,
+    "enunciado": "En CSS, para definir el espacio entre el borde de un elemento y su contenido se emplea la propiedad padding pero, ¿Se permiten valores negativos?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Si."
+      },
+      {
+        "letra": "b",
+        "texto": "No."
+      }
+    ],
+    "correcta": "b"
+  },
+  {
+    "id": "css-08",
+    "numero": 8,
+    "enunciado": "En CSS, a:hover y a:active son ejemplos de:",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Atributos."
+      },
+      {
+        "letra": "b",
+        "texto": "Pseudoclases."
+      },
+      {
+        "letra": "c",
+        "texto": "Selectores de atributos."
+      },
+      {
+        "letra": "d",
+        "texto": "Las anteriores respuestas no son correctas."
+      }
+    ],
+    "correcta": "b"
+  },
+  {
+    "id": "css-09",
+    "numero": 9,
+    "enunciado": "¿Cual de las siguientes cosas no define CSS?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "La presentacion."
+      },
+      {
+        "letra": "b",
+        "texto": "El diseno."
+      },
+      {
+        "letra": "c",
+        "texto": "El contenido."
+      },
+      {
+        "letra": "d",
+        "texto": "El formato."
+      }
+    ],
+    "correcta": "c"
+  },
+  {
+    "id": "css-10",
+    "numero": 10,
+    "enunciado": "Los navegadores (Firefox, Chrome, Safari, etc) establecen valores CSS por defecto a las etiquetas HTML.",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Verdadero."
+      },
+      {
+        "letra": "b",
+        "texto": "Falso."
+      }
+    ],
+    "correcta": "a"
+  }
+]
