@@ -1,0 +1,230 @@
+[
+  {
+    "id": "html-01",
+    "numero": 1,
+    "enunciado": "En HTML, para definir un atajo de teclado se emplea el atributo:",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "shortcut."
+      },
+      {
+        "letra": "b",
+        "texto": "accesskey."
+      },
+      {
+        "letra": "c",
+        "texto": "key."
+      },
+      {
+        "letra": "d",
+        "texto": "shortkey."
+      }
+    ],
+    "correcta": "b"
+  },
+  {
+    "id": "html-02",
+    "numero": 2,
+    "enunciado": "Respecto a XML, XHTML y HTML..",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "XHTML es HTML escrito segun XML."
+      },
+      {
+        "letra": "b",
+        "texto": "XHTML y HTML son dos lenguajes derivados de XML."
+      },
+      {
+        "letra": "c",
+        "texto": "XHTML es una aplicacion concreta de XML y HTML."
+      },
+      {
+        "letra": "d",
+        "texto": "Las anteriores respuestas no son correctas."
+      }
+    ],
+    "correcta": "a"
+  },
+  {
+    "id": "html-03",
+    "numero": 3,
+    "enunciado": "¿Que significan las siglas HTML?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Hyperlink Text Media Language."
+      },
+      {
+        "letra": "b",
+        "texto": "Hyper Tag Mailup Language."
+      },
+      {
+        "letra": "c",
+        "texto": "Hyper Text Markup Language."
+      },
+      {
+        "letra": "d",
+        "texto": "Hyper Tag Media Lenguage."
+      }
+    ],
+    "correcta": "c"
+  },
+  {
+    "id": "html-04",
+    "numero": 4,
+    "enunciado": "¿Para que sirve la declaracion < !DOCTYPE > que se escribe al inicio de un documento HTML?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Es un comentario que anade el programador sobre el tipo de documento."
+      },
+      {
+        "letra": "b",
+        "texto": "Es la raiz del arbol DOM del que cuelga toda la estructura de etiquetas."
+      },
+      {
+        "letra": "c",
+        "texto": "Es la estructura XML de un documento DOC de Word."
+      },
+      {
+        "letra": "d",
+        "texto": "Sirve para que el navegador interprete la version HTML del documento."
+      }
+    ],
+    "correcta": "d"
+  },
+  {
+    "id": "html-05",
+    "numero": 5,
+    "enunciado": "¿Que valores son los mas comunes en el atributo method de un formulario < form >?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Pong, TCPIP."
+      },
+      {
+        "letra": "b",
+        "texto": "Ping, SSH.."
+      },
+      {
+        "letra": "c",
+        "texto": "GET, POST."
+      },
+      {
+        "letra": "d",
+        "texto": "GET, POST, PUT, PATCH, DELETE.."
+      }
+    ],
+    "correcta": "c"
+  },
+  {
+    "id": "html-06",
+    "numero": 6,
+    "enunciado": "En el body se puede..",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Insertar imagenes, texto, tablas, y fondos."
+      },
+      {
+        "letra": "b",
+        "texto": "Generar solo formularios, enlaces, y videos."
+      },
+      {
+        "letra": "c",
+        "texto": "Solamente se define el titulo."
+      },
+      {
+        "letra": "d",
+        "texto": "Respuestas a y b."
+      }
+    ],
+    "correcta": "a"
+  },
+  {
+    "id": "html-07",
+    "numero": 7,
+    "enunciado": "HTML es un lenguaje en el que se escriben las paginas a las que se accede a traves de navegadores de Internet.",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Verdadero."
+      },
+      {
+        "letra": "b",
+        "texto": "Falso."
+      }
+    ],
+    "correcta": "a"
+  },
+  {
+    "id": "html-08",
+    "numero": 8,
+    "enunciado": "¿Que formato tienen las paginas HTML?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Son ficheros de texto especiales. Solo pueden leerlos los navegadores, un editor de texto normal no podria abrirlo."
+      },
+      {
+        "letra": "b",
+        "texto": "Son ficheros binarios compilados. No se pueden leer, solo ejecutar en un navegador."
+      },
+      {
+        "letra": "c",
+        "texto": "Son ficheros de texto. Podemos leer su contenido con cualquier procesador de texto."
+      }
+    ],
+    "correcta": "c"
+  },
+  {
+    "id": "html-09",
+    "numero": 9,
+    "enunciado": "¿Cual es la version actualmente vigente del estandar HTML?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "HTML 5"
+      },
+      {
+        "letra": "b",
+        "texto": "HTML 3"
+      },
+      {
+        "letra": "c",
+        "texto": "HTML 4"
+      },
+      {
+        "letra": "d",
+        "texto": "HTML 6"
+      }
+    ],
+    "correcta": "a"
+  },
+  {
+    "id": "html-10",
+    "numero": 10,
+    "enunciado": "¿Cual de estas etiquetas ayudaria a que los acentos se vieran bien en una pagina web?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "< meta charset = \"UTF-8\" >"
+      },
+      {
+        "letra": "b",
+        "texto": "< language = \"es\" >"
+      },
+      {
+        "letra": "c",
+        "texto": "< meta ASCII = \"yes\" >"
+      },
+      {
+        "letra": "d",
+        "texto": "< accentuation = \"on\" >"
+      }
+    ],
+    "correcta": "a"
+  }
+]

@@ -1,0 +1,402 @@
+[
+  {
+    "id": "javascript-01",
+    "numero": 1,
+    "enunciado": "En JavaScript, respecto a la declaracion de variables:",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Siempre hay que declarar las variables."
+      },
+      {
+        "letra": "b",
+        "texto": "Se puede forzar la declaracion con Option Implicit."
+      },
+      {
+        "letra": "c",
+        "texto": "Se declaran con la palabra reservada Dim."
+      },
+      {
+        "letra": "d",
+        "texto": "Las anteriores respuestas no son correctas."
+      }
+    ],
+    "correcta": "d"
+  },
+  {
+    "id": "javascript-02",
+    "numero": 2,
+    "enunciado": "El DOM representa una pagina web como:",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Un arbol."
+      },
+      {
+        "letra": "b",
+        "texto": "Una lista."
+      },
+      {
+        "letra": "c",
+        "texto": "Una tabla hash."
+      },
+      {
+        "letra": "d",
+        "texto": "Las anteriores respuestas no son correctas."
+      }
+    ],
+    "correcta": "a"
+  },
+  {
+    "id": "javascript-03",
+    "numero": 3,
+    "enunciado": "¿Que es JSON?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Un lenguaje de programacion orientado a objetos basado en JavaScript."
+      },
+      {
+        "letra": "b",
+        "texto": "Un servidor de aplicaciones basado en JavaScript."
+      },
+      {
+        "letra": "c",
+        "texto": "Un formato ligero para el intercambio de datos empleado en JavaScript."
+      },
+      {
+        "letra": "d",
+        "texto": "Las anteriores respuestas no son correctas."
+      }
+    ],
+    "correcta": "c"
+  },
+  {
+    "id": "javascript-04",
+    "numero": 4,
+    "enunciado": "Respecto a los navegadores web, el BOM es el..",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Byte Object Model."
+      },
+      {
+        "letra": "b",
+        "texto": "Browser Object Model."
+      },
+      {
+        "letra": "c",
+        "texto": "Binary Object Model."
+      },
+      {
+        "letra": "d",
+        "texto": "Las anteriores respuestas no son correctas."
+      }
+    ],
+    "correcta": "b"
+  },
+  {
+    "id": "javascript-05",
+    "numero": 5,
+    "enunciado": "Un fichero externo con codigo JavaScript debe contener la etiqueta < script >",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Verdadero."
+      },
+      {
+        "letra": "b",
+        "texto": "Falso."
+      }
+    ],
+    "correcta": "b"
+  },
+  {
+    "id": "javascript-06",
+    "numero": 6,
+    "enunciado": "La estandarizacion de JavaScript es realizada por..",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "ECMA."
+      },
+      {
+        "letra": "b",
+        "texto": "Mozilla."
+      },
+      {
+        "letra": "c",
+        "texto": "The Script Consortium."
+      },
+      {
+        "letra": "d",
+        "texto": "W3C."
+      }
+    ],
+    "correcta": "a"
+  },
+  {
+    "id": "javascript-07",
+    "numero": 7,
+    "enunciado": "DOM es el acronimo de..",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Document Object Markup."
+      },
+      {
+        "letra": "b",
+        "texto": "Document Of Model."
+      },
+      {
+        "letra": "c",
+        "texto": "Domain Object Model."
+      },
+      {
+        "letra": "d",
+        "texto": "Las anteriores respuestas no son correctas."
+      }
+    ],
+    "correcta": "d"
+  },
+  {
+    "id": "javascript-08",
+    "numero": 8,
+    "enunciado": "JavaScript \"no obstructivo\" significa..",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Separar la capa del comportamiento de las capas de estructura/contenido y de presentacion de una pagina web."
+      },
+      {
+        "letra": "b",
+        "texto": "El uso de buenas practicas a fin de evitar los problemas de la programacion tradicional en JavaScript (tales como inconsistencias entre navegadores y falta de estabilidad)."
+      },
+      {
+        "letra": "c",
+        "texto": "La mejora progresiva con el fin de soportar los agentes de usuario que no admitan funcionalidades avanzadas de JavaScript."
+      },
+      {
+        "letra": "d",
+        "texto": "Todas las anteriores son correctas."
+      }
+    ],
+    "correcta": "d"
+  },
+  {
+    "id": "javascript-09",
+    "numero": 9,
+    "enunciado": "Segun el DOM, todo en una pagina web es..",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Un atributo."
+      },
+      {
+        "letra": "b",
+        "texto": "Un nodo."
+      },
+      {
+        "letra": "c",
+        "texto": "Una tabla."
+      },
+      {
+        "letra": "d",
+        "texto": "Las anteriores respuestas no son correctas."
+      }
+    ],
+    "correcta": "b"
+  },
+  {
+    "id": "javascript-10",
+    "numero": 10,
+    "enunciado": "El DOM esta estandarizado por..",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Apple, Microsoft y Mozilla."
+      },
+      {
+        "letra": "b",
+        "texto": "ECMA."
+      },
+      {
+        "letra": "c",
+        "texto": "ISO."
+      },
+      {
+        "letra": "d",
+        "texto": "W3C."
+      }
+    ],
+    "correcta": "d"
+  },
+  {
+    "id": "javascript-11",
+    "numero": 11,
+    "enunciado": "¿Cual de las siguientes afirmaciones sobre los arrays en JavaScript es falsa?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Los elementos pueden tener distinto tipo."
+      },
+      {
+        "letra": "b",
+        "texto": "No se pueden crear arrays multidimensionales."
+      },
+      {
+        "letra": "c",
+        "texto": "El indice puede ser una cadena o un entero."
+      },
+      {
+        "letra": "d",
+        "texto": "Se emplean los corchetes para indicar las posiciones en el array."
+      }
+    ],
+    "correcta": "b"
+  },
+  {
+    "id": "javascript-12",
+    "numero": 12,
+    "enunciado": "JavaScript es un lenguaje de programacion:",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Compilado."
+      },
+      {
+        "letra": "b",
+        "texto": "Interpretado."
+      },
+      {
+        "letra": "c",
+        "texto": "No estructurado."
+      },
+      {
+        "letra": "d",
+        "texto": "Las anteriores respuestas no son correctas."
+      }
+    ],
+    "correcta": "b"
+  },
+  {
+    "id": "javascript-13",
+    "numero": 13,
+    "enunciado": "La compania que invento el lenguaje JavaScript fue..",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Mozilla."
+      },
+      {
+        "letra": "b",
+        "texto": "Netscape."
+      },
+      {
+        "letra": "c",
+        "texto": "Sun."
+      },
+      {
+        "letra": "d",
+        "texto": "Las anteriores respuestas no son correctas."
+      }
+    ],
+    "correcta": "b"
+  },
+  {
+    "id": "javascript-14",
+    "numero": 14,
+    "enunciado": "Respecto a JavaScript y Java, se puede decir que..",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "JavaScript es la version interpretada en Java."
+      },
+      {
+        "letra": "b",
+        "texto": "JavaScript es un subconjunto de Java."
+      },
+      {
+        "letra": "c",
+        "texto": "JavaScript es una ramificacion (branch) que surgio de Java."
+      },
+      {
+        "letra": "d",
+        "texto": "Las anteriores respuestas no son correctas."
+      }
+    ],
+    "correcta": "d"
+  },
+  {
+    "id": "javascript-15",
+    "numero": 15,
+    "enunciado": "¿Que es una funcion anonima?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Una funcion sin etiqueta que la defina."
+      },
+      {
+        "letra": "b",
+        "texto": "Un metodo que no devuelve valor."
+      },
+      {
+        "letra": "c",
+        "texto": "Una funcion que no reside en memoria."
+      },
+      {
+        "letra": "d",
+        "texto": "Las funciones anonimas no estan soportadas en JavaScript."
+      }
+    ],
+    "correcta": "a"
+  },
+  {
+    "id": "javascript-16",
+    "numero": 16,
+    "enunciado": "¿En que lugar se ejecuta generalmente el codigo JavaScript?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Servidor."
+      },
+      {
+        "letra": "b",
+        "texto": "Cliente (en el propio navegador de internet)."
+      }
+    ],
+    "correcta": "b"
+  },
+  {
+    "id": "javascript-17",
+    "numero": 17,
+    "enunciado": "¿JavaScript es lo mismo que Java?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Verdadero."
+      },
+      {
+        "letra": "b",
+        "texto": "Falso."
+      }
+    ],
+    "correcta": "b"
+  },
+  {
+    "id": "javascript-18",
+    "numero": 18,
+    "enunciado": "¿El nombre de una variable puede comenzar con un caracter numerico(digito)?",
+    "opciones": [
+      {
+        "letra": "a",
+        "texto": "Verdadero."
+      },
+      {
+        "letra": "b",
+        "texto": "Falso."
+      }
+    ],
+    "correcta": "b"
+  }
+]

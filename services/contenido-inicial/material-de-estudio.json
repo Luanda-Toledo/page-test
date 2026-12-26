@@ -1,0 +1,499 @@
+[
+  {
+    "tema": "JAVA",
+    "tipo": "Video",
+    "titulo": "Resumen sobre la introduccion a Java",
+    "enlace": "https://www.youtube.com/watch?v=DlphYPc_HKk",
+    "fuente": "EDteam"
+  },
+  {
+    "tema": "JAVA",
+    "tipo": "Pagina",
+    "titulo": "Introduccion a la tecnologia Java",
+    "enlace": "https://www.java.com/es/about/",
+    "fuente": "Oracle"
+  },
+  {
+    "tema": "JAVA",
+    "tipo": "Pagina",
+    "titulo": "Resumen Historia de Java",
+    "enlace": "http://www.tuprogramacion.com/programacion/historia-de-java/",
+    "fuente": "TuProgramacion"
+  },
+  {
+    "tema": "JAVA",
+    "tipo": "Pagina",
+    "titulo": "10 razones para aprender Java",
+    "enlace": "https://www.campusmvp.es/recursos/post/10-razones-para-aprender-java.aspx",
+    "fuente": "campusMVP"
+  },
+  {
+    "tema": "JAVA",
+    "tipo": "Pagina",
+    "titulo": "Curso para principiantes sobre Java ( Gratuito )",
+    "enlace": "https://www.programarya.com/Cursos/Java/Java-Basico",
+    "fuente": "ProgramarYa"
+  },
+  {
+    "tema": "JAVA",
+    "tipo": "PDF",
+    "titulo": "Guia de sintaxis de Java",
+    "enlace": "https://www.mhe.es/universidad/informatica/8448132904/archivos/general_apendice3.pdf",
+    "fuente": "Apendice W3"
+  },
+  {
+    "tema": "JAVA",
+    "tipo": "PDF",
+    "titulo": "Introduccion Java",
+    "enlace": "http://www.jtech.ua.es/dadm/restringido/java/sesion01-apuntes.pdf",
+    "fuente": "Dept. Ciencia de la Computación"
+  },
+  {
+    "tema": "JAVA",
+    "tipo": "PDF",
+    "titulo": "Curso de Java Basico",
+    "enlace": "http://mmc2.geofisica.unam.mx/cursos/mcst-2007-II/Java/Curso_de_Java_Basico.pdf",
+    "fuente": "Laboratorio de Computo de Ingenieria"
+  },
+  {
+    "tema": "JAVA",
+    "tipo": "Pagina",
+    "titulo": "Ventajas y desventajas de programar en java",
+    "enlace": "https://adictoalcodigo.blogspot.com/2016/07/ventajas-y-desventajas-de-programar-en.html",
+    "fuente": "Adicto al Codigo"
+  },
+  {
+    "tema": "JAVA",
+    "tipo": "Pagina",
+    "titulo": "Caracteristicas de Java",
+    "enlace": "http://dis.um.es/~bmoros/Tutorial/parte2/cap2-5.html",
+    "fuente": "Tutorial de Java technology"
+  },
+  {
+    "tema": "JAVA",
+    "tipo": "Video",
+    "titulo": "Curso de Java COMPLETO",
+    "enlace": "https://www.youtube.com/watch?v=coK4jM5wvko&list=PLU8oAlHdN5BktAXdEVCLUYzvDyqRQJ2lk",
+    "fuente": "pildorasInformaticas"
+  },
+  {
+    "tema": "JAVA",
+    "tipo": "Video",
+    "titulo": "Curso de Programacion en java",
+    "enlace": "https://www.youtube.com/watch?v=2ZXiuh0rg3M&list=PLWtYZ2ejMVJkjOuTCzIk61j7XKfpIR74K",
+    "fuente": "ProgramacionATS"
+  },
+  {
+    "tema": "JAVA",
+    "tipo": "Video",
+    "titulo": "¿Por qué Java es importante?",
+    "enlace": "https://www.youtube.com/watch?v=1l7nDIVReBU",
+    "fuente": "Platzi"
+  },
+  {
+    "tema": "JAVA",
+    "tipo": "Video",
+    "titulo": "EJERCICIOS PARA PRACTICAR CON JAVA",
+    "enlace": "https://www.youtube.com/watch?v=WiG8yqo3AYU",
+    "fuente": "DiscoDuroDeRoer"
+  },
+  {
+    "tema": "JAVASCRIPT",
+    "tipo": "Pagina",
+    "titulo": "¿Qué es Javascript?",
+    "enlace": "http://www.maestrosdelweb.com/que-es-javascript/",
+    "fuente": "Platzi"
+  },
+  {
+    "tema": "JAVASCRIPT",
+    "tipo": "PDF",
+    "titulo": "Introduccion a JavaScript",
+    "enlace": "https://www.um.es/docencia/barzana/DAWEB/Lenguaje-de-programacion-JavaScript-1.pdf",
+    "fuente": "Rafael Menéndez-Barzanallana Asensio. UMU"
+  },
+  {
+    "tema": "JAVASCRIPT",
+    "tipo": "Pagina",
+    "titulo": "Breve Historia",
+    "enlace": "https://uniwebsidad.com/libros/javascript/capitulo-1/breve-historia",
+    "fuente": "uniwebsidad"
+  },
+  {
+    "tema": "JAVASCRIPT",
+    "tipo": "Pagina",
+    "titulo": "Caracteristicas del lenguaje",
+    "enlace": "http://aprendeenlinea.udea.edu.co/lms/ova/mod/resource/view.php?id=1598",
+    "fuente": "Universidad de Antioquia"
+  },
+  {
+    "tema": "JAVASCRIPT",
+    "tipo": "Pagina",
+    "titulo": "350 Ejemplos practicos con JavaScript!",
+    "enlace": "http://www.htmlpoint.com/jscript/index.html",
+    "fuente": "htmlpoint"
+  },
+  {
+    "tema": "JAVASCRIPT",
+    "tipo": "Pagina",
+    "titulo": "Curso JavaScript",
+    "enlace": "http://www.htmlpoint.com/javascript/corso/",
+    "fuente": "htmlpoint"
+  },
+  {
+    "tema": "JAVASCRIPT",
+    "tipo": "Pagina",
+    "titulo": "Ventajas y Desventajas en Javascript",
+    "enlace": "https://www.nextu.com/blog/conoce-las-ventajas-y-desventajas-de-javascript/",
+    "fuente": "next_u"
+  },
+  {
+    "tema": "JAVASCRIPT",
+    "tipo": "Video",
+    "titulo": "Curso basico de Javascript desde 0",
+    "enlace": "https://www.youtube.com/watch?v=xnWtGNiG2lg&list=PLhSj3UTs2_yVC0iaCGf16glrrfXuiSd0G",
+    "fuente": "FalconMasters"
+  },
+  {
+    "tema": "JAVASCRIPT",
+    "tipo": "Video",
+    "titulo": "Curso de Javascript (Desarrollo web en entorno cliente)",
+    "enlace": "https://www.youtube.com/watch?v=O9CKO86teyM&list=PLI7nHlOIIPOJtTDs1HVJABswW-xJcA7_o",
+    "fuente": "Ada Lovecode - Didacticode"
+  },
+  {
+    "tema": "JAVASCRIPT",
+    "tipo": "Video",
+    "titulo": "Ejercicios para estimular la lógica de programación con Javascript",
+    "enlace": "https://www.youtube.com/watch?v=0m4e5C-n8H0",
+    "fuente": "Tutoriales a tu Alcance"
+  },
+  {
+    "tema": "CSS",
+    "tipo": "Pagina",
+    "titulo": "Codigos de color para CSS",
+    "enlace": "https://htmlcolorcodes.com/es/",
+    "fuente": "Dixon & Moe"
+  },
+  {
+    "tema": "CSS",
+    "tipo": "Pagina",
+    "titulo": "Introduccion a CSS y Ejercicios Practicos",
+    "enlace": "https://uniwebsidad.com/libros/css",
+    "fuente": "uniwebsidad"
+  },
+  {
+    "tema": "CSS",
+    "tipo": "PDF",
+    "titulo": "Introduccion completa a CSS",
+    "enlace": "https://www.jesusda.com/docs/ebooks/introduccion_css.pdf",
+    "fuente": "Javier Eguíluz Pérez"
+  },
+  {
+    "tema": "CSS",
+    "tipo": "PDF",
+    "titulo": "Manual de CSS",
+    "enlace": "http://wiener.edu.pe/manuales/2do-ciclo/PROGRAMACION-WEB/manual-css.pdf",
+    "fuente": "DesarrolloWeb.com"
+  },
+  {
+    "tema": "CSS",
+    "tipo": "Video",
+    "titulo": "Curso basico de CSS desde 0",
+    "enlace": "https://www.youtube.com/watch?v=24gNhTcy6pw&list=PLhSj3UTs2_yU0fGoS1bjpHqky4kCEmTbR",
+    "fuente": "FalconMasters"
+  },
+  {
+    "tema": "CSS",
+    "tipo": "Video",
+    "titulo": "Curso avanzado de CSS",
+    "enlace": "https://www.youtube.com/watch?v=4nkchdenw-U&list=PLU8oAlHdN5BmpUDdnWSglIIHfIosElaVN",
+    "fuente": "pildorasInformaticas"
+  },
+  {
+    "tema": "CSS",
+    "tipo": "Video",
+    "titulo": "Lo que no sabes de CSS",
+    "enlace": "https://www.youtube.com/watch?v=bQ-lTZBgAKs",
+    "fuente": "EDteam"
+  },
+  {
+    "tema": "CSS",
+    "tipo": "Pagina",
+    "titulo": "Ejercicios para practicar con CSS",
+    "enlace": "http://desarrolloweb.dlsi.ua.es/libros/html-css/ejercicios",
+    "fuente": "Sergio Luján Mora"
+  },
+  {
+    "tema": "HTML",
+    "tipo": "Pagina",
+    "titulo": "Introduccion a Html completo",
+    "enlace": "https://www.hazunaweb.com/curso-de-html/introduccion-al-html/",
+    "fuente": "Has una web"
+  },
+  {
+    "tema": "HTML",
+    "tipo": "PDF",
+    "titulo": "Lista completa de etiquetas y caracteres de HTML",
+    "enlace": "http://www.aragonemprendedor.com/archivos/descargas/manual_rapido_html.pdf",
+    "fuente": "Jorge Sanchez"
+  },
+  {
+    "tema": "HTML",
+    "tipo": "Pagina",
+    "titulo": "Historia y linea del tiempo de HTML",
+    "enlace": "https://www.genbeta.com/desarrollo/historia-de-html-un-lenguaje-de-marca-que-ha-marcado-historia",
+    "fuente": "Genbeta"
+  },
+  {
+    "tema": "HTML",
+    "tipo": "Pagina",
+    "titulo": "Tutorial completo HTML",
+    "enlace": "http://www.manualweb.net/html/historia-html-inicios/",
+    "fuente": "Manual Web"
+  },
+  {
+    "tema": "HTML",
+    "tipo": "Pagina / PDF",
+    "titulo": "Ejercicios para practicar",
+    "enlace": "https://www.academia.edu/31331765/Ejercicios_de_HTML",
+    "fuente": "Carlos Pes"
+  },
+  {
+    "tema": "HTML",
+    "tipo": "Video",
+    "titulo": "Curso Basico de HTML desde 0",
+    "enlace": "https://www.youtube.com/watch?v=cqMfPS8jPys&list=PLhSj3UTs2_yVHt2DgHky_MzzRC58UHE4z",
+    "fuente": "FalconMasters"
+  },
+  {
+    "tema": "HTML",
+    "tipo": "Video",
+    "titulo": "¿Que es HTML y como funciona?",
+    "enlace": "https://www.youtube.com/watch?v=av_PL4_jz1I",
+    "fuente": "Platzi"
+  },
+  {
+    "tema": "HTML",
+    "tipo": "Video",
+    "titulo": "10 datos que debes saber de HTML",
+    "enlace": "https://www.youtube.com/watch?v=tPzq8IufGxE",
+    "fuente": "EDteam"
+  },
+  {
+    "tema": "PROGRAMACION",
+    "tipo": "Pagina",
+    "titulo": "Herramientas para Programadores",
+    "enlace": "https://www.genbeta.com/tag/herramientas-para-programadores",
+    "fuente": "Genbeta"
+  },
+  {
+    "tema": "PROGRAMACION",
+    "tipo": "PDF",
+    "titulo": "Fundamentos de la Programacion COMPLETO!",
+    "enlace": "https://www.fdi.ucm.es/profesor/luis/fp/FP.pdf",
+    "fuente": "Luis Hernández Yáñez"
+  },
+  {
+    "tema": "PROGRAMACION",
+    "tipo": "Pagina",
+    "titulo": "Historia de la Programacion",
+    "enlace": "https://www.ciberaula.com/cursos/java/historia_programacion.php",
+    "fuente": "Ciberaula"
+  },
+  {
+    "tema": "PROGRAMACION",
+    "tipo": "Pagina / PDF",
+    "titulo": "7 Libros de programacion gratuitos que deberias leer",
+    "enlace": "https://webappdesign.es/libros-programacion-gratuitos/",
+    "fuente": "Web App Desing"
+  },
+  {
+    "tema": "PROGRAMACION",
+    "tipo": "Pagina",
+    "titulo": "Linea del Tiempo - Lenguajes de Programacion",
+    "enlace": "https://prezi.com/bgvu0atcpigj/linea-del-tiempo-de-los-lenguajes-de-progrmacion/",
+    "fuente": "Prezi"
+  },
+  {
+    "tema": "PROGRAMACION",
+    "tipo": "PDF",
+    "titulo": "Guia teorica de Logica de Programacion con ejercicios.",
+    "enlace": "http://uneweb.com/tutoriales/Logica-de-Programacion.pdf",
+    "fuente": "UNEWEB"
+  },
+  {
+    "tema": "PROGRAMACION",
+    "tipo": "PDF",
+    "titulo": "Libro - Aprende a programar",
+    "enlace": "https://www.sanmateo.edu.co/documentos/publicaion-aprende-a-programar.pdf",
+    "fuente": "Edward Reyes Corredor"
+  },
+  {
+    "tema": "PROGRAMACION",
+    "tipo": "Video",
+    "titulo": "Los momentos magicos al escribir codigo!",
+    "enlace": "https://www.youtube.com/watch?v=0WgKOHMntyo",
+    "fuente": "Platzi"
+  },
+  {
+    "tema": "PROGRAMACION",
+    "tipo": "Video",
+    "titulo": "¿Que es la programacion? Curso desde 0",
+    "enlace": "https://www.youtube.com/watch?v=jrNv465OVr8",
+    "fuente": "EDteam"
+  },
+  {
+    "tema": "PROGRAMACION",
+    "tipo": "Video",
+    "titulo": "Todo el musno deberia saber programar",
+    "enlace": "https://www.youtube.com/watch?v=X5Wkp1gsNik",
+    "fuente": "Jorge Luis Villavicencio Correa"
+  },
+  {
+    "tema": "PROGRAMACION",
+    "tipo": "Video",
+    "titulo": "Tutorial de algoritmos de programación",
+    "enlace": "https://www.youtube.com/watch?v=SDv2vOIFIj8&t=219s",
+    "fuente": "Platzi"
+  },
+  {
+    "tema": "PAGINA WEB",
+    "tipo": "Pagina",
+    "titulo": "Intruducion a las Paginas Web",
+    "enlace": "https://es.slideshare.net/XimenaSandoval7/pginas-web-introduccion",
+    "fuente": "SlideShare"
+  },
+  {
+    "tema": "PAGINA WEB",
+    "tipo": "PDF",
+    "titulo": "Introduccion al Desarrollo Web",
+    "enlace": "https://www.fdi.ucm.es/profesor/fpeinado/courses/webtech/Tema1-Introduccion.pdf",
+    "fuente": "Federico Peinado"
+  },
+  {
+    "tema": "PAGINA WEB",
+    "tipo": "Pagina",
+    "titulo": "Ventajas y Desventajas de las Paginas Web",
+    "enlace": "http://gigatecno.blogspot.com/2013/02/ventajas-y-desventajas-de-las-paginas.html",
+    "fuente": "gigatecno"
+  },
+  {
+    "tema": "PAGINA WEB",
+    "tipo": "Video",
+    "titulo": "¿Que es una Página Web?",
+    "enlace": "https://www.youtube.com/watch?v=fgQu8KV0q8w",
+    "fuente": "WebTips MX"
+  },
+  {
+    "tema": "SOFTWARE",
+    "tipo": "Pagina",
+    "titulo": "Historia de software",
+    "enlace": "http://www.tiposdesoftware.com/historia-del-software.htm",
+    "fuente": "Parte del grupo Enciclopedia Financiera"
+  },
+  {
+    "tema": "SOFTWARE",
+    "tipo": "Pagina / PDF",
+    "titulo": "Historia y Tipos de Software",
+    "enlace": "https://es.scribd.com/doc/26618289/Historia-y-Tipos-de-Software",
+    "fuente": "Ing. Octavio Alberto Santiago Delgado"
+  },
+  {
+    "tema": "SOFTWARE",
+    "tipo": "Pagina",
+    "titulo": "Metodologias de Desarrollo de Software",
+    "enlace": "http://cidecame.uaeh.edu.mx/lcc/mapa/PROYECTO/libro17/113_caractersticas_componentes_y_aplicaciones_del_software.html",
+    "fuente": "Mtro. Humberto A. Veras Godoy"
+  },
+  {
+    "tema": "SOFTWARE",
+    "tipo": "Video",
+    "titulo": "Desarrollo de software: El principio",
+    "enlace": "https://www.youtube.com/watch?v=Rr4ZWdSggjM",
+    "fuente": "TelmexHub"
+  },
+  {
+    "tema": "SOFTWARE",
+    "tipo": "Video",
+    "titulo": "Tipos de software y su función",
+    "enlace": "https://www.youtube.com/watch?v=d8FBM-OvZEI",
+    "fuente": "SARIAH ELIZABETH Hernandez Martinez"
+  },
+  {
+    "tema": "HARDWARE",
+    "tipo": "PDF",
+    "titulo": "Introduccion Hardware",
+    "enlace": "https://www.um.es/docencia/barzana/IATS/PDF/IATS03odp.pdf",
+    "fuente": "Docencia Barzana UM"
+  },
+  {
+    "tema": "HARDWARE",
+    "tipo": "PDF",
+    "titulo": "Hardware - Evolucion y Caracteristicas",
+    "enlace": "http://ing.unne.edu.ar/pub/informatica/U2.pdf",
+    "fuente": "Facultad de Ingenieria - U.N.N.E"
+  },
+  {
+    "tema": "HARDWARE",
+    "tipo": "Pagina",
+    "titulo": "Tipos de Hardware",
+    "enlace": "https://es.slideshare.net/chardspv/tipos-de-hardware-25038254",
+    "fuente": "IDAT"
+  },
+  {
+    "tema": "HARDWARE",
+    "tipo": "Pagina",
+    "titulo": "Historia del Hardware",
+    "enlace": "http://kardaycemiye-hardware-ipd.blogspot.com/p/historia-del-hardware.html",
+    "fuente": "UNESR- Núcleo Palo Verde."
+  },
+  {
+    "tema": "HARDWARE",
+    "tipo": "Videos",
+    "titulo": "Canal de Hardware (Completo y actualizado)",
+    "enlace": "https://www.youtube.com/channel/UC40Ztmc_11leuUR-tHh_irQ",
+    "fuente": "Hardware 360 Grados"
+  },
+  {
+    "tema": "HARDWARE",
+    "tipo": "Video",
+    "titulo": "Partes del Hardware",
+    "enlace": "https://www.youtube.com/watch?v=VqsFn484vDk",
+    "fuente": "Info Tecno"
+  },
+  {
+    "tema": "INTERNET",
+    "tipo": "Video",
+    "titulo": "Resumen Historia de Internet",
+    "enlace": "https://www.youtube.com/watch?v=BWb6ri3ePew",
+    "fuente": "Dicocci Soluciones Creativas"
+  },
+  {
+    "tema": "INTERNET",
+    "tipo": "Pagina",
+    "titulo": "Manuales sobre Internet",
+    "enlace": "https://desarrolloweb.com/home/internet",
+    "fuente": "desarrolloweb.com"
+  },
+  {
+    "tema": "INTERNET",
+    "tipo": "PDF",
+    "titulo": "Historia y Evolucion de Internet",
+    "enlace": "https://www.acta.es/medios/articulos/comunicacion_e_informacion/033021.pdf",
+    "fuente": "Vicente Trigo Aranda"
+  },
+  {
+    "tema": "INTERNET",
+    "tipo": "Pagina",
+    "titulo": "Linea del Tiempo",
+    "enlace": "https://nataliacontrerasblog.wordpress.com/2016/07/05/linea-de-tiempo-internet/",
+    "fuente": "Natalia Contreras Blog"
+  },
+  {
+    "tema": "INTERNET",
+    "tipo": "Video",
+    "titulo": "¿Cómo funciona Internet?",
+    "enlace": "https://www.youtube.com/watch?v=rw41W8crZ_Y",
+    "fuente": "Aprenda Ingenieria"
+  }
+]
