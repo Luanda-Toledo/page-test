@@ -12,6 +12,12 @@ Acá está el porqué de las decisiones importantes del proyecto: qué problema 
 | 2026-12-25 | [Un solo repositorio para todo (monorepo)](2026-12-25-monorepo.md) | aceptada |
 | 2026-12-25 | [Base nueva, desde cero, con MySQL 9.7.4.1](2026-12-25-base-nueva-mysql.md) | aceptada |
 | 2026-12-26 | [Storybook para el catálogo y un paquete propio para el diseño](2026-12-26-storybook.md) | propuesta |
+| 2026-12-26 | [Un monolito dividido en cinco módulos](2026-12-26-monolito-por-modulos.md) | aceptada |
+| 2026-12-26 | [Límite de Identidad: quién es cada persona](2026-12-26-modulo-identidad.md) | aceptada |
+| 2026-12-26 | [Límite de Aprendizaje: qué se estudia y cómo le fue](2026-12-26-modulo-aprendizaje.md) | aceptada |
+| 2026-12-26 | [Límite de Notificaciones: hacer llegar un mensaje](2026-12-26-modulo-notificaciones.md) | aceptada |
+| 2026-12-26 | [Límite de Administración: el trabajo interno](2026-12-26-modulo-administracion.md) | aceptada |
+| 2026-12-26 | [Límite de Comunidad: lo que pasa entre personas](2026-12-26-modulo-comunidad.md) | aceptada |
 
 ## Cómo leerlas
 
