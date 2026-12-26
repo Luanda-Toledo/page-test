@@ -14,7 +14,7 @@ Una página para practicar programación e informática con cuestionarios y mate
 - Al pedir los resultados, muestra aciertos, fallos, preguntas sin responder, puntuación y porcentaje.
 - Permite registrarse e iniciar sesión.
 - Al entrar con una cuenta, muestra enlaces a videos, páginas y PDF para estudiar cada tema. Son de 2019-2020 y algunos ya no funcionan.
-- Tiene una página con las respuestas correctas de todos los cuestionarios.
+- Tiene una página con las respuestas de todos los cuestionarios. Algunas están mal.
 
 | Inicio | Un cuestionario | Material de estudio |
 |---|---|---|
@@ -24,9 +24,9 @@ Son capturas de esa época. [Ver las 12](docs/capturas/README.md).
 
 ## Hacia dónde va
 
-El repositorio ya está ordenado y el sitio original se puede ver en Docker. **Al punto 1 le falta un repaso final. Todo lo demás está planeado, no hecho:**
+El repositorio ya está ordenado y el sitio original se puede ver en Docker. **El punto 1 está hecho. Todo lo demás está planeado, no hecho:**
 
-1. Documentar el sitio original. Ya están sus [flujos](docs/sitio-original/flujos.md), su [base de datos](docs/sitio-original/base-de-datos.md) y sus [preguntas y material de estudio pasados a datos](services/contenido-inicial/README.md).
+1. Documentar el sitio original: sus [flujos](docs/sitio-original/flujos.md), su [base de datos](docs/sitio-original/base-de-datos.md) y sus [preguntas y material de estudio pasados a datos](services/contenido-inicial/README.md).
 2. Rehacer el backend como un solo programa ordenado por módulos, con pruebas y una base de datos nueva.
 3. Definir una identidad visual nueva.
 4. Rehacer las pantallas y retirar el sitio original cuando la versión nueva haga todo lo que hace.

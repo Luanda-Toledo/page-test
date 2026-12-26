@@ -62,8 +62,9 @@ Cada pregunta guarda sus puntos en una variable (`p1`, `p2`...) y la nota es la 
 
 - **Java, pregunta 4:** si elegís la opción d, que es la correcta, la nota da `NaN` ("no es un número"). El código guarda el punto en `p5` en vez de `p4`: `p4` queda sin valor y la suma no se puede hacer.
 - **Programación, pregunta 4:** pasa lo mismo con la opción d, que es incorrecta.
-- **Programación, pregunta 2:** la opción a suma un acierto pero 0 puntos, así que los aciertos y la nota no coinciden.
+- **Programación, pregunta 2:** la opción a, que es incorrecta, cuenta como acierto pero suma 0 puntos, así que los aciertos y la nota no coinciden.
 - **Internet, preguntas 29 y 30:** el navegador las toma como una sola porque comparten el nombre `pregunta29`. Al responder una se desmarca la otra, y no se puede llegar al 100 %.
+- **Respuestas equivocadas:** el sitio da por correctas algunas que no lo son. Están en [qué se corrigió](../../services/contenido-inicial/README.md#qué-se-corrigió).
 
 **Aspecto**
 
