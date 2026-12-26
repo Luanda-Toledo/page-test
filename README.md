@@ -4,7 +4,7 @@ Una página para practicar programación e informática con cuestionarios y mate
 
 ## En qué estado está
 
-- **Sitio original (2019-2020):** su código está en [`legacy/`](legacy/README.md). Se puede [ver funcionando en tu máquina, con Docker](infra/legacy/README.md). Ahí se probaron el inicio, el registro, el inicio de sesión, que abran los 9 cuestionarios y completar el de CSS. Las fallas encontradas están en esa misma página.
+- **Sitio original (2019-2020):** su código está en [`legacy/`](legacy/README.md). Se puede [ver funcionando en tu máquina, con Docker](infra/legacy/README.md). Ahí se probaron el inicio, el registro, el inicio de sesión, que abran los 9 cuestionarios y completar el de CSS. Las primeras fallas encontradas están en esa misma página. Las que aparecieron al documentarlo, en sus [flujos](docs/sitio-original/flujos.md), paso a paso.
 - **Versión nueva:** se está preparando y todavía no tiene código. Por ahora están la estructura de carpetas y las [decisiones técnicas](docs/decisiones/README.md).
 - **Demo:** todavía no hay una publicada.
 
@@ -24,9 +24,9 @@ Son capturas de esa época. [Ver las 12](docs/capturas/README.md).
 
 ## Hacia dónde va
 
-El repositorio ya está ordenado y el sitio original se puede ver en Docker. **Todo lo que sigue está planeado, no hecho:**
+El repositorio ya está ordenado y el sitio original se puede ver en Docker. **El punto 1 está empezado. Todo lo demás está planeado, no hecho:**
 
-1. Documentar el sitio original.
+1. Documentar el sitio original. Ya están sus [flujos](docs/sitio-original/flujos.md) y su [base de datos](docs/sitio-original/base-de-datos.md). Falta pasar las preguntas y el material de estudio a archivos de datos.
 2. Rehacer el backend como un solo programa ordenado por módulos, con pruebas y una base de datos nueva.
 3. Definir una identidad visual nueva.
 4. Rehacer las pantallas y retirar el sitio original cuando la versión nueva haga todo lo que hace.
@@ -53,7 +53,7 @@ Todas las partes van a estar en [este mismo repositorio](docs/decisiones/2026-12
 | Carpeta | Para qué sirve | Hoy |
 |---|---|---|
 | [`legacy/`](legacy/README.md) | El sitio original | Con código |
-| [`docs/`](docs/README.md) | Las decisiones técnicas y las capturas | Con contenido |
+| [`docs/`](docs/README.md) | Las decisiones técnicas, la documentación del sitio original y las capturas | Con contenido |
 | [`apps/`](apps/README.md) | Las pantallas: el sitio y el panel de administración | Planeado |
 | [`services/`](services/README.md) | El backend | Planeado |
 | [`packages/`](packages/README.md) | Diseño, textos y tipos compartidos | Planeado |
