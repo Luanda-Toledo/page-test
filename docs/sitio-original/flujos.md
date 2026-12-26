@@ -32,7 +32,7 @@ El esquema original de la base no está en el repo: la de Docker usa uno deducid
 ```mermaid
 flowchart TD
     A["Visitante abre el sitio"] --> B["index.jsp"]
-    B -->|"pasa solo a la dirección siguiente"| C["ServletControlador.doGet"]
+    B -->|"abre otra dirección"| C["ServletControlador.doGet"]
     C --> D{"¿Qué dice accion?"}
     D -->|"nada o algo desconocido"| E["accionDefault"]
     D -->|"un cuestionario"| F["Flujo 4: cuestionarios"]
@@ -212,7 +212,7 @@ Por ejemplo, en CSS, 9 correctas y una sin responder dan 8,5 puntos y 85 %. En c
 - Comprobada: en CSS 8, la opción c, que es incorrecta, no se puede marcar con el mouse. Con el teclado sí. Su etiqueta apunta a `p3231`, que no existe, en vez de a `p231`.
 - Deducida: las respuestas correctas viajan al navegador dentro de `corregir`, así que se pueden ver antes de responder. Para practicar alcanza; para un ranking, no.
 
-No se revisó si el contenido de cada pregunta es correcto o sigue vigente.
+El contenido de las preguntas se revisó al pasarlas a datos: ver [qué se corrigió](../../services/contenido-inicial/README.md#qué-se-corrigió).
 
 ## 5. Zona de usuarios
 
@@ -225,7 +225,7 @@ flowchart TD
     C --> D{"elementos/alerta.jsp: ¿hay nombre en la sesión?"}
     D -->|"sí"| E["Saludo, menú y enlaces para estudiar"]
     D -->|"no"| F["Error 500"]
-    E -->|"accion=pregresp, no mira la sesión"| H["elemUsuario/PregYResp.jsp"]
+    E -->|"accion=pregresp"| H["elemUsuario/PregYResp.jsp"]
     E -->|"menú Cuestionarios"| J["Flujo 4: cuestionarios"]
     H --> J
     J -->|"Volver al Inicio"| K["Entrada pública, no la zona de usuarios"]
