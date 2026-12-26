@@ -34,6 +34,21 @@ export const es = {
     'La cascada es la forma en que el navegador elige qué estilo aplicar cuando varias reglas apuntan al mismo elemento. Si pesan lo mismo, gana la que está escrita más abajo.',
   codigo: 'p { color: blue; }\np { color: green; }',
   leyenda: 'El párrafo se ve verde: vale la segunda regla.',
+  elegirAvatar: 'Elegí tu avatar',
+  avatares: {
+    murcielago: 'Murciélago',
+    medusa: 'Medusa',
+    rana: 'Rana',
+    caracol: 'Caracol',
+    oruga: 'Oruga',
+    'pez-linterna': 'Pez linterna',
+    polilla: 'Polilla',
+    salamandra: 'Salamandra',
+    mantarraya: 'Mantarraya',
+    'caballito-de-mar': 'Caballito de mar',
+    armadillo: 'Armadillo',
+    mapache: 'Mapache',
+  },
 };
 
 export const en: typeof es = {
@@ -53,6 +68,21 @@ export const en: typeof es = {
     'The cascade is how the browser picks a style when several rules target the same element. If they weigh the same, the one written last wins.',
   codigo: 'p { color: blue; }\np { color: green; }',
   leyenda: 'The paragraph is green: the second rule applies.',
+  elegirAvatar: 'Choose your avatar',
+  avatares: {
+    murcielago: 'Bat',
+    medusa: 'Jellyfish',
+    rana: 'Frog',
+    caracol: 'Snail',
+    oruga: 'Caterpillar',
+    'pez-linterna': 'Anglerfish',
+    polilla: 'Moth',
+    salamandra: 'Salamander',
+    mantarraya: 'Manta ray',
+    'caballito-de-mar': 'Seahorse',
+    armadillo: 'Armadillo',
+    mapache: 'Raccoon',
+  },
 };
 
 /** Arma las opciones ya corregidas. En el sitio, este dato llega del servidor. */
