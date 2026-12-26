@@ -3,6 +3,7 @@
 La documentación del proyecto:
 
 - [Decisiones](decisiones/README.md): el porqué de las decisiones importantes.
+- [Módulos del backend](modulos.md): cómo se va a dividir el backend nuevo y quién es dueño de cada dato. Está planeado.
 - [El sitio original](sitio-original/README.md): cómo funciona por dentro, su base de datos y qué fallas tiene.
 - [Capturas](capturas/README.md): cómo se veía el sitio original.
 
