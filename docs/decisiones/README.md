@@ -23,7 +23,7 @@ Acá está el porqué de las decisiones importantes del proyecto: qué problema 
 
 - **Propuesta:** la elección es de la dueña del proyecto, pero falta que confirme el texto y los motivos. **Aceptada:** los confirmó, y se saca la línea "Motivos". **Reemplazada:** hay otra más nueva, con su enlace.
 - La fecha es la del registro.
-- Del sistema nuevo existen las [preguntas y el material en datos](../../services/contenido-inicial/README.md) y el [paquete de diseño](../../packages/diseno/README.md), que ya usa React y la versión elegida de TypeScript. Lo que dice "planeado" no está hecho, y las versiones del backend todavía no se probaron juntas.
+- Del sistema nuevo existen las [preguntas y el material en datos](../../services/contenido-inicial/README.md), el [comienzo del backend](../../services/monolito/README.md) y el [paquete de diseño](../../packages/diseno/README.md), que ya usa React y la versión elegida de TypeScript. Lo que dice "planeado" no está hecho. Java 25, Spring Boot 4.2.1 y MySQL 9.7.4.1 se probaron juntos en Docker: arrancar, conectarse y el chequeo de salud.
 - Las tablas de opciones comparan alternativas que existían a esa fecha. No son el resultado de una prueba.
 - Las versiones y fechas de soporte se consultaron en la fecha de cada decisión, en las páginas enlazadas.
 
