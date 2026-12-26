@@ -79,7 +79,7 @@ Las dos columnas se combinan como propone [OWASP](https://owasp.org/www-communit
 
 **Estado:** *planeado* es que no existe. *Parcial* es que una parte ya está, y se dice cuál. Todavía no hay ninguna *hecha*.
 
-"Cómo se evita" es una propuesta: cada tarea la confirma. `D` y un número remiten a [una decisión tomada](#6-decisiones-tomadas).
+"Cómo se evita" es una propuesta que cada tarea confirma, salvo lo que cita una decisión `D`: eso ya se eligió. `D` y un número remiten a [una decisión tomada](#6-decisiones-tomadas).
 
 ## 3. Amenazas
 
@@ -174,7 +174,7 @@ Al escribir este documento, ninguna tarea pedía esto. El 2026-12-26 la dueña d
 
 ## 5. Riesgos que se aceptan por ahora
 
-Estado: **propuesto**, salvo el primero, que se aceptó en D8 y vale también al publicar. Los demás valen mientras el sitio no esté publicado. Antes de publicar, cada uno se vuelve a decidir.
+Estado: **propuesto**, salvo el primero, que se aceptó en D8 y vale también al publicar. Los demás valen mientras el sitio no esté publicado. Antes de publicar, cada uno de esos se vuelve a decidir.
 
 | Riesgo | Por qué se acepta | Se decide de nuevo en |
 |---|---|---|
@@ -192,10 +192,10 @@ Las tomó la dueña del proyecto el 2026-12-26. Todavía no están programadas.
 | N.º | Pregunta | Opciones | Qué se eligió y por qué | Se aplica en |
 |---|---|---|---|---|
 | D1 | ¿Qué largo mínimo tiene la contraseña? | a) 15 caracteres. b) 8 | a, con una lista de contraseñas prohibidas y sin exigir símbolos. NIST, el organismo de estándares de Estados Unidos, pide siempre la lista y no exigir símbolos. Los 15 caracteres los pide si la contraseña es lo único que se usa para entrar | MONO-5 |
-| D2 | ¿Qué se responde al registrarse si el email ya tiene cuenta? | a) Lo mismo que siempre, y se avisa a ese email. b) "Ya existe" | a. La b revela quién usa el sitio | MONO-5 |
+| D2 | ¿Qué se responde al registrarse si el email ya tiene cuenta? | a) Lo mismo que siempre, y se avisa a ese email. b) "Ya existe" | a. La b revela quién usa el sitio | MONO-5, MONO-7 |
 | D3 | ¿Cada cuánto hay que volver a entrar? El plazo corre desde el ingreso, aunque la sesión se use todos los días: renovar el token no lo reinicia | a) 30 días. b) 7 días. c) Un día | Cuentas comunes: a, el máximo que recomienda NIST en su nivel básico. Administradora con segundo paso: c, y cierre tras una hora sin uso, los máximos que recomienda para ese nivel | MONO-5 |
 | D4 | Si Google o GitHub traen un email que ya tiene cuenta, ¿qué pasa? | a) Se pide entrar a la cuenta y ahí se une. b) Se une sola si los dos están verificados | a. Prueba que las dos son tuyas | MONO-8 |
-| D5 | ¿Cuándo se ven la correcta y su explicación? MONO-9 muestra la correcta al terminar. APREN-2 muestra la explicación "después de responder", y no aclara si es cada pregunta o todo el cuestionario | a) Todo al terminar. b) Después de cada una, y esa respuesta ya no se cambia | a, también para la explicación de APREN-2. La b cambia MONO-9 y no sirve para exámenes ni duelos | MONO-9, APREN-2 |
+| D5 | ¿Cuándo se ven la correcta y su explicación? MONO-9 muestra la correcta al terminar. APREN-2 mostraba la explicación "después de responder", y no aclaraba si era cada pregunta o todo el cuestionario | a) Todo al terminar. b) Después de cada una, y esa respuesta ya no se cambia | a, también para la explicación de APREN-2. La b cambia MONO-9 y no sirve para exámenes ni duelos | MONO-9, APREN-2 |
 | D6 | ¿La administradora usa un segundo paso? | a) Sí, desde que existe el panel. b) Sí, antes de publicar. c) No | a. Es una sola cuenta y puede ver casi todo | ADMIN-1 |
 | D7 | ¿Repetir un cuestionario suma puntos? | a) Solo la primera vez. b) Cada vez menos. c) Siempre igual | a. Después de terminar ya se conocen las respuestas | COMU-3 |
 | D8 | ¿Qué se hace con las respuestas públicas cuando haya ranking? | a) Se acepta, también al publicar. b) Preguntas nuevas, fuera del repo, para ligas y duelos | a para empezar, avisando que el ranking es un juego y no certifica nada | COMU-10 |
