@@ -31,7 +31,7 @@ Un solo módulo, que aparece en la etapa 8. Tiene puntos, logros, rachas, metas,
 
 - **Se gana:** si la comunidad falla, los cuestionarios siguen funcionando.
 - **Se pierde:** los puntos pueden aparecer un momento después del resultado.
-- **Hay que cuidar:** un mensaje puede tener datos personales escritos por la persona. Falta definir qué pasa con él [al borrar la cuenta](../modulos.md#falta-definir).
+- **Hay que cuidar:** un mensaje puede tener datos personales escritos por la persona. Al eliminar la cuenta, la persona elige [si se borra o queda](2026-12-26-borrado-y-privacidad.md).
 - **Hay que cambiar:** llega cuando los servicios ya están separados, así que puede nacer como servicio. Se define al llegar.
 
 ## Cuándo revisarla

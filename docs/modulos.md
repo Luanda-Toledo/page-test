@@ -9,7 +9,8 @@ Un **módulo** es una parte del programa que se ocupa de un tema y guarda sus pr
 3. [Casos dudosos](#casos-dudosos)
 4. [Cómo se hablan](#cómo-se-hablan)
 5. [Borrar la cuenta y descargar los datos](#borrar-la-cuenta-y-descargar-los-datos)
-6. [Falta definir](#falta-definir)
+6. [Decisiones tomadas](#decisiones-tomadas)
+7. [Falta definir](#falta-definir)
 
 Los códigos como `MONO-5` son tareas del plan del proyecto. Las etapas son las del plan, de la 0 a la 9.
 
@@ -52,15 +53,21 @@ El **dueño** es el único que guarda el dato, lo cambia y responde por él. Los
 | Cuentas de Google y GitHub unidas | Identidad | MONO-8 |
 | Sesiones abiertas y su renovación | Identidad | MONO-5 |
 | Códigos de un solo uso, para el email, la contraseña y el celular | Identidad | MONO-7, COMU-7 |
+| Segundo paso: la clave, cifrada, y los códigos de respaldo | Identidad | MONO-19 |
 | Rol: común o administradora | Identidad | ADMIN-1 |
-| Cuenta suspendida | Identidad | MONO-5, COMU-8 |
+| Cuenta suspendida, sí o no | Identidad | MONO-5, ADMIN-3, COMU-8 |
+| Motivo de la suspensión ([duda 10](#casos-dudosos)) | Administración, propuesto | ADMIN-3 |
+| Cuenta desactivada, y hasta qué fecha | Identidad | MONO-12 |
 | Perfil: datos personales y alias ([duda 1](#casos-dudosos)) | Identidad | MONO-12, WEB-3, COMU-6 |
 | Avatar elegido y lista de avatares válidos | Identidad | MARCA-3 |
 | Idioma preferido | Identidad | WEB-6 |
 | Si ya vio el recorrido guiado ([duda 2](#casos-dudosos)) | Identidad | APREN-12 |
-| Consentimientos: qué aceptó o retiró, y cuándo | Identidad | WEB-10 |
+| Consentimientos: qué permitió o retiró, y cuándo. Incluye el permiso para contar visitas | Identidad | WEB-10 |
+| Textos legales y sus versiones: privacidad, términos y atención al cliente ([duda 9](#casos-dudosos)) | Identidad, propuesto | WEB-12, ADMIN-9 |
+| Aceptaciones: quién aceptó qué versión, y cuándo | Identidad | WEB-12 |
 | Celular y si está verificado | Identidad | COMU-7 |
 | Pedidos de borrar la cuenta o descargar los datos, y su estado | Identidad | MONO-12, MICRO-8 |
+| Qué eligió hacer con sus mensajes al eliminar la cuenta ([duda 12](#casos-dudosos)) | Identidad, propuesto | COMU-8 |
 | Marca de cuenta de demostración | Identidad | FINAL-1 |
 | Temas, cuestionarios, preguntas, opciones y respuestas correctas | Aprendizaje | MONO-9, ADMIN-2 |
 | Explicación, nivel y versión en inglés de cada pregunta | Aprendizaje | APREN-1, APREN-2, APREN-3 |
@@ -75,7 +82,8 @@ El **dueño** es el único que guarda el dato, lo cambia y responde por él. Los
 | Desafío de cada día y contenido de los juegos | Aprendizaje | COMU-9 |
 | Etiquetas y notas internas sobre una persona ([duda 3](#casos-dudosos)) | Administración | ADMIN-3 |
 | Consultas del formulario de contacto ([duda 3](#casos-dudosos)) | Administración | ADMIN-3, ADMIN-4 |
-| Registro de auditoría: quién hizo qué y cuándo ([duda 4](#casos-dudosos)) | Administración | ADMIN-2, ADMIN-8 |
+| Visitas de quien dio permiso ([duda 11](#casos-dudosos)) | Administración, propuesto | ADMIN-5 |
+| Registro de auditoría: quién hizo qué y cuándo, solo con números de cuenta ([duda 4](#casos-dudosos)) | Administración | ADMIN-2, ADMIN-8 |
 | Avisos a grupos: el texto, a quiénes y cuándo | Administración | COMU-2 |
 | Mensajes para entregar y su estado, también los fallidos ([duda 5](#casos-dudosos)) | Notificaciones | MICRO-5, MICRO-12 |
 | Campanita: avisos de cada persona y si los leyó | Notificaciones | COMU-1 |
@@ -93,6 +101,7 @@ El **dueño** es el único que guarda el dato, lo cambia y responde por él. Los
 
 | Qué se ve | Quién lo calcula |
 |---|---|
+| Historial de jugadas en el perfil (MONO-10, WEB-3) | Aprendizaje, con los intentos y las respuestas |
 | Repaso de lo fallado, buscador y preguntas más falladas (APREN-4, APREN-10, ADMIN-5) | Aprendizaje |
 | Ranking de la semana en curso (COMU-10) | Comunidad |
 | Perfil público (COMU-6) | Comunidad, que le pide alias y avatar a Identidad |
@@ -105,12 +114,13 @@ El **dueño** es el único que guarda el dato, lo cambia y responde por él. Los
 - Los avisos que emitió y todavía no salieron, y los que recibió, procesados o fallidos (MICRO-2, MICRO-4).
 - Cuándo vencen sus datos: cada uno borra los suyos (WEB-10).
 
-**Lo que queda afuera.** Las imágenes de los avatares van con el [diseño](../packages/README.md), no en la base. Los logs, que son los registros técnicos del programa, no llevan datos personales (MONO-13). La caché, una copia rápida y descartable, no es dueña de nada (MICRO-13). La puerta de entrada de la etapa 7 no tiene base (MICRO-3).
+**Lo que queda afuera.** Las imágenes de los avatares van con el [diseño](../packages/README.md), no en la base. Los logs, que son los registros técnicos del programa, no llevan datos personales (MONO-13). La caché, una copia rápida y descartable, no es dueña de nada (MICRO-13). La puerta de entrada de la etapa 7 no tiene base (MICRO-3). La zona horaria es configuración del sitio (COMU-3).
 
 ## Casos dudosos
 
 - **Definidas:** la 3 y la 4, en el [límite de Administración](decisiones/2026-12-26-modulo-administracion.md); la 7 y la 8, en el [de Comunidad](decisiones/2026-12-26-modulo-comunidad.md). De la 5, solo los envíos que fallan, en el [de Notificaciones](decisiones/2026-12-26-modulo-notificaciones.md).
 - **Abiertas:** la 1, la 2, la 6 y el resto de la 5. La tabla dice dónde quedó el dato por ahora. Se confirma en su tarea.
+- **Propuestas:** de la 9 a la 12. Falta que las confirme la dueña del proyecto.
 
 | N.º | Dato | Dónde quedó y por qué | Alternativa |
 |---|---|---|---|
@@ -122,6 +132,10 @@ El **dueño** es el único que guarda el dato, lo cambia y responde por él. Los
 | 6 | Marco y color en uso | Comunidad: tiene la lista de los ganados y puede rechazar uno que no corresponde | Identidad, junto al avatar. Tendría que preguntarle a Comunidad, y se forma un círculo |
 | 7 | Meta semanal | Comunidad, junto a las rachas | Aprendizaje, si la meta mide solo estudio |
 | 8 | Duelo | Comunidad guarda la partida. Las preguntas y respuestas siguen en Aprendizaje | Todo en Aprendizaje: hay menos pedidos, pero se mezcla estudiar con competir |
+| 9 | Textos legales | Identidad, junto a las aceptaciones: al entrar compara las dos cosas sin preguntarle a nadie. Además, hacen falta en la etapa 4, antes de que exista Administración. La administradora los edita con un pedido, como las preguntas | Los textos en Administración, que le dice a Identidad cuál es la versión vigente. Las flechas también bajan, pero ese dato queda en dos lugares |
+| 10 | Motivo de la suspensión | Administración, porque es trabajo interno, como las notas | Identidad, si la persona tiene que ver el motivo al intentar entrar: Identidad no puede pedírselo a Administración |
+| 11 | Visitas | Administración: solo las usa el panel. Le pregunta a Identidad si hay permiso | Identidad, junto al permiso. Suma un tema que no hace falta para entrar |
+| 12 | Qué hacer con los mensajes | Identidad, con el pedido de borrado, y viaja en el aviso | Comunidad, que tiene los mensajes. Son dos pedidos, y uno puede fallar |
 
 ## Cómo se hablan
 
@@ -134,13 +148,13 @@ Solo viaja lo necesario. Las cuentas se nombran por su número interno, no por e
 
 | Módulo | Les pide a otros | Avisa |
 |---|---|---|
-| Identidad | Nada | Código para entregar, cuenta suspendida, borrado pedido, descarga pedida |
+| Identidad | Nada | Código para entregar, cuenta suspendida, cuenta desactivada, borrado para hacer, último email para enviar, descarga pedida |
 | Aprendizaje | A Identidad: si la cuenta está activa y si es la administradora | Cuestionario terminado, desafío del día listo |
 | Comunidad | A Identidad: si la cuenta está activa, si es la administradora, alias, avatar y si el celular está verificado, nunca el número. A Aprendizaje: las preguntas de un duelo | Logro ganado, resumen semanal listo, duelo terminado |
-| Notificaciones | A Identidad: si la cuenta está activa, y el email, el celular y el idioma al enviar. La excepción es un código: el aviso ya trae el destino | Nada |
-| Administración | A todos: lo que muestra el panel y los cambios que hace la administradora | Nada |
+| Notificaciones | A Identidad: si la cuenta está activa, y el email, el celular y el idioma al enviar. La excepción es un código: el aviso ya trae el destino. Le confirma cuándo salió el último email de un borrado | Nada |
+| Administración | A todos: lo que muestra el panel y los cambios que hace la administradora. A Identidad, además: suspender o habilitar una cuenta, cambiar los textos legales y saber si hay permiso para contar visitas | Nada |
 
-Además, si la administradora cambia algo en un módulo, ese módulo avisa y Administración lo guarda en la auditoría.
+Además, si la administradora cambia algo en un módulo, ese módulo avisa y Administración lo guarda en la auditoría. El aviso dice qué dato cambió y en qué cuenta, sin copiar nombres ni emails.
 
 Notificaciones conoce a Aprendizaje por el desafío diario: el plan prevé avisos en la campanita para la etapa 8. Si se decide no avisar del desafío, esa flecha sobra.
 
@@ -148,33 +162,62 @@ Notificaciones conoce a Aprendizaje por el desafío diario: el plan prevé aviso
 
 Nadie toca datos ajenos. Identidad guarda el pedido y avisa, con el número interno de la cuenta. Cada módulo hace su parte y le responde.
 
-| Paso | Borrar | Descargar |
-|---|---|---|
-| Al empezar | Identidad cierra las sesiones e impide entrar | La cuenta sigue igual |
-| Cada módulo | Borra sus datos personales y lo confirma | Entrega sus datos |
-| Al terminar | Identidad borra los suyos. Del pedido quedan el número, las fechas y el estado | Identidad arma un archivo, que vence y se borra |
-| Si falta una parte | Queda pendiente y se completa después | Figura incompleto: no se entrega como si estuviera todo |
+**Borrar:**
+
+| Paso | Qué pasa |
+|---|---|
+| Pedirlo | En Perfil > Configuración > Eliminar mi cuenta. La persona ve qué se borra y qué queda, puede descargar sus datos antes y elige qué pasa con sus mensajes. Confirma con su código de seguridad |
+| Al empezar | Identidad desactiva la cuenta y cierra las sesiones. Sale un email con la fecha final |
+| Durante 30 días | Si la persona entra, se le ofrece recuperar la cuenta |
+| A los 30 días | Cada módulo borra la información personal que tiene y lo confirma. Identidad borra la suya, menos la dirección de email |
+| Al terminar | Sale el último email e Identidad borra la dirección. Del pedido quedan el número, las fechas y el estado |
+| Si falta una parte | Queda pendiente y se completa después |
+
+- **Se borra:** email, nombre de usuario, alias, datos del perfil, celular, contraseña, segundo paso, cuentas de Google y GitHub unidas, y mensajes, salvo que elija dejarlos.
+- **Queda, unido solo al número de cuenta:** intentos, respuestas, resultados, puntos y auditoría. Lo que falta decidir está en [Falta definir](#falta-definir).
+
+**Descargar:** la cuenta sigue igual. Cada módulo entrega sus datos, y Administración incluye las notas internas. Identidad arma un archivo, que vence y se borra. Si falta una parte, figura incompleto: no se entrega como si estuviera todo.
 
 En la etapa 2 pasa todo dentro del mismo programa (MONO-12). En la 7, un servicio puede estar apagado y responde al volver (MICRO-8).
 
 - **Un aviso repetido** no cambia el resultado.
-- **Un aviso tardío no vuelve a crear datos.** Si "cuestionario terminado" llega después del borrado, Comunidad lo descarta. Cómo sabe que la cuenta ya no existe se define en MONO-12.
-- **El estado del pedido** es de Identidad, y la administradora lo ve en el panel, desde la etapa 5.
+- **Un aviso tardío no vuelve a crear datos personales.** Si "logro ganado" llega después del borrado, Notificaciones lo descarta. Cómo sabe que la cuenta ya no existe se define en MONO-12.
+- **El estado del pedido** es de Identidad. La persona se entera por los dos emails, y la administradora lo ve en el panel, desde la etapa 5.
 - **Un módulo nuevo** se suma a la lista de los que tienen que responder, que guarda Identidad.
+
+## Decisiones tomadas
+
+Las tomó la dueña del proyecto el 2026-12-26. Todavía no están programadas. Las opciones y lo que se pierde están en la [decisión](decisiones/2026-12-26-borrado-y-privacidad.md).
+
+| N.º | Tema | Qué se decidió | Por qué |
+|---|---|---|---|
+| 1 | Eliminar la cuenta (MONO-12) | Queda desactivada 30 días y se puede recuperar entrando. Un email avisa al empezar y otro al terminar | Da tiempo a arrepentirse, y la persona se entera aunque ya no pueda entrar |
+| 2 | Historial de jugadas (MONO-10) | En el perfil: fecha, cuestionario, nivel, nota, aciertos, errores, tiempo y qué respondió en cada pregunta | La persona puede repasar cómo le fue |
+| 3 | Mensajes publicados (COMU-8) | La persona elige: se borran, o quedan como "Cuenta eliminada". Si no elige, se borran | Son suyos. Sin respuesta, se toma la opción que guarda menos |
+| 4 | Resultados y auditoría (MONO-12, ADMIN-8) | Se borra solo la información personal. El resto queda unido al número de cuenta. La auditoría guarda solo números | Las estadísticas siguen completas, y la auditoría no se puede editar |
+| 5 | Consultas sin cuenta (ADMIN-4) | Se borran a los 12 meses, o antes si se pide desde ese email | No hay una cuenta que avise cuándo borrarlas |
+| 6 | Copias de seguridad (FINAL-4) | Duran 30 días. Con los 30 de recuperación, un dato puede tardar hasta 60 en desaparecer | Alcanza para volver atrás sin guardar datos viejos para siempre |
+| 7 | Notas internas (MONO-12) | La descarga las incluye | También son datos sobre esa persona |
+| 8 | Uso y textos legales (ADMIN-5, WEB-10, WEB-12, ADMIN-9) | "Uso" cuenta cuestionarios y visitas. El permiso para las visitas se pide en las cookies y en los términos, y se puede rechazar: el sitio se usa igual. En el pie hay páginas de privacidad, términos y atención al cliente. Las edita solo la administradora, cada cambio crea una versión, y al entrar hay que leerla y aceptarla | Cada persona sabe qué se guarda, y queda registrado qué versión aceptó |
+| 9 | Zona horaria (COMU-3) | Una sola, la de Argentina. Se muestra a qué hora equivale para cada persona | El día y la semana cortan igual para todas |
+| 10 | Suspender (ADMIN-3, COMU-8) | La administradora bloquea la entrada, sin cambiar la contraseña. La persona escribe a atención al cliente sin iniciar sesión, y la administradora la habilita cuando se resuelve. No existe "solo no puede escribir" | Un solo nivel es más fácil de entender y de comprobar |
 
 ## Falta definir
 
-Lo decide la dueña del proyecto:
+Lo decide la dueña del proyecto. La recomendación es una propuesta, no una decisión. También faltan las [dudas 9 a 12](#casos-dudosos).
 
-- **Estado del borrado:** cómo lo ve la persona, que ya no puede entrar. Por ejemplo, con un enlace o un email al terminar.
-- **Resultados:** si se borran con la cuenta, o quedan para las estadísticas sin nada que los una a una persona.
-- **Mensajes ya publicados** en una conversación: qué pasa al borrar la cuenta.
-- **Auditoría:** qué queda, porque no se puede editar. Una opción es guardar desde el principio solo números de cuenta, sin nombres ni emails.
-- **Consultas enviadas sin cuenta:** solo se pueden buscar por el email.
-- **Copias de seguridad:** cuánto tiempo sobreviven ahí los datos borrados (FINAL-4).
-- **Notas internas:** si la descarga las incluye.
-- **"Uso" en las estadísticas** (ADMIN-5): si cuenta intentos o visitas. Las visitas serían un dato nuevo, todavía sin dueño.
-- **Zona horaria** (COMU-3): si es una para todo el sitio, es configuración. Si cada persona elige la suya, es de Identidad.
-- **Suspender** (COMU-8): impedir la entrada es de Identidad. Si además se puede impedir solo escribir, ese dato es de Comunidad.
+| Tema | Opciones | Recomendación |
+|---|---|---|
+| **Ranking cerrado** (COMU-10): qué se ve de una cuenta eliminada | a) La posición, como "Cuenta eliminada". b) Se saca de la vista y queda solo para la administradora | a. No cambia el puesto de nadie. Con pocas personas, otra puede deducir quién era |
+| **Textos libres:** notas propias, notas internas, etiquetas, motivo de una suspensión, reportes y consultas hechas con cuenta | a) Son información personal y se borran. b) Quedan unidos al número | a. Pueden tener nombres o emails escritos adentro |
+| **Duelo terminado** (COMU-11) | a) Queda, con "Cuenta eliminada". b) Se borra para las dos personas | a. La otra persona conserva su historial |
+| **Duelo en curso** al desactivar la cuenta (COMU-11) | a) Cuenta como abandono. b) Espera los 30 días | a. La otra persona no queda esperando |
+| **Los 30 días:** qué ven los demás | a) Se ocultan el perfil, el alias y los mensajes, y vuelven si se recupera la cuenta. b) Todo sigue a la vista hasta el final | a. Quien pidió irse deja de verse enseguida |
+| **Mismo email durante los 30 días** | a) No se crea otra cuenta: se responde lo de siempre y un email avisa que se puede recuperar. b) Se crea otra, y la anterior ya no se recupera | a. Respeta que cada email sea único y no revela si tiene cuenta |
+| **Último email que no sale** | a) Se reintenta unos días y la dirección se borra igual. b) Se guarda hasta que salga | a, con 3 días. Con la b puede quedar guardada para siempre |
+| **No aceptar un texto nuevo** (WEB-12) | a) No usa el sitio, pero puede descargar sus datos y eliminar la cuenta. b) No puede hacer nada | a. Nadie queda sin acceso a sus datos |
+| **Visitas** (ADMIN-5) | a) Se guardan sin número de cuenta: página y día. b) Con número, y quedan después del borrado | a. Alcanza para contar y guarda menos |
+| **Cuenta suspendida** que quiere descargar o eliminar sus datos | a) Lo pide por atención al cliente. b) Espera a que la habiliten | a, comprobando antes que es la dueña de la cuenta |
+| **Nivel en el historial** (MONO-10): el plan le pone nivel a cada pregunta (APREN-1), no al cuestionario | a) Se muestra en cada pregunta. b) El cuestionario tiene uno propio | a. No suma un dato nuevo |
 
 [Volver a docs](README.md)
