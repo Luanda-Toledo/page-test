@@ -162,7 +162,7 @@ Al escribir este documento, ninguna tarea pedía esto. El 2026-12-26 la dueña d
 |---|---|---|---|
 | F1 | Rechazar contraseñas de menos de 15 caracteres o de una lista de prohibidas (D1) | Alta / alta | MONO-5 |
 | F2 | Impedir que otro sitio haga que tu navegador mande un pedido con tu cookie (*CSRF*): no apagar la protección de Spring Security, y usar `SameSite`, que limita cuándo viaja la cookie | Alta / media | MONO-5 |
-| F3 | Que la cuenta administradora se cree fuera de la web y use un segundo paso (D6) | Alta / media | ADMIN-1 |
+| F3 | Que la cuenta administradora se cree fuera de la web y use siempre un segundo paso (D6), con una aplicación de códigos y códigos de respaldo (D9) | Alta / media | ADMIN-1 |
 | F4 | Volver a pedir la contraseña o un código para cambiar el email, descargar los datos o borrar la cuenta, y avisar al email anterior | Alta / media | MONO-12 |
 | F5 | HTTPS, la conexión cifrada, y reglas que limiten qué corre en la página (*CSP*) | Alta / media | WEB-1, FINAL-6 |
 | F6 | Una edad mínima para las conversaciones. Conviene consultarlo con alguien que sepa de leyes | Alta / media | WEB-10, COMU-8 |
@@ -175,7 +175,7 @@ Al escribir este documento, ninguna tarea pedía esto. El 2026-12-26 la dueña d
 
 ## 5. Riesgos que se aceptan por ahora
 
-Estado: **propuesto**, salvo el primero, que se aceptó en D8 y vale también al publicar. Los demás valen mientras el sitio no esté publicado. Antes de publicar, cada uno de esos se vuelve a decidir.
+Estado: **propuesto**, salvo dos que ya se aceptaron: el de las respuestas públicas, que vale también al publicar (D8), y el de las cuentas comunes sin segundo paso (D9). Los otros cuatro valen mientras el sitio no esté publicado. Antes de publicar, cada uno de esos se vuelve a decidir.
 
 | Riesgo | Por qué se acepta | Se decide de nuevo en |
 |---|---|---|
@@ -183,7 +183,7 @@ Estado: **propuesto**, salvo el primero, que se aceptó en D8 y vale también al
 | El sitio original tiene [fallas conocidas](../infra/legacy/README.md#fallas-del-sitio-original), de seguridad y del programa. De seguridad: guarda las claves sin cifrar y escribe en los logs los datos de todos los usuarios. Del programa: se traba en el cuarto intento de inicio de sesión | Sería un riesgo solo si alguien lo publicara, porque otras personas podrían aprovecharlas. Hoy se ve solo desde la máquina donde se levanta, con datos inventados | WEB-8, cuando se retira |
 | En local no hay HTTPS | El sitio no sale de la máquina | FINAL-6 |
 | Un ataque con muchísimos pedidos puede dejar el sitio sin responder. El servidor atiende una cantidad limitada a la vez: si se llena de pedidos falsos, no les contesta a las personas. El sitio deja de andar, pero eso solo no roba ni borra datos | No hay nada publicado. El límite de intentos no alcanza para frenarlo: al publicar hace falta [ayuda de la nube](#8-recomendaciones-para-publicar) | FINAL-6 |
-| Las cuentas comunes entran sin un segundo paso | Suma dificultad para quien recién empieza. OWASP recomienda pedirlo a todas | FINAL-2 |
+| Las cuentas comunes pueden entrar sin un segundo paso | Es opcional, porque suma dificultad para quien recién empieza. OWASP recomienda pedirlo a todas | Ya se decidió: D9 |
 | Al registrarse se sabe si un nombre de usuario está ocupado | Tiene que ser único y hay que poder elegir otro. Con el email no va a pasar (D2) | MONO-12, si el alias público es el nombre de usuario |
 
 ## 6. Decisiones tomadas
@@ -197,9 +197,10 @@ Las tomó la dueña del proyecto el 2026-12-26. Todavía no están programadas.
 | D3 | ¿Cada cuánto hay que volver a entrar? El plazo corre desde el ingreso, aunque la sesión se use todos los días: renovar el token no lo reinicia | a) 30 días. b) 7 días. c) Un día | Cuentas comunes: a, el máximo que recomienda NIST en su nivel básico. Administradora con segundo paso: c, y cierre tras una hora sin uso, los máximos que recomienda para ese nivel | MONO-5 |
 | D4 | Si Google o GitHub traen un email que ya tiene cuenta, ¿qué pasa? | a) Se pide entrar a la cuenta y ahí se une. b) Se une sola si los dos están verificados | a. Prueba que las dos son tuyas | MONO-8 |
 | D5 | ¿Cuándo se ven la correcta y su explicación? MONO-9 muestra la correcta al terminar. APREN-2 mostraba la explicación "después de responder", y no aclaraba si era cada pregunta o todo el cuestionario | a) Todo al terminar. b) Después de cada una, y esa respuesta ya no se cambia | a, también para la explicación de APREN-2. La b cambia MONO-9 y no sirve para exámenes ni duelos | MONO-9, APREN-2 |
-| D6 | ¿La administradora usa un segundo paso? | a) Sí, desde que existe el panel. b) Sí, antes de publicar. c) No | a. Es una sola cuenta y puede ver casi todo | ADMIN-1 |
+| D6 | ¿La administradora usa un segundo paso? | a) Sí, desde que existe el panel. b) Sí, antes de publicar. c) No | a. Es una sola cuenta y puede ver casi todo. Con qué se hace: D9 | ADMIN-1 |
 | D7 | ¿Repetir un cuestionario suma puntos? | a) Solo la primera vez. b) Cada vez menos. c) Siempre igual | a. Después de terminar ya se conocen las respuestas | COMU-3 |
 | D8 | ¿Qué se hace con las respuestas públicas cuando haya ranking? | a) Se acepta, también al publicar. b) Preguntas nuevas, fuera del repo, para ligas y duelos | a para empezar, avisando que el ranking es un juego y no certifica nada | COMU-10 |
+| D9 | ¿Con qué se hace el segundo paso y quién lo usa? | a) Una aplicación de códigos, como Google Authenticator. b) SMS. c) Los dos | a. Para la administradora es obligatorio. Para las cuentas comunes es opcional: se activa en la configuración del perfil o en la ventana que lo ofrece al validar el celular. Es gratis y funciona sin señal. NIST trata el SMS como un método restringido, y OWASP desaconseja usarlo donde hay datos personales. Por eso el SMS sirve solo para validar el celular, no para entrar. Al activarlo se dan códigos de respaldo, que sirven una vez cada uno, por si se pierde el celular. La clave que comparten la aplicación y el servidor se guarda cifrada | ADMIN-1, COMU-7 |
 
 Siguen abiertas las de [borrado, auditoría y copias](modulos.md#falta-definir).
 
@@ -256,7 +257,7 @@ Consultadas el 2026-12-26, en las partes que se usan. Lo que no figura sale de l
 | 25, F9 | [OWASP, microservicios](https://cheatsheetseries.owasp.org/cheatsheets/Microservices_Security_Cheat_Sheet.html) |
 | 26 | [Spring Boot, páginas técnicas](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html) |
 | F2 | [OWASP, CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) y [Spring Security, CSRF](https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html) |
-| F3, F4, D6 | [OWASP, segundo paso](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html) |
+| F3, F4, D6, D9 | [OWASP, segundo paso](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html), NIST SP 800-63B-4, secciones 3.1.3.3 y 3.2.9, y [RFC 6238, cómo se calculan los códigos de la aplicación](https://www.rfc-editor.org/rfc/rfc6238) |
 | Sección 8 | OWASP: [nube](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.html), [ataques con muchos pedidos](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html), [WAF](https://community.owasp.org/Web_Application_Firewall), [HTTPS](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html), [secretos](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html), [bases de datos](https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html) y [logs](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). [CISA, cómo funciona un ataque con muchos pedidos](https://www.cisa.gov/news-events/news/understanding-denial-service-attacks). Como ejemplos, sin elegir proveedor: AWS, [permisos y segundo paso](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) y [qué cuida cada parte](https://aws.amazon.com/compliance/shared-responsibility-model/); Google Cloud, [topes de gasto](https://docs.cloud.google.com/billing/docs/how-to/budgets) |
 
 [Volver a docs](README.md)
