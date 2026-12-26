@@ -2,7 +2,7 @@
   {
     "id": "pagina-web-01",
     "numero": 1,
-    "enunciado": "Marcadores : Lugares de un documento a donde se dirigen algunos hipervinculos.",
+    "enunciado": "Marcadores: lugares de un documento a los que se dirigen algunos hipervínculos.",
     "opciones": [
       {
         "letra": "a",
@@ -18,7 +18,7 @@
   {
     "id": "pagina-web-02",
     "numero": 2,
-    "enunciado": "Scripts : Codigo de programacion que solo puede ser utilizado en el codigo Html para escribir informacion como texto, imagenes, etc.",
+    "enunciado": "Scripts: código de programación que solo puede ser utilizado en el código HTML para escribir información como texto, imágenes, etc.",
     "opciones": [
       {
         "letra": "a",
@@ -34,7 +34,7 @@
   {
     "id": "pagina-web-03",
     "numero": 3,
-    "enunciado": "Encabezados : Etiquetas que sirven para escribir el titulo de un documento.",
+    "enunciado": "Encabezados (de <h1> a <h6>): etiquetas que definen el título que el navegador muestra en la pestaña.",
     "opciones": [
       {
         "letra": "a",
@@ -50,7 +50,7 @@
   {
     "id": "pagina-web-04",
     "numero": 4,
-    "enunciado": "Formularios : Campos que se pueden utilizar para pedir informacion unicamente al usuario.",
+    "enunciado": "Formularios: elementos que solo muestran información y no permiten que el usuario envíe datos.",
     "opciones": [
       {
         "letra": "a",
@@ -66,7 +66,7 @@
   {
     "id": "pagina-web-05",
     "numero": 5,
-    "enunciado": "Marcos o Frames : Ventanas en que se puede dividir el navegador cuando muestra una pagina web.",
+    "enunciado": "Marcos (frames): antigua forma de dividir la ventana del navegador para mostrar varias páginas a la vez. Hoy está obsoleta.",
     "opciones": [
       {
         "letra": "a",
@@ -82,7 +82,7 @@
   {
     "id": "pagina-web-06",
     "numero": 6,
-    "enunciado": "Los archivos de formato JPG contienen Imagenes que pueden tener solamente 10 colores diferentes en la misma.",
+    "enunciado": "Los archivos de formato JPG contienen imágenes que pueden tener solamente 10 colores diferentes.",
     "opciones": [
       {
         "letra": "a",
@@ -98,7 +98,7 @@
   {
     "id": "pagina-web-07",
     "numero": 7,
-    "enunciado": "Los archivos de formato GIF contienen imagenes que pueden contener animaciones.",
+    "enunciado": "Los archivos de formato GIF pueden contener animaciones.",
     "opciones": [
       {
         "letra": "a",
@@ -114,7 +114,7 @@
   {
     "id": "pagina-web-08",
     "numero": 8,
-    "enunciado": "Los archivos de formato HTML contienen los elementos de una pagina web.",
+    "enunciado": "Los archivos de formato HTML contienen los elementos de una página web.",
     "opciones": [
       {
         "letra": "a",
@@ -130,7 +130,7 @@
   {
     "id": "pagina-web-09",
     "numero": 9,
-    "enunciado": "Los archivos de formato JS pueden contener codigos de cualquier lenguaje deseado dentro.",
+    "enunciado": "Los archivos de formato JS pueden contener código de cualquier lenguaje de programación.",
     "opciones": [
       {
         "letra": "a",
@@ -146,7 +146,7 @@
   {
     "id": "pagina-web-10",
     "numero": 10,
-    "enunciado": "Los archivos de formato Css contienen codigo de Hojas de Estilo.",
+    "enunciado": "Los archivos de formato CSS contienen código de hojas de estilo.",
     "opciones": [
       {
         "letra": "a",
@@ -162,7 +162,7 @@
   {
     "id": "pagina-web-11",
     "numero": 11,
-    "enunciado": "Los Hipervinculos se utilizan para almacenar informacion en una pagina web.",
+    "enunciado": "Los hipervínculos se utilizan para almacenar información en una página web.",
     "opciones": [
       {
         "letra": "a",
@@ -178,7 +178,7 @@
   {
     "id": "pagina-web-12",
     "numero": 12,
-    "enunciado": "Las etiquetas < meta > se utilizan para informar a los buscadores sobre una pagina web.",
+    "enunciado": "Las etiquetas <meta> se pueden utilizar para informar a los buscadores sobre una página web.",
     "opciones": [
       {
         "letra": "a",
@@ -194,7 +194,7 @@
   {
     "id": "pagina-web-13",
     "numero": 13,
-    "enunciado": "La direccion Url es uno de los atributos de los Hipervinculos.",
+    "enunciado": "El atributo href de un hipervínculo indica la dirección URL de destino.",
     "opciones": [
       {
         "letra": "a",
@@ -210,7 +210,7 @@
   {
     "id": "pagina-web-14",
     "numero": 14,
-    "enunciado": "El tipo de codificacion es uno de los atributos de las propiedades de formularios.",
+    "enunciado": "El tipo de codificación de los datos (enctype) es uno de los atributos de un formulario.",
     "opciones": [
       {
         "letra": "a",

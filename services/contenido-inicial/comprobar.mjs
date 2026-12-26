@@ -63,7 +63,7 @@ for (const [tema, cantidad] of Object.entries(PREGUNTAS)) {
     exigir(opciones.length >= 2, `${id}: tiene menos de dos opciones`);
     for (const opcion of opciones) {
       revisarCampos(opcion, ['letra', 'texto'], `${id}, opción ${opcion.letra}`);
-      exigir(/^[a-e]$/.test(opcion.letra), `${id}: letra "${opcion.letra}" no válida`);
+      exigir(/^[a-d]$/.test(opcion.letra), `${id}: letra "${opcion.letra}" no válida`);
       revisarTexto(opcion.texto, `${id}, opción ${opcion.letra}`);
     }
     const letras = opciones.map((opcion) => opcion.letra);

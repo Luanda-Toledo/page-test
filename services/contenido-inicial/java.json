@@ -2,7 +2,7 @@
   {
     "id": "java-01",
     "numero": 1,
-    "enunciado": "¿Quien fue el creador del lenguaje Java?",
+    "enunciado": "¿Quién fue el creador del lenguaje Java?",
     "opciones": [
       {
         "letra": "a",
@@ -26,23 +26,23 @@
   {
     "id": "java-02",
     "numero": 2,
-    "enunciado": "¿Cual es la precision de un tipo de dato byte?",
+    "enunciado": "¿Cuál es el tamaño del tipo de dato byte?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "8 bit."
+        "texto": "8 bits."
       },
       {
         "letra": "b",
-        "texto": "16 bit."
+        "texto": "16 bits."
       },
       {
         "letra": "c",
-        "texto": "32 bit."
+        "texto": "32 bits."
       },
       {
         "letra": "d",
-        "texto": "64 bit."
+        "texto": "64 bits."
       }
     ],
     "correcta": "a"
@@ -50,23 +50,23 @@
   {
     "id": "java-03",
     "numero": 3,
-    "enunciado": "¿Cual es la precision de un tipo de dato int?",
+    "enunciado": "¿Cuál es el tamaño del tipo de dato int?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "8 bit."
+        "texto": "8 bits."
       },
       {
         "letra": "b",
-        "texto": "16 bit."
+        "texto": "16 bits."
       },
       {
         "letra": "c",
-        "texto": "32 bit."
+        "texto": "32 bits."
       },
       {
         "letra": "d",
-        "texto": "64 bit."
+        "texto": "64 bits."
       }
     ],
     "correcta": "c"
@@ -74,23 +74,23 @@
   {
     "id": "java-04",
     "numero": 4,
-    "enunciado": "¿Cual de la lista no es un tipo de dato en Java?",
+    "enunciado": "¿Cuál de estos no es un tipo de dato primitivo de Java?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Byte."
+        "texto": "byte"
       },
       {
         "letra": "b",
-        "texto": "Float."
+        "texto": "float"
       },
       {
         "letra": "c",
-        "texto": "Double."
+        "texto": "double"
       },
       {
         "letra": "d",
-        "texto": "Single."
+        "texto": "single"
       }
     ],
     "correcta": "d"
@@ -98,23 +98,23 @@
   {
     "id": "java-05",
     "numero": 5,
-    "enunciado": "¿Cual es la precision de un tipo de dato long?",
+    "enunciado": "¿Cuál es el tamaño del tipo de dato long?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "8 bit."
+        "texto": "8 bits."
       },
       {
         "letra": "b",
-        "texto": "16 bit."
+        "texto": "16 bits."
       },
       {
         "letra": "c",
-        "texto": "32 bit."
+        "texto": "32 bits."
       },
       {
         "letra": "d",
-        "texto": "64 bit."
+        "texto": "64 bits."
       }
     ],
     "correcta": "d"
@@ -122,23 +122,23 @@
   {
     "id": "java-06",
     "numero": 6,
-    "enunciado": "¿Cual es la precision de un tipo de dato short?",
+    "enunciado": "¿Cuál es el tamaño del tipo de dato short?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "8 bit."
+        "texto": "8 bits."
       },
       {
         "letra": "b",
-        "texto": "16 bit."
+        "texto": "16 bits."
       },
       {
         "letra": "c",
-        "texto": "32 bit."
+        "texto": "32 bits."
       },
       {
         "letra": "d",
-        "texto": "64 bit."
+        "texto": "64 bits."
       }
     ],
     "correcta": "b"
@@ -146,23 +146,23 @@
   {
     "id": "java-07",
     "numero": 7,
-    "enunciado": "¿Genera Java codigo fuente?",
+    "enunciado": "¿El compilador de Java (javac) genera código fuente?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Si, genera codigo fuente."
+        "texto": "Sí, genera código fuente."
       },
       {
         "letra": "b",
-        "texto": "No, genera bytecodes."
+        "texto": "No, genera bytecode."
       },
       {
         "letra": "c",
-        "texto": "Depende del compilador que utilicemos."
+        "texto": "Depende del compilador que se utilice."
       },
       {
         "letra": "d",
-        "texto": "Si, pero solo para sistemas Windows."
+        "texto": "Sí, pero solo para sistemas Windows."
       }
     ],
     "correcta": "b"
@@ -170,23 +170,23 @@
   {
     "id": "java-08",
     "numero": 8,
-    "enunciado": "¿Que se entiende por herencia en Java?",
+    "enunciado": "¿Qué se entiende por herencia en Java?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Ocurre al creer varios metodos en una clase."
+        "texto": "Crear varios métodos en una clase."
       },
       {
         "letra": "b",
-        "texto": "Es la accion de crear clases derivadas de una clase b."
+        "texto": "Crear clases derivadas a partir de una clase base."
       },
       {
         "letra": "c",
-        "texto": "Ocurre al crear un metodo sin retorno."
+        "texto": "Crear un método sin valor de retorno."
       },
       {
         "letra": "d",
-        "texto": "Ocurre al definir variables en una clase."
+        "texto": "Definir variables en una clase."
       }
     ],
     "correcta": "b"
@@ -194,23 +194,23 @@
   {
     "id": "java-09",
     "numero": 9,
-    "enunciado": "¿En que se basa el polimorfismo?",
+    "enunciado": "¿En qué se basa el polimorfismo?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "En declarar metodos en una clase."
+        "texto": "En declarar métodos en una clase."
       },
       {
         "letra": "b",
-        "texto": "En crear clases y metodos en un programa."
+        "texto": "En crear clases y métodos en un programa."
       },
       {
         "letra": "c",
-        "texto": "En utilizar un mismo metodo para distintos objetos."
+        "texto": "En que objetos de distintas clases respondan cada uno a su manera a un mismo método."
       },
       {
         "letra": "d",
-        "texto": "En utilizar un metodo para un solo objeto."
+        "texto": "En utilizar un método para un solo objeto."
       }
     ],
     "correcta": "c"
@@ -218,23 +218,23 @@
   {
     "id": "java-10",
     "numero": 10,
-    "enunciado": "¿Que es una cadena?",
+    "enunciado": "¿Qué es una cadena (String) en Java?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Es una clase que no puede ser instanciada."
+        "texto": "Una clase que no puede ser instanciada."
       },
       {
         "letra": "b",
-        "texto": "Secuencia de caracteres delimitada entre dobles comillas."
+        "texto": "Una secuencia de caracteres, que en el código se escribe entre comillas dobles."
       },
       {
         "letra": "c",
-        "texto": "Es un metodo abstracto."
+        "texto": "Un método abstracto."
       },
       {
         "letra": "d",
-        "texto": "Son caracteres sin dobles comillas."
+        "texto": "Un único carácter, que en el código se escribe entre comillas simples."
       }
     ],
     "correcta": "b"
@@ -242,15 +242,15 @@
   {
     "id": "java-11",
     "numero": 11,
-    "enunciado": "Las variables son datos que..",
+    "enunciado": "Las variables son datos que:",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Dato que no cambia."
+        "texto": "No cambian."
       },
       {
         "letra": "b",
-        "texto": "Dato que puede cambiar."
+        "texto": "Pueden cambiar."
       },
       {
         "letra": "c",
@@ -258,7 +258,7 @@
       },
       {
         "letra": "d",
-        "texto": "Ninduna de las anteriores."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "b"
@@ -266,19 +266,19 @@
   {
     "id": "java-12",
     "numero": 12,
-    "enunciado": "Las librerias se llaman dentro de:",
+    "enunciado": "En Java, ¿qué palabra clave se usa para traer a un archivo las clases de una librería?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Package."
+        "texto": "import"
       },
       {
         "letra": "b",
-        "texto": "Public class."
+        "texto": "package"
       },
       {
         "letra": "c",
-        "texto": "Void main."
+        "texto": "class"
       },
       {
         "letra": "d",
@@ -290,19 +290,19 @@
   {
     "id": "java-13",
     "numero": 13,
-    "enunciado": "¿Cual es la estructura que permite inicializar el programa?",
+    "enunciado": "¿Qué elemento inicia la ejecución de un programa en Java?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Public class."
+        "texto": "La declaración public class."
       },
       {
         "letra": "b",
-        "texto": "Void main."
+        "texto": "El método main."
       },
       {
         "letra": "c",
-        "texto": "System.out"
+        "texto": "El objeto System.out."
       },
       {
         "letra": "d",
@@ -314,19 +314,19 @@
   {
     "id": "java-14",
     "numero": 14,
-    "enunciado": "El double se aplica para datos tipo:",
+    "enunciado": "El tipo de dato double se usa para guardar:",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Entero."
+        "texto": "Números enteros."
       },
       {
         "letra": "b",
-        "texto": "Decimales."
+        "texto": "Números con decimales."
       },
       {
         "letra": "c",
-        "texto": "Caracter."
+        "texto": "Caracteres."
       },
       {
         "letra": "d",
@@ -338,19 +338,19 @@
   {
     "id": "java-15",
     "numero": 15,
-    "enunciado": "¿Que es JVM?",
+    "enunciado": "¿Qué es la JVM?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Java Virtual Memory: el gestor de memoria virtual de java que permite liberar memoria RAM, moviendo objetos java a una zona de disco duro."
+        "texto": "Java Virtual Memory: el gestor de memoria virtual de Java, que libera memoria RAM moviendo objetos a una zona del disco duro."
       },
       {
         "letra": "b",
-        "texto": "Java Virtual Machine: la maquiena virtual java que traduce el bytecode para que se ejecute en la plataforma donde esta implementada."
+        "texto": "Java Virtual Machine: la máquina virtual de Java, que traduce el bytecode para que se ejecute en la plataforma donde está instalada."
       },
       {
         "letra": "c",
-        "texto": "Java V Mobile: la version 5 de java para dispositivos mobiles."
+        "texto": "Java V Mobile: la versión 5 de Java para dispositivos móviles."
       }
     ],
     "correcta": "b"
@@ -358,23 +358,23 @@
   {
     "id": "java-16",
     "numero": 16,
-    "enunciado": "La sobrecarga de metodos..",
+    "enunciado": "La sobrecarga de métodos:",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Se da cuando una clase implementa un metodo existente en la clase 'padre'."
+        "texto": "Se da cuando una clase vuelve a definir un método heredado de su clase padre."
       },
       {
         "letra": "b",
-        "texto": "Se da cuando existe mas de un metodo con el mismo nombre y distintos argumentos en una clase."
+        "texto": "Se da cuando una clase tiene más de un método con el mismo nombre y distintos parámetros."
       },
       {
         "letra": "c",
-        "texto": "No es una caracteristica de la orientacion a objetos."
+        "texto": "Se da cuando una clase tiene dos métodos con el mismo nombre y los mismos parámetros."
       },
       {
         "letra": "d",
-        "texto": "Se permite en C++ pero no en Java."
+        "texto": "Se permite en C++, pero no en Java."
       }
     ],
     "correcta": "b"
@@ -382,23 +382,23 @@
   {
     "id": "java-17",
     "numero": 17,
-    "enunciado": "¿En que tipo de objeto se transforma un JSP cuando se compila en el servidor?",
+    "enunciado": "¿En qué se transforma una página JSP (Jakarta Server Pages, antes JavaServer Pages) cuando se compila en el servidor?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "XMLObject."
+        "texto": "XMLObject"
       },
       {
         "letra": "b",
-        "texto": "Servlet."
+        "texto": "Servlet"
       },
       {
         "letra": "c",
-        "texto": "JSPWebPageImpl."
+        "texto": "JSPWebPageImpl"
       },
       {
         "letra": "d",
-        "texto": "WebService."
+        "texto": "WebService"
       }
     ],
     "correcta": "b"
@@ -406,11 +406,11 @@
   {
     "id": "java-18",
     "numero": 18,
-    "enunciado": "Las clases abstractas..",
+    "enunciado": "Las clases abstractas:",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Tienen que contener al menos un metodo abstracto."
+        "texto": "Tienen que contener al menos un método abstracto."
       },
       {
         "letra": "b",
@@ -422,7 +422,7 @@
       },
       {
         "letra": "d",
-        "texto": "Pueden mezclar metodos abstractos y no abstractos."
+        "texto": "Pueden mezclar métodos abstractos y no abstractos."
       }
     ],
     "correcta": "d"
@@ -430,7 +430,7 @@
   {
     "id": "java-19",
     "numero": 19,
-    "enunciado": "El exito de java radico en la posibilidad de instalar un componente, conocido como Applet, en un navegador web, y con el boom de internet fue posible extender este concepto a cualquier pagina web y comenzar a ejecutar aplicaciones Java en cualquier parte del mundo.",
+    "enunciado": "En sus comienzos, Java se hizo conocido en parte gracias a los applets, pequeños programas que se ejecutaban dentro de una página web. Hoy los navegadores ya no los admiten.",
     "opciones": [
       {
         "letra": "a",
@@ -446,31 +446,31 @@
   {
     "id": "java-20",
     "numero": 20,
-    "enunciado": "¿Cual de las siguientes caracteristicas corresponde al lenguaje Java?",
+    "enunciado": "¿Cuál de las siguientes características corresponde al lenguaje Java?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Independiente de Plataforma."
+        "texto": "Es independiente de la plataforma."
       },
       {
         "letra": "b",
-        "texto": "Orientado a Objetos."
+        "texto": "Está orientado a objetos."
       },
       {
         "letra": "c",
-        "texto": "Multi-hilos."
+        "texto": "Admite múltiples hilos."
       },
       {
-        "letra": "e",
-        "texto": "Todas son correctas."
+        "letra": "d",
+        "texto": "Todas las anteriores."
       }
     ],
-    "correcta": "e"
+    "correcta": "d"
   },
   {
     "id": "java-21",
     "numero": 21,
-    "enunciado": "A diferencia de lenguajes estructurados (como el lenguaje C), Java define clases para ordenar, clasificar y modelar la informacion de los sistemas de informacion, cualquiera que este sea. Los objetos agrupan estructuras encapsuladas y contienen tanto sus datos como los metodos (o funciones) que manipulan esos datos.",
+    "enunciado": "A diferencia de los lenguajes procedurales, como C, Java define clases para ordenar, clasificar y modelar la información de los sistemas. Los objetos contienen tanto sus datos como los métodos (o funciones) que los manipulan.",
     "opciones": [
       {
         "letra": "a",
@@ -486,7 +486,7 @@
   {
     "id": "java-22",
     "numero": 22,
-    "enunciado": "La Java Virtual Machine (JVM) permite que nuestra aplicacion utilice recursos fuera del espacio y recursos asignados. (no lo permite).",
+    "enunciado": "La máquina virtual de Java (JVM) permite que una aplicación siga creando objetos aunque ya no quede memoria disponible para ellos.",
     "opciones": [
       {
         "letra": "a",
@@ -502,7 +502,7 @@
   {
     "id": "java-23",
     "numero": 23,
-    "enunciado": "¿Cual de los siguientes no es un Tipo de Dato Referenciado (Tipo Object) en Java?",
+    "enunciado": "¿Cuál de los siguientes no es un tipo de dato por referencia en Java?",
     "opciones": [
       {
         "letra": "a",
@@ -514,7 +514,7 @@
       },
       {
         "letra": "c",
-        "texto": "Flotantes."
+        "texto": "Flotantes (float)."
       },
       {
         "letra": "d",
@@ -526,7 +526,7 @@
   {
     "id": "java-24",
     "numero": 24,
-    "enunciado": "No es necesario el uso de operadores para realizar cualquier tipo de calculo y/o crear nuestros algoritmos.",
+    "enunciado": "En Java, los operadores solo sirven para hacer cálculos matemáticos, como sumar o restar.",
     "opciones": [
       {
         "letra": "a",
@@ -542,7 +542,7 @@
   {
     "id": "java-25",
     "numero": 25,
-    "enunciado": "La estructuras if/else puede tener sentencias anidadas, es decir, un if dentro de otro.",
+    "enunciado": "La estructura if/else puede tener sentencias anidadas, es decir, un if dentro de otro.",
     "opciones": [
       {
         "letra": "a",
@@ -558,7 +558,7 @@
   {
     "id": "java-26",
     "numero": 26,
-    "enunciado": "Cuando utilizamos la sentencia if es obligatorio usar el else para que pueda ser ejecutada.",
+    "enunciado": "Cuando se usa la sentencia if, es obligatorio agregar un else para que pueda ejecutarse.",
     "opciones": [
       {
         "letra": "a",
@@ -574,7 +574,7 @@
   {
     "id": "java-27",
     "numero": 27,
-    "enunciado": "Dentro de la estructura switch para que el flujo se detenga y termine la evaluacion de los casos se utiliza la palabra break.",
+    "enunciado": "En un switch tradicional (con case y dos puntos), la palabra break sirve para salir y no seguir con los casos siguientes.",
     "opciones": [
       {
         "letra": "a",
@@ -590,7 +590,7 @@
   {
     "id": "java-28",
     "numero": 28,
-    "enunciado": "La condicion a cumplirse dentro de un ciclo no puede ser determinada por el usuario.",
+    "enunciado": "La condición de un ciclo no puede depender de un dato ingresado por el usuario.",
     "opciones": [
       {
         "letra": "a",
@@ -606,7 +606,7 @@
   {
     "id": "java-29",
     "numero": 29,
-    "enunciado": "Dentro de un ciclo podra ir cualquier sentencia, incluyendo otros ciclos ( a esto se lo conoce como ciclos anidados).",
+    "enunciado": "Dentro de un ciclo puede ir cualquier sentencia, incluso otros ciclos (a esto se lo conoce como ciclos anidados).",
     "opciones": [
       {
         "letra": "a",
@@ -622,7 +622,7 @@
   {
     "id": "java-30",
     "numero": 30,
-    "enunciado": "En el ciclo do while, se evalua el codigo por lo menos una vez aunque esta condicion no sea verdadera, y en cada iteracion, primero se ejecuta el codigo a repetir, y despues se evalua la condicion para saber si el ciclo continua o no.",
+    "enunciado": "En el ciclo do while, el código se ejecuta por lo menos una vez, aunque la condición no sea verdadera: en cada iteración, primero se ejecuta el código y después se evalúa la condición para saber si el ciclo continúa.",
     "opciones": [
       {
         "letra": "a",
@@ -638,7 +638,7 @@
   {
     "id": "java-31",
     "numero": 31,
-    "enunciado": "A diferencia del ciclo while o do while, el ciclo for se forma de tres elementos (inicializacion, evaluacion de condicion e incremento/decremento).",
+    "enunciado": "A diferencia de los ciclos while y do while, el ciclo for tradicional reúne tres elementos entre sus paréntesis: inicialización, condición e incremento o decremento.",
     "opciones": [
       {
         "letra": "a",
@@ -646,7 +646,7 @@
       },
       {
         "letra": "b",
-        "texto": "Falso"
+        "texto": "Falso."
       }
     ],
     "correcta": "a"
@@ -654,15 +654,15 @@
   {
     "id": "java-32",
     "numero": 32,
-    "enunciado": "¿Cual de las siguientes caracteristicas corresponde al concepto de Clases en Java?",
+    "enunciado": "¿Cuál de las siguientes afirmaciones sobre las clases en Java es correcta?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Una clase es una plantilla."
+        "texto": "Una clase es una plantilla para crear objetos."
       },
       {
         "letra": "b",
-        "texto": "Posee atributos y metodos."
+        "texto": "Una clase puede tener atributos y métodos."
       },
       {
         "letra": "c",
@@ -670,7 +670,7 @@
       },
       {
         "letra": "d",
-        "texto": "Todas son correctas."
+        "texto": "Todas las anteriores."
       }
     ],
     "correcta": "d"
@@ -678,19 +678,19 @@
   {
     "id": "java-33",
     "numero": 33,
-    "enunciado": "¿Debemos definir todos los atributos y/o metodos desde un inicio a nuestras clases en Java ?",
+    "enunciado": "En Java, ¿hay que definir todos los atributos y métodos de una clase desde el principio?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Si, siempre."
+        "texto": "Sí, siempre."
       },
       {
         "letra": "b",
-        "texto": "No."
+        "texto": "Sí, porque después la clase no se puede modificar."
       },
       {
         "letra": "c",
-        "texto": "Dependiendo de la metodologia de desarrollo de software que estemos utilizando."
+        "texto": "No, se pueden agregar más adelante, mientras se desarrolla el programa."
       }
     ],
     "correcta": "c"

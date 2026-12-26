@@ -2,7 +2,7 @@
   {
     "id": "internet-01",
     "numero": 1,
-    "enunciado": "Chat : Comunicacion simultanea entre dos o mas personas a traves de Internet",
+    "enunciado": "Chat: comunicación simultánea entre dos o más personas a través de Internet.",
     "opciones": [
       {
         "letra": "a",
@@ -18,7 +18,7 @@
   {
     "id": "internet-02",
     "numero": 2,
-    "enunciado": "MP3 : Metodo de grabacion y reproduccion digital de audio que permite una buena calidad de sonido.",
+    "enunciado": "MP3: formato de audio digital comprimido, que ocupa poco espacio y conserva una buena calidad de sonido.",
     "opciones": [
       {
         "letra": "a",
@@ -34,7 +34,7 @@
   {
     "id": "internet-03",
     "numero": 3,
-    "enunciado": "Hacker : Persona que accede a un sistema informatico.",
+    "enunciado": "Hacker: persona que se encarga de mantener y actualizar un sitio web.",
     "opciones": [
       {
         "letra": "a",
@@ -50,7 +50,7 @@
   {
     "id": "internet-04",
     "numero": 4,
-    "enunciado": "HTML: Lenguaje en el que se escriben las paginas a las que se accede a traves de navegadores de Internet.",
+    "enunciado": "HTML: lenguaje en el que se escriben las páginas a las que se accede a través de navegadores de Internet.",
     "opciones": [
       {
         "letra": "a",
@@ -66,7 +66,7 @@
   {
     "id": "internet-05",
     "numero": 5,
-    "enunciado": "Shareware : Programas informaticos que pueden ser distribuidos sin conexion a Internet.",
+    "enunciado": "Shareware: programas que se pueden usar siempre gratis, sin pagar una licencia.",
     "opciones": [
       {
         "letra": "a",
@@ -82,7 +82,7 @@
   {
     "id": "internet-06",
     "numero": 6,
-    "enunciado": "Banner : Imagen, grafico o texto informativo de gran tamano, que no aparecen en paginas web.",
+    "enunciado": "Banner: imagen, gráfico o texto informativo de gran tamaño que no aparece en páginas web.",
     "opciones": [
       {
         "letra": "a",
@@ -98,7 +98,7 @@
   {
     "id": "internet-07",
     "numero": 7,
-    "enunciado": "Cookie : Conjunto de caracteres que se almacenan en el disco duro o en la memoria temporal de un ordenador cuando accede a algunos sitios web.",
+    "enunciado": "Cookie: conjunto de caracteres que se almacena en el disco duro o en la memoria temporal de una computadora cuando accede a algunos sitios web.",
     "opciones": [
       {
         "letra": "a",
@@ -114,7 +114,7 @@
   {
     "id": "internet-08",
     "numero": 8,
-    "enunciado": "Java : Lenguaje de programacion para la elaboracion de pequenas aplicaciones exportables a la red (applets).",
+    "enunciado": "Java: lenguaje de programación que en sus comienzos se usó para crear applets, pequeñas aplicaciones que se ejecutaban dentro del navegador.",
     "opciones": [
       {
         "letra": "a",
@@ -130,7 +130,7 @@
   {
     "id": "internet-09",
     "numero": 9,
-    "enunciado": "Webmaster : Persona que se encarga de extraer informacion de cualquier sistema informatico con o sin autorizacion.",
+    "enunciado": "Webmaster: persona que se encarga de extraer información de cualquier sistema informático, con o sin autorización.",
     "opciones": [
       {
         "letra": "a",
@@ -146,7 +146,7 @@
   {
     "id": "internet-10",
     "numero": 10,
-    "enunciado": "Download : Proceso de transferir informacion desde un servidor de informacion al propio ordenador personal.",
+    "enunciado": "Download (descarga): proceso de transferir información desde un servidor a la computadora personal.",
     "opciones": [
       {
         "letra": "a",
@@ -162,7 +162,7 @@
   {
     "id": "internet-11",
     "numero": 11,
-    "enunciado": "URL : Sistema unificado de identificacion de recursos en la red.",
+    "enunciado": "URL: dirección que identifica un recurso en la red y permite ubicarlo.",
     "opciones": [
       {
         "letra": "a",
@@ -178,7 +178,7 @@
   {
     "id": "internet-12",
     "numero": 12,
-    "enunciado": "News : Sistema que se utiliza para crear hojas de calculo o de texto.",
+    "enunciado": "News: sistema que se utiliza para crear hojas de cálculo o de texto.",
     "opciones": [
       {
         "letra": "a",
@@ -194,7 +194,7 @@
   {
     "id": "internet-13",
     "numero": 13,
-    "enunciado": "Bug : Error descubierto al ejecutar un programa informatico.",
+    "enunciado": "Bug: error en un programa informático.",
     "opciones": [
       {
         "letra": "a",
@@ -210,7 +210,7 @@
   {
     "id": "internet-14",
     "numero": 14,
-    "enunciado": "Linux : Version libre de distribucion del sistema operativo Mac-Os.",
+    "enunciado": "Linux: versión de libre distribución del sistema operativo macOS.",
     "opciones": [
       {
         "letra": "a",
@@ -226,7 +226,7 @@
   {
     "id": "internet-15",
     "numero": 15,
-    "enunciado": "Gif : Formato grafico utilizado para representar ficheros en la red.",
+    "enunciado": "GIF: formato gráfico utilizado para mostrar imágenes en la red.",
     "opciones": [
       {
         "letra": "a",
@@ -242,7 +242,7 @@
   {
     "id": "internet-16",
     "numero": 16,
-    "enunciado": "Domain : Conjunto de numeros binarios utilizados para crear una pagina web.",
+    "enunciado": "Domain (dominio): conjunto de números binarios utilizados para crear una página web.",
     "opciones": [
       {
         "letra": "a",
@@ -258,7 +258,7 @@
   {
     "id": "internet-17",
     "numero": 17,
-    "enunciado": "Irc : Protocolo mundial que permite comunicarse por escrito entre si a traves del ordenador a varias personas en tiempo real.",
+    "enunciado": "IRC: protocolo mundial que permite a varias personas comunicarse por escrito entre sí, en tiempo real, a través de la computadora.",
     "opciones": [
       {
         "letra": "a",
@@ -274,7 +274,7 @@
   {
     "id": "internet-18",
     "numero": 18,
-    "enunciado": "Proxy : Servidor especial encargado, entre otras cosas, de centralizar el trafico entre el Internet y una red privada.",
+    "enunciado": "Proxy: servidor especial encargado, entre otras cosas, de centralizar el tráfico entre Internet y una red privada.",
     "opciones": [
       {
         "letra": "a",
@@ -290,7 +290,7 @@
   {
     "id": "internet-19",
     "numero": 19,
-    "enunciado": "FTP : Protocolo que permite a un usuario de un sistema acceder a, y transferir desde, otro sistema de una red.",
+    "enunciado": "FTP: protocolo que permite a un usuario de un sistema acceder a otro sistema de una red y transferir archivos entre ambos.",
     "opciones": [
       {
         "letra": "a",
@@ -306,7 +306,7 @@
   {
     "id": "internet-20",
     "numero": 20,
-    "enunciado": "Host : Sistema de recopilacion de informacion para su posterior almacenamiento en la red.",
+    "enunciado": "Host: sistema de recopilación de información para su posterior almacenamiento en la red.",
     "opciones": [
       {
         "letra": "a",
@@ -322,7 +322,7 @@
   {
     "id": "internet-21",
     "numero": 21,
-    "enunciado": "WYSIWYG : Fue la base inicial de la Investigacion sobre redes y constituyo el eje central de estas durante el desarrollo de Internet.",
+    "enunciado": "WYSIWYG: fue la base inicial de la investigación sobre redes y constituyó el eje central de estas durante el desarrollo de Internet.",
     "opciones": [
       {
         "letra": "a",
@@ -338,7 +338,7 @@
   {
     "id": "internet-22",
     "numero": 22,
-    "enunciado": "ARPANET : Tecnica que ofrece la reproduccion exacta en pantalla de un texto tal como apareceria despues en un formato impreso.",
+    "enunciado": "ARPANET: técnica que ofrece la reproducción exacta en pantalla de un texto tal como aparecería después en un formato impreso.",
     "opciones": [
       {
         "letra": "a",
@@ -354,7 +354,7 @@
   {
     "id": "internet-23",
     "numero": 23,
-    "enunciado": "Ping : Programa que se utiliza para comprobar si un destino esta disponible.",
+    "enunciado": "Ping: programa que se utiliza para comprobar si un destino está disponible.",
     "opciones": [
       {
         "letra": "a",
@@ -370,7 +370,7 @@
   {
     "id": "internet-24",
     "numero": 24,
-    "enunciado": "TCP/IP : Se utiliza para clasificar el tipo de Sistemas disponible en la red.",
+    "enunciado": "TCP/IP: se utiliza para clasificar los tipos de sistemas disponibles en la red.",
     "opciones": [
       {
         "letra": "a",
@@ -386,7 +386,7 @@
   {
     "id": "internet-25",
     "numero": 25,
-    "enunciado": "Gopher : Antiguo servicio de informacion distribuida, anterior a la aparicion de Internet.",
+    "enunciado": "Gopher: antiguo servicio de información distribuida, anterior a la aparición de Internet.",
     "opciones": [
       {
         "letra": "a",
@@ -402,7 +402,7 @@
   {
     "id": "internet-26",
     "numero": 26,
-    "enunciado": "Spam : Envio masivo de publicidad por medio de paginas web.",
+    "enunciado": "Spam: correo electrónico que el usuario pidió recibir, como un boletín al que se suscribió.",
     "opciones": [
       {
         "letra": "a",
@@ -418,7 +418,7 @@
   {
     "id": "internet-27",
     "numero": 27,
-    "enunciado": "Thread : El tratamiento de un conjunto de datos a fin de impedir que nadie excepto el destinatario de los mismos pueda leerlos.",
+    "enunciado": "Thread (hilo): tratamiento de un conjunto de datos para impedir que los lea alguien que no sea su destinatario.",
     "opciones": [
       {
         "letra": "a",
@@ -434,7 +434,7 @@
   {
     "id": "internet-28",
     "numero": 28,
-    "enunciado": "Encryption : El tratamiento de un conjunto de datos a fin de impedir que nadie excepto el destinatario de los mismos pueda leerlos.",
+    "enunciado": "Encryption (cifrado): tratamiento de un conjunto de datos para impedir que los lea alguien que no sea su destinatario.",
     "opciones": [
       {
         "letra": "a",
@@ -450,7 +450,7 @@
   {
     "id": "internet-29",
     "numero": 29,
-    "enunciado": "FAQs : Referidas a un tema especifico, es una lista de preguntas realizadas con mayor frecuencia y sus respuestas.",
+    "enunciado": "FAQ: lista de las preguntas más frecuentes sobre un tema específico, con sus respuestas.",
     "opciones": [
       {
         "letra": "a",
@@ -466,7 +466,7 @@
   {
     "id": "internet-30",
     "numero": 30,
-    "enunciado": "VRML : Lenguaje no-propietario y multiplataforma creado para describir mundos virtuales en tres dimensiones (3D).",
+    "enunciado": "VRML: lenguaje no propietario y multiplataforma creado para describir mundos virtuales en tres dimensiones (3D).",
     "opciones": [
       {
         "letra": "a",

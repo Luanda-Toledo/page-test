@@ -2,7 +2,7 @@
   {
     "id": "hardware-01",
     "numero": 1,
-    "enunciado": "Existen dos tipos de programas atendiendo al proceso de instalacion:",
+    "enunciado": "Según el proceso de instalación, existen dos tipos de programas:",
     "opciones": [
       {
         "letra": "a",
@@ -26,7 +26,7 @@
   {
     "id": "hardware-02",
     "numero": 2,
-    "enunciado": "¿Que componente se coloca en el socket (zocalo principal) de la placa base?",
+    "enunciado": "¿Qué componente se coloca en el socket (zócalo principal) de la placa base?",
     "opciones": [
       {
         "letra": "a",
@@ -42,7 +42,7 @@
       },
       {
         "letra": "d",
-        "texto": "Fuente de alimentacion."
+        "texto": "Fuente de alimentación."
       }
     ],
     "correcta": "c"
@@ -50,15 +50,15 @@
   {
     "id": "hardware-03",
     "numero": 3,
-    "enunciado": "El circuito impreso al que se conectan el resto de los componentes del ordenador, se denomina:",
+    "enunciado": "El circuito impreso al que se conectan los demás componentes de la computadora se denomina:",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Matriz de conexion."
+        "texto": "Matriz de conexión."
       },
       {
         "letra": "b",
-        "texto": "Ranura de espansion."
+        "texto": "Ranura de expansión."
       },
       {
         "letra": "c",
@@ -74,7 +74,7 @@
   {
     "id": "hardware-04",
     "numero": 4,
-    "enunciado": "El ordenador se puede definir como una maquina compuesta de elementos fisicos (hardware), en su mayoria de origen electrico-electronico, capaz de realizar una gran variedad de trabajos a gran velocidad y gran precision.",
+    "enunciado": "La computadora se puede definir como una máquina compuesta de elementos físicos (hardware), en su mayoría de origen eléctrico-electrónico, capaz de realizar una gran variedad de trabajos a gran velocidad y con gran precisión.",
     "opciones": [
       {
         "letra": "a",
@@ -90,15 +90,15 @@
   {
     "id": "hardware-05",
     "numero": 5,
-    "enunciado": "Marca de los siguientes componentes de un ordenador los que se consideran unidades de almacenamiento.",
+    "enunciado": "¿Cuál de los siguientes componentes de una computadora es una unidad de almacenamiento?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Tarjeta grafica."
+        "texto": "Tarjeta gráfica."
       },
       {
         "letra": "b",
-        "texto": "Disco duro y unidad de red."
+        "texto": "Disco duro."
       },
       {
         "letra": "c",
@@ -110,23 +110,23 @@
   {
     "id": "hardware-06",
     "numero": 6,
-    "enunciado": "Las carpetas comprimidas ______ se identifican por el icono de tres libros de colores atados con cinturon.",
+    "enunciado": "El icono de tres libros de colores atados con un cinturón es el de un programa cuyo formato propio de archivos comprimidos es:",
     "opciones": [
       {
         "letra": "a",
-        "texto": "arj"
+        "texto": "ARJ."
       },
       {
         "letra": "b",
-        "texto": "zip"
+        "texto": "ZIP."
       },
       {
         "letra": "c",
-        "texto": "rar"
+        "texto": "RAR."
       },
       {
         "letra": "d",
-        "texto": "Iharc"
+        "texto": "LHARC."
       }
     ],
     "correcta": "c"
@@ -134,19 +134,19 @@
   {
     "id": "hardware-07",
     "numero": 7,
-    "enunciado": "Con las carpetas comprimidas conseguimos siempre una nueva carpeta que ocupa mucho menos espacio que la original.",
+    "enunciado": "¿Un archivo comprimido ocupa siempre mucho menos espacio que el original?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Depende del tipo de archivo que contenga."
+        "texto": "No, depende del tipo de archivo que contenga."
       },
       {
         "letra": "b",
-        "texto": "No, nunca conseguimos ahorrar mas de 80% de espacio."
+        "texto": "No, y nunca se puede ahorrar más del 80 % del espacio."
       },
       {
         "letra": "c",
-        "texto": "Siempre se ahorra mucho espacio."
+        "texto": "Sí, siempre se ahorra mucho espacio."
       }
     ],
     "correcta": "a"
@@ -158,19 +158,19 @@
     "opciones": [
       {
         "letra": "a",
-        "texto": "Conjuntos de dispositivos externos de la pc."
+        "texto": "El conjunto de dispositivos externos de la computadora."
       },
       {
         "letra": "b",
-        "texto": "CPU y placamadre."
+        "texto": "La CPU y la placa base."
       },
       {
         "letra": "c",
-        "texto": "Los perifericos de entrada y el CPU."
+        "texto": "Los periféricos de entrada y la CPU."
       },
       {
         "letra": "d",
-        "texto": "Todos los componentes que se pueden tocar de una pc."
+        "texto": "El conjunto de componentes de la computadora que se pueden tocar."
       }
     ],
     "correcta": "d"
@@ -178,23 +178,23 @@
   {
     "id": "hardware-09",
     "numero": 9,
-    "enunciado": "¿Que es el CPU?",
+    "enunciado": "¿Qué es la CPU (unidad central de procesamiento)?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Una parte de la Placa Madre."
+        "texto": "El circuito impreso al que se conectan los demás componentes."
       },
       {
         "letra": "b",
-        "texto": "Un dispositivo de entrada-salida."
+        "texto": "Un dispositivo de entrada y salida."
       },
       {
         "letra": "c",
-        "texto": "El periferico mas importante."
+        "texto": "El periférico más importante."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "d"
@@ -202,7 +202,7 @@
   {
     "id": "hardware-10",
     "numero": 10,
-    "enunciado": "El perisferico de salida mas importante es el disco rigido.",
+    "enunciado": "El disco duro es el periférico de salida más importante.",
     "opciones": [
       {
         "letra": "a",

@@ -26,7 +26,7 @@
   {
     "id": "programacion-02",
     "numero": 2,
-    "enunciado": "if, else, for, while son:",
+    "enunciado": "if, else, for y while son:",
     "opciones": [
       {
         "letra": "a",
@@ -42,7 +42,7 @@
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "b"
@@ -50,23 +50,23 @@
   {
     "id": "programacion-03",
     "numero": 3,
-    "enunciado": "El lenguaje ensamblador se situa:",
+    "enunciado": "El lenguaje ensamblador se sitúa:",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Mas cerca del lenguaje maquina que de los lenguajes de alto nivel."
+        "texto": "Más cerca del lenguaje máquina que de los lenguajes de alto nivel."
       },
       {
         "letra": "b",
-        "texto": "Mas cerca de los lenguajes de alto nivel que del lenguaje maquina."
+        "texto": "Más cerca de los lenguajes de alto nivel que del lenguaje máquina."
       },
       {
         "letra": "c",
-        "texto": "No es un lenguaje de programacion."
+        "texto": "Fuera de los lenguajes de programación."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "a"
@@ -74,23 +74,23 @@
   {
     "id": "programacion-04",
     "numero": 4,
-    "enunciado": "La programacion se puede definir como:",
+    "enunciado": "La programación se puede definir como:",
     "opciones": [
       {
         "letra": "a",
-        "texto": "El proceso de disenar, codificar, depurar y mantener el codigo fuente de programas de ordenador."
+        "texto": "El proceso de diseñar, codificar, depurar y mantener el código fuente de programas de computadora."
       },
       {
         "letra": "b",
-        "texto": "La ejecucion de programas de ordenador desde la linea de comandos."
+        "texto": "La ejecución de programas de computadora desde la línea de comandos."
       },
       {
         "letra": "c",
-        "texto": "La instalacion de programas en sistemas operativos desde la linea de comandos."
+        "texto": "La instalación de programas en sistemas operativos desde la línea de comandos."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "a"
@@ -98,23 +98,23 @@
   {
     "id": "programacion-05",
     "numero": 5,
-    "enunciado": "¿Que es un algoritmo?",
+    "enunciado": "¿Qué es un algoritmo?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Un conjunto de instrucciones o reglas bien definidas, ordenadas y finitas que permiten realizar una actividad mediante pasos sucesivos que no generen dudas a quien deba realizar dicha actividad."
+        "texto": "Un conjunto de instrucciones o reglas bien definidas, ordenadas y finitas que permiten realizar una actividad mediante pasos sucesivos que no generen dudas a quien deba realizarla."
       },
       {
         "letra": "b",
-        "texto": "Es una igualdad entre dos expresiones algebraicas, denominadas miembros, en las que aparecen valores conocidos o datos, y desconocidos o incognitas, relacionados mediante operaciones."
+        "texto": "Una igualdad entre dos expresiones algebraicas, denominadas miembros, en las que aparecen valores conocidos (datos) y desconocidos (incógnitas), relacionados mediante operaciones."
       },
       {
         "letra": "c",
-        "texto": "Es una relacion de variables que pueden ser cuantificadas para calcular el valor de otras de muy dificil o imposible calculo y que suministra una solucion para un problema."
+        "texto": "Una fórmula que relaciona variables para calcular el valor de otra."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "a"
@@ -126,19 +126,19 @@
     "opciones": [
       {
         "letra": "a",
-        "texto": "Una sentencia que permite decidir si se ejecuta o no se ejecuta una sola vez un bloque aislado de codigo."
+        "texto": "Una sentencia que permite decidir si se ejecuta o no, una sola vez, un bloque de código."
       },
       {
         "letra": "b",
-        "texto": "Una sentencia que ejecuta otra sentencia que a su vez ejecuta la primera sentencia."
+        "texto": "Una sentencia que ejecuta otra sentencia que, a su vez, ejecuta la primera."
       },
       {
         "letra": "c",
-        "texto": "Una sentencia que permite ejecutar un bloque aislado de codigo varias veces hasta que se cumpla (o deje de cumplirse) la condicion asignada al bucle."
+        "texto": "Una sentencia que permite ejecutar un bloque de código varias veces, hasta que se cumpla (o deje de cumplirse) la condición asignada al bucle."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "c"
@@ -146,7 +146,7 @@
   {
     "id": "programacion-07",
     "numero": 7,
-    "enunciado": "En un lenguaje debilmente tipado:",
+    "enunciado": "En un lenguaje débilmente tipado:",
     "opciones": [
       {
         "letra": "a",
@@ -158,11 +158,11 @@
       },
       {
         "letra": "c",
-        "texto": "Un valor de un tipo puede ser tratado como de un tipo siempre que se realice una conversion de forma explicita."
+        "texto": "Un valor de un tipo puede ser tratado como de otro tipo solo si se convierte de forma explícita."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "a"
@@ -174,19 +174,19 @@
     "opciones": [
       {
         "letra": "a",
-        "texto": "Modos de compilar el codigo fuente de un programa de ordenador."
+        "texto": "Modos de compilar el código fuente de un programa de computadora."
       },
       {
         "letra": "b",
-        "texto": "Modos de definir pseudocodigo de un programa de ordenador."
+        "texto": "Modos de definir el pseudocódigo de un programa de computadora."
       },
       {
         "letra": "c",
-        "texto": "Paradigmas de programacion."
+        "texto": "Paradigmas de programación."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "c"
@@ -194,23 +194,23 @@
   {
     "id": "programacion-09",
     "numero": 9,
-    "enunciado": "¿Cuales son las faces para la resolucion de problemas con computadoras o algoritmos?",
+    "enunciado": "¿Cuáles son las fases para resolver un problema con una computadora?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Presiso, definido, finito y resultado en tiempo finito."
+        "texto": "Ser preciso, estar definido y ser finito."
       },
       {
         "letra": "b",
-        "texto": "Diagrama de flujo, Diagrama N-S y Pseudocodigo."
+        "texto": "Diagrama de flujo, diagrama N-S (Nassi-Shneiderman) y pseudocódigo."
       },
       {
         "letra": "c",
-        "texto": "Analisis del problema, Diseno del algoritmo y Resolucion en la computadora."
+        "texto": "Análisis del problema, diseño del algoritmo y resolución en la computadora."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "c"
@@ -218,23 +218,23 @@
   {
     "id": "programacion-10",
     "numero": 10,
-    "enunciado": "Las caracteristicas de un algoritmo son:",
+    "enunciado": "Las características de un algoritmo son:",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Diagrama de flujo, Diagrma N-S y Pseudocodigo."
+        "texto": "Diagrama de flujo, diagrama N-S (Nassi-Shneiderman) y pseudocódigo."
       },
       {
         "letra": "b",
-        "texto": "Analisis del problema, Diseno del algoritmo y Resolucion en la computadora."
+        "texto": "Análisis del problema, diseño del algoritmo y resolución en la computadora."
       },
       {
         "letra": "c",
-        "texto": "Presiso, definido, finito y resultado en tiempo finito."
+        "texto": "Ser preciso, estar definido y ser finito."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "c"
@@ -242,23 +242,23 @@
   {
     "id": "programacion-11",
     "numero": 11,
-    "enunciado": "La fase en la que se requiere una clara definicion donde se complete exactamente lo que debe hacer el programa y el resultado o solucion deseada, corresponde a:",
+    "enunciado": "La fase en la que se define con exactitud qué debe hacer el programa y cuál es el resultado o la solución deseada es:",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Analisis del problema."
+        "texto": "Análisis del problema."
       },
       {
         "letra": "b",
-        "texto": "Resolucion en la computadora o implementacion del algoritmo."
+        "texto": "Resolución en la computadora o implementación del algoritmo."
       },
       {
         "letra": "c",
-        "texto": "Diseno del algoritmo."
+        "texto": "Diseño del algoritmo."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "a"
@@ -266,23 +266,23 @@
   {
     "id": "programacion-12",
     "numero": 12,
-    "enunciado": "En esta fase se determina como hace el programa la tarea solicitada. Los metodos utilizados para este proceso se basan en el conocido \"divide y venceras\". Es decir, la resolucion de un problema complejo se realiza dividiendo el problema en subproblemas, y a continuacion estos subproblemas en otros de nivel mas bajo. Esta afirmacion corresponde a la fase de:",
+    "enunciado": "En esta fase se determina cómo hace el programa la tarea solicitada. Los métodos utilizados se basan en el conocido «divide y vencerás»: un problema complejo se divide en subproblemas y, a continuación, estos se dividen en otros de nivel más bajo. ¿De qué fase se trata?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Diseno de algoritmo."
+        "texto": "Diseño del algoritmo."
       },
       {
         "letra": "b",
-        "texto": "Analisis del problema."
+        "texto": "Análisis del problema."
       },
       {
         "letra": "c",
-        "texto": "Resolucion en la computadora o implementacion del algoritmo."
+        "texto": "Resolución en la computadora o implementación del algoritmo."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "a"
@@ -290,23 +290,23 @@
   {
     "id": "programacion-13",
     "numero": 13,
-    "enunciado": "¿Cuales son los pasos para implementar un algoritmo?",
+    "enunciado": "¿Cuáles son los pasos, en orden, para implementar un algoritmo en la computadora?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Programar el modulo, comprobar el modulo, depurar el modulo, etc."
+        "texto": "Definir el problema, dividirlo en subproblemas y dibujar el diagrama de flujo."
       },
       {
         "letra": "b",
-        "texto": "Codificacion, compilacion y ejecucion, verificacion, depuracion, documentacion."
+        "texto": "Codificación, compilación y ejecución, verificación, depuración y documentación."
       },
       {
         "letra": "c",
-        "texto": "Documentacion, depuracion, verificacion, ejecucion, y codificacion."
+        "texto": "Documentación, depuración, verificación, ejecución y codificación."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "b"
@@ -314,19 +314,19 @@
   {
     "id": "programacion-14",
     "numero": 14,
-    "enunciado": "Al ejecutar un programa se pueden producir tres tipos de errores, estos son:",
+    "enunciado": "Al desarrollar un programa se pueden producir tres tipos de errores:",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Errores de compilacion, errores de ejecucion y errores logicos."
+        "texto": "Errores de compilación, errores de ejecución y errores lógicos."
       },
       {
         "letra": "b",
-        "texto": "Diagrama de flujo, Diagrama N-S y Pseudocodigo."
+        "texto": "Diagrama de flujo, diagrama N-S (Nassi-Shneiderman) y pseudocódigo."
       },
       {
         "letra": "c",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "a"
@@ -334,15 +334,15 @@
   {
     "id": "programacion-15",
     "numero": 15,
-    "enunciado": "Los diferentes objetos de informacion con los que un programa trabaja se denominan:",
+    "enunciado": "Los diferentes objetos de información con los que trabaja un programa se denominan:",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Codificacion."
+        "texto": "Codificación."
       },
       {
         "letra": "b",
-        "texto": "Pseudocodigo."
+        "texto": "Pseudocódigo."
       },
       {
         "letra": "c",
@@ -350,7 +350,7 @@
       },
       {
         "letra": "d",
-        "texto": "La anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "c"
@@ -358,19 +358,19 @@
   {
     "id": "programacion-16",
     "numero": 16,
-    "enunciado": "Los tipos de datos mas comunes son:",
+    "enunciado": "Los tipos de datos más comunes son:",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Numericos, caracteres y logicos."
+        "texto": "Numéricos, caracteres y lógicos."
       },
       {
         "letra": "b",
-        "texto": "Constantes, variables y sentencia de asignacion."
+        "texto": "Constantes, variables y sentencia de asignación."
       },
       {
         "letra": "c",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "a"
@@ -378,23 +378,23 @@
   {
     "id": "programacion-17",
     "numero": 17,
-    "enunciado": "¿Que son las constantes?",
+    "enunciado": "¿Qué son las constantes?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Representan los nombres de los objetos de un programa ( constantes, variables, tipos de datos, procedimientos, funciones, etc.)."
+        "texto": "Los nombres de los objetos de un programa (constantes, variables, tipos de datos, procedimientos, funciones, etc.)."
       },
       {
         "letra": "b",
-        "texto": "Son valores que no pueden cambiar en la ejecucion del programa."
+        "texto": "Valores que no pueden cambiar durante la ejecución del programa."
       },
       {
         "letra": "c",
-        "texto": "Son valores que se pueden modificar durante la ejecucion de un programa."
+        "texto": "Valores que se pueden modificar durante la ejecución del programa."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "b"
@@ -402,23 +402,23 @@
   {
     "id": "programacion-18",
     "numero": 18,
-    "enunciado": "¿Que son las variables?",
+    "enunciado": "¿Qué son las variables?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Son valores que no pueden cambiar en la ejecucion del programa."
+        "texto": "Valores que no pueden cambiar durante la ejecución del programa."
       },
       {
         "letra": "b",
-        "texto": "Son valores que se pueden modificar durante la ejecucion de un programa."
+        "texto": "Valores que se pueden modificar durante la ejecución del programa."
       },
       {
         "letra": "c",
-        "texto": "Representan los nombres de los objetos de un programa ( constantes, variables, tipos de datos, procedimientos, funciones, etc.)."
+        "texto": "Los nombres de los objetos de un programa (constantes, variables, tipos de datos, procedimientos, funciones, etc.)."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "b"
@@ -426,23 +426,23 @@
   {
     "id": "programacion-19",
     "numero": 19,
-    "enunciado": "¿Que son los identificadores?",
+    "enunciado": "¿Qué son los identificadores?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Representan los nombres de los objetos de un programa (constantes, variables, tipos de datos, procedimientos, funciones, etc.)."
+        "texto": "Los nombres de los objetos de un programa (constantes, variables, tipos de datos, procedimientos, funciones, etc.)."
       },
       {
         "letra": "b",
-        "texto": "Son valores que no se pueden cambiar en la ejecucion del programa."
+        "texto": "Valores que no pueden cambiar durante la ejecución del programa."
       },
       {
         "letra": "c",
-        "texto": "Son valores que se pueden modificar durante la ejecucion de un programa."
+        "texto": "Valores que se pueden modificar durante la ejecución del programa."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "a"
@@ -450,7 +450,7 @@
   {
     "id": "programacion-20",
     "numero": 20,
-    "enunciado": "Las palabras reservadas es un conjunto de palabras que estan definidas en el lenguaje de programacion, y que no pueden ser utilizadas para otro fin que no sea para el cual fueron definidas originalmente en dicho lenguaje.",
+    "enunciado": "Las palabras reservadas son un conjunto de palabras definidas en el lenguaje de programación que no se pueden utilizar para otro fin que no sea aquel para el que fueron definidas.",
     "opciones": [
       {
         "letra": "a",
@@ -466,23 +466,23 @@
   {
     "id": "programacion-21",
     "numero": 21,
-    "enunciado": "¿Que es un IDE?",
+    "enunciado": "¿Qué es un IDE?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Donde se desarrola el programador."
+        "texto": "El lugar donde trabaja el programador."
       },
       {
         "letra": "b",
-        "texto": "Entorno de Desarrollo Integrado."
+        "texto": "Un entorno de desarrollo integrado."
       },
       {
         "letra": "c",
-        "texto": "Una herramienta del copilador."
+        "texto": "Una herramienta del compilador."
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas."
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "b"
@@ -490,23 +490,23 @@
   {
     "id": "programacion-22",
     "numero": 22,
-    "enunciado": "¿Cual es la forma correca de declarar un variable?",
+    "enunciado": "En Java, ¿cuál es la forma correcta de declarar una variable?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "tipoDatos nombreVariables"
+        "texto": "tipoDeDato nombreDeVariable;"
       },
       {
         "letra": "b",
-        "texto": "nombre_de_la_variable"
+        "texto": "nombreDeVariable;"
       },
       {
         "letra": "c",
-        "texto": "nombrevariable tipoDatos"
+        "texto": "nombreDeVariable tipoDeDato;"
       },
       {
         "letra": "d",
-        "texto": "Las anteriores respuestas no son correctas"
+        "texto": "Ninguna de las anteriores."
       }
     ],
     "correcta": "a"
@@ -514,7 +514,7 @@
   {
     "id": "programacion-23",
     "numero": 23,
-    "enunciado": "¿Que es un paradigma de programacion?",
+    "enunciado": "¿Qué es un paradigma de programación?",
     "opciones": [
       {
         "letra": "a",
@@ -522,7 +522,7 @@
       },
       {
         "letra": "b",
-        "texto": "Un programa que traduce el codigo a lenguaje maquina."
+        "texto": "Un programa que traduce el código a lenguaje máquina."
       },
       {
         "letra": "c",
@@ -530,7 +530,7 @@
       },
       {
         "letra": "d",
-        "texto": "Una version de un lenguaje de programacion."
+        "texto": "Una versión de un lenguaje de programación."
       }
     ],
     "correcta": "a"
@@ -538,19 +538,19 @@
   {
     "id": "programacion-24",
     "numero": 24,
-    "enunciado": "¿Caracteristicas de la programacion estructurada?",
+    "enunciado": "¿Qué estructuras de control utiliza la programación estructurada?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Seguridad de funcionamiento."
+        "texto": "Secuencia."
       },
       {
         "letra": "b",
-        "texto": "Aplicacion de diferentes campos de administracion."
+        "texto": "Selección, por ejemplo con if."
       },
       {
         "letra": "c",
-        "texto": "El lenguaje de programacion puede ser leido e interpretado facilmente por cualquier sujeto que se dedique a este campo."
+        "texto": "Repetición, por ejemplo con while."
       },
       {
         "letra": "d",
@@ -562,7 +562,7 @@
   {
     "id": "programacion-25",
     "numero": 25,
-    "enunciado": "La metodologia de programacion es un conjunto de fases o etapas orientadas a resolver un problema especifico.",
+    "enunciado": "La metodología de programación es un conjunto de fases o etapas orientadas a resolver un problema específico.",
     "opciones": [
       {
         "letra": "a",
@@ -578,7 +578,7 @@
   {
     "id": "programacion-26",
     "numero": 26,
-    "enunciado": "Instruccion que permite almacenar un valor en una variable:",
+    "enunciado": "¿Qué instrucción guarda en una variable el resultado de un cálculo, como en total = precio * cantidad?",
     "opciones": [
       {
         "letra": "a",
@@ -586,7 +586,7 @@
       },
       {
         "letra": "b",
-        "texto": "Asignar"
+        "texto": "Asignar."
       },
       {
         "letra": "c",
@@ -602,23 +602,23 @@
   {
     "id": "programacion-27",
     "numero": 27,
-    "enunciado": "El diagrama de flujo es la representacion grafica de un algoritmo, donde se visualiza el flujo de los datos y las operaciones(procesos) de un programa. Se caracteriza por:",
+    "enunciado": "¿Cuál de estas afirmaciones sobre los diagramas de flujo es correcta?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Que debe ser construido herramientas muy tecnicas."
+        "texto": "Solo se pueden construir con herramientas muy técnicas."
       },
       {
         "letra": "b",
-        "texto": "Utilizar formas geometricas elementales."
+        "texto": "Se escriben en un lenguaje de programación."
       },
       {
         "letra": "c",
-        "texto": "Su sencillez, claridad, uso de normas y simbolos, flexibilidad."
+        "texto": "Representan los pasos de un algoritmo con símbolos y flechas."
       },
       {
         "letra": "d",
-        "texto": "Requerir un buen analisis del problema."
+        "texto": "Reemplazan el análisis del problema."
       }
     ],
     "correcta": "c"
@@ -626,23 +626,23 @@
   {
     "id": "programacion-28",
     "numero": 28,
-    "enunciado": "En caso de presentarse una falla de sintaxis, en el proceso de programacion, se procede a:",
+    "enunciado": "¿Qué conviene hacer cuando aparece un error de sintaxis al programar?",
     "opciones": [
       {
         "letra": "a",
-        "texto": "Ignorar los errores y ejecutar el programa."
+        "texto": "Ignorar el error y ejecutar el programa."
       },
       {
         "letra": "b",
-        "texto": "Comprender el mensaje de error que reporta el ambiente de programacion, examinar el codigo del programa para identificar en cual instruccion se encuentra la falla, corregir la falla, probar el programa de nuevo."
+        "texto": "Leer el mensaje de error, ubicar la instrucción que falla, corregirla y volver a probar el programa."
       },
       {
         "letra": "c",
-        "texto": "Examinar el codigo del programa para identificar en cual instruccion se encuentra la falla, comprender el mensaje de error que reporta el ambiente de programacion."
+        "texto": "Leer el mensaje de error y ubicar la instrucción que falla, sin corregirla."
       },
       {
         "letra": "d",
-        "texto": "Examinar el codigo del programa para identificar en cual instruccion se encuentra la falla, corregir la falla."
+        "texto": "Corregir la instrucción que falla, sin volver a probar el programa."
       }
     ],
     "correcta": "b"
@@ -654,7 +654,7 @@
     "opciones": [
       {
         "letra": "a",
-        "texto": "El que permite traducir un programa escrito en un lenguaje de programacion a lenguaje maquina."
+        "texto": "Un programa que traduce el código escrito en un lenguaje de programación a otro lenguaje, como el lenguaje máquina."
       },
       {
         "letra": "b",
@@ -662,11 +662,11 @@
       },
       {
         "letra": "c",
-        "texto": "Una instruccion."
+        "texto": "Una instrucción."
       },
       {
         "letra": "d",
-        "texto": "Una directiva de pre procesamiento."
+        "texto": "Una directiva de preprocesamiento."
       }
     ],
     "correcta": "a"
