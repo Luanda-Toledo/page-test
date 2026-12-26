@@ -45,6 +45,7 @@ El repositorio ya está ordenado y el sitio original se puede ver en Docker. **E
 - [React con TypeScript](docs/decisiones/2026-12-25-react-typescript.md) para las piezas y, más adelante, las pantallas.
 - [Storybook](docs/decisiones/2026-12-26-storybook.md) para el catálogo.
 - [Java 25](docs/decisiones/2026-12-25-java.md) y [Spring Boot](docs/decisiones/2026-12-25-spring-boot.md) para el backend, que por ahora solo arranca.
+- [GitHub Actions](docs/decisiones/2026-12-26-controles-automaticos.md) para los [controles de cada PR](docs/controles.md).
 - [MySQL, con una base nueva](docs/decisiones/2026-12-25-base-nueva-mysql.md), dentro de Docker. Todavía no tiene tablas.
 
 Todas las partes van a estar en [este mismo repositorio](docs/decisiones/2026-12-25-monorepo.md).
@@ -59,7 +60,7 @@ Todas las partes van a estar en [este mismo repositorio](docs/decisiones/2026-12
 | [`services/`](services/README.md) | El backend | Con las preguntas y los enlaces en datos, y el backend que arranca, sin funciones |
 | [`packages/`](packages/README.md) | Diseño, textos y tipos compartidos | El diseño; el resto, planeado |
 | [`infra/`](infra/README.md) | Docker y configuración local | Levanta el sitio original y el backend nuevo |
-| [`.github/`](.github/pull_request_template.md) | La plantilla para proponer cambios | En uso |
+| [`.github/`](docs/controles.md) | Los controles automáticos, el aviso de imágenes nuevas de Java y la [plantilla](.github/pull_request_template.md) para proponer cambios | En uso |
 
 ## Compilar el sitio original
 

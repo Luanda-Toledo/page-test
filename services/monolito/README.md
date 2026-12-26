@@ -12,6 +12,6 @@ Para levantarlo con su base, seguí [infra/local](../../infra/local/README.md). 
 | `DB_USER` | El usuario de la base |
 | `DB_PASSWORD` | Su contraseña |
 
-Las pruebas corren al construir la imagen de Docker. Comprueban que, sin base, el chequeo dice que está caído y no muestra datos internos, y que no se publican `env`, `heapdump`, `configprops` ni `beans` de `/actuator`.
+Las pruebas corren al construir la imagen de Docker y en los [controles de cada PR](../../docs/controles.md), que también exigen un mínimo de cobertura. Comprueban que, sin base, el chequeo dice que está caído y no muestra datos internos, y que no se publican `env`, `heapdump`, `configprops` ni `beans` de `/actuator`.
 
 [Volver a services](../README.md)

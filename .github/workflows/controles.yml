@@ -1,0 +1,190 @@
+# Controles de cada PR y de master. Qué mira cada uno y qué hacer si falla: docs/controles.md
+name: Controles
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+# Un commit nuevo en el PR cancela la corrida anterior. En master no se cancela ninguna.
+concurrency:
+  group: controles-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Ningún job recibe permisos si no los pide.
+permissions: {}
+
+env:
+  # La misma imagen que infra/local/Dockerfile.
+  MAVEN: maven:3.9.16-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67d00976
+  OSV: ghcr.io/google/osv-scanner:v2.8.1@sha256:d643fe87a1690564aad3675d994a2b602b03ac8284f54ee832b2222d0c0c2612
+  GITLEAKS: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+
+defaults:
+  run:
+    shell: bash # Corta en el primer error, también en medio de un "|".
+
+jobs:
+  monolito:
+    name: Backend, pruebas y cobertura
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker run --rm -v "$PWD/services/monolito:/src" -w /src "$MAVEN" mvn -B -ntp verify
+
+  diseno:
+    name: Diseño, pruebas y cobertura
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          package-manager-cache: false
+      - run: npm ci
+        working-directory: packages/diseno
+      - run: npm run comprobar # Usa el Chrome que ya trae la máquina de GitHub.
+        working-directory: packages/diseno
+
+  datos:
+    name: Datos iniciales
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          package-manager-cache: false
+      - run: node services/contenido-inicial/comprobar.mjs
+
+  codigo:
+    name: Análisis de código (${{ matrix.lenguaje }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write # Para mostrar los avisos en la pestaña Security.
+    strategy:
+      fail-fast: false
+      matrix:
+        lenguaje: [java-kotlin, javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.lenguaje }}
+          build-mode: none
+          # Las reglas por defecto no ven algunas consultas armadas pegando texto. Las extendidas, sí.
+          queries: security-extended
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        id: analisis
+        with:
+          category: /language:${{ matrix.lenguaje }}
+      # CodeQL avisa pero no falla: este paso es el que frena.
+      - name: Frenar si hay avisos fuera de legacy
+        env:
+          RESULTADOS: ${{ steps.analisis.outputs.sarif-output }}
+        run: |
+          jq -r '.runs[].results[]
+            | {regla: .ruleId, texto: .message.text, lugar: .locations[0].physicalLocation}
+            | select(.lugar.artifactLocation.uri | startswith("legacy/") | not)
+            | "\(.lugar.artifactLocation.uri):\(.lugar.region.startLine) \(.regla): \(.texto)"' \
+            "$RESULTADOS"/*.sarif | tee "$RUNNER_TEMP/avisos.txt"
+          test ! -s "$RUNNER_TEMP/avisos.txt"
+
+  librerias:
+    name: Librerías con fallas conocidas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # El pom.xml no dice las versiones que pone Spring Boot: sin esta lista, OSV no revisa nada y da verde.
+      - name: Listar las librerías del backend
+        run: >-
+          docker run --rm -v "$PWD/services/monolito:/src" -w /src "$MAVEN"
+          mvn -B -ntp cyclonedx:makeBom -DincludeTestScope=true -DoutputFormat=json -DoutputName=monolito.cdx
+      - name: Revisar las del backend
+        run: >-
+          docker run --rm -v "$PWD:/src:ro" -w /src "$OSV" scan source --config .github/osv-scanner.toml
+          -L services/monolito/target/monolito.cdx.json
+      - name: Revisar las demás, menos legacy
+        if: always()
+        run: >-
+          docker run --rm -v "$PWD:/src:ro" -w /src "$OSV" scan source --config .github/osv-scanner.toml
+          -r --x-exclude services/monolito --x-exclude legacy .
+      # Tiene fallas conocidas que no se pueden arreglar: se muestran, pero no frenan.
+      - name: Mostrar las de legacy
+        if: always()
+        run: |
+          codigo=0
+          docker run --rm -v "$PWD/legacy:/src:ro" -w /src "$OSV" scan source --format markdown . > "$RUNNER_TEMP/legacy.md" || codigo=$?
+          { echo '## Librerías de legacy (no frena)'; cat "$RUNNER_TEMP/legacy.md"; } >> "$GITHUB_STEP_SUMMARY"
+          case $codigo in
+            0) ;;
+            1) echo '::warning title=legacy::Tiene librerías con fallas conocidas. La lista está en el resumen de esta corrida.' ;;
+            *) echo '::error title=legacy::No se pudieron revisar sus librerías.'; exit "$codigo" ;;
+          esac
+
+  claves:
+    name: Claves expuestas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # Mira cada commit nuevo: también encuentra una clave que se agregó y se borró después.
+      - name: Buscar claves en los commits nuevos
+        env:
+          DESDE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HASTA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          cantidad=$(git rev-list --count "$DESDE..$HASTA")
+          echo "Commits a mirar: $cantidad"
+          docker run --rm -v "$PWD:/repo:ro" "$GITLEAKS" git /repo --log-opts="-m $DESDE..$HASTA" \
+            --redact=100 --verbose --no-banner --no-color 2>&1 | tee "$RUNNER_TEMP/gitleaks.txt"
+          # Si git falla, gitleaks lo escribe pero termina en verde.
+          if grep -q ' ERR ' "$RUNNER_TEMP/gitleaks.txt"; then
+            echo '::error::gitleaks no pudo leer los commits.'
+            exit 1
+          fi
+
+  # El único obligatorio para mergear. Lleva always(): sin eso, si otro falla, este se saltea y GitHub lo da por bueno.
+  controles:
+    name: Controles
+    if: always()
+    needs: [monolito, diseno, datos, codigo, librerias, claves]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Exigir que todos hayan pasado
+        env:
+          RESULTADOS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$RESULTADOS"
+          jq -e 'all(.[]; .result == "success")' <<< "$RESULTADOS" > /dev/null

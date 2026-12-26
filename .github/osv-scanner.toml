@@ -1,0 +1,6 @@
+# Fallas conocidas que se aceptan por un tiempo. Cómo se usa: docs/controles.md
+#
+# [[IgnoredVulns]]
+# id = "GHSA-xxxx-xxxx-xxxx"
+# effectiveUntil = 2027-03-31
+# reason = "Por qué no nos afecta o por qué todavía no se puede arreglar."
