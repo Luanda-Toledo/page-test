@@ -20,6 +20,9 @@ services:
       retries: 5
       start_period: 90s
     security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    # El arranque entra como root: revisa las carpetas de datos (DAC_READ_SEARCH) y pasa al usuario mysql (SETUID y SETGID).
+    cap_add: ["DAC_READ_SEARCH", "SETGID", "SETUID"]
 
   app:
     build:

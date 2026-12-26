@@ -52,5 +52,6 @@ Las claves quedan fijadas al crear la base. Si las cambiás en `.env`, borrala y
 - **MySQL 9.7.4.1.** Si le preguntás la versión a la base, contesta `9.7.4`: el `.1` es una actualización de seguridad del paquete. Se ve con `docker compose exec db mysqld --version`, que también dice `9.7.4`, y con `docker compose exec db rpm -q mysql-community-server-minimal`, que dice `9.7.4.1`.
 - **La base no se publica** y la aplicación se ve solo desde esta máquina.
 - **La aplicación no corre como administrador** (`root`) dentro del contenedor.
+- **La base arranca con tres permisos de sistema** y MySQL corre sin ninguno. Los tres son para el arranque: revisar las carpetas de datos y pasar al usuario `mysql`. No puede cambiar el dueño de un archivo: si copiás uno al volumen como `root`, la base no levanta hasta que sea de `mysql`.
 
 [Volver a infra](../README.md)
