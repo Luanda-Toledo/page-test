@@ -1,15 +1,15 @@
 # Modelo de amenazas
 
-> **Estado: propuesto.** Casi todo lo que sigue está planeado. Del sitio nuevo existen un [backend](../services/monolito/README.md) que arranca y responde un chequeo de salud, el [paquete de diseño](../packages/diseno/README.md) y las [preguntas pasadas a datos](../services/contenido-inicial/README.md). El [sitio original](../infra/legacy/README.md) se usa solo en una máquina local. No hay nada publicado.
+> **Estado: propuesto**, salvo las [decisiones de la sección 6](#6-decisiones-tomadas), que ya se tomaron. Casi todo lo que sigue está planeado. Del sitio nuevo existen un [backend](../services/monolito/README.md) que arranca y responde un chequeo de salud, el [paquete de diseño](../packages/diseno/README.md) y las [preguntas pasadas a datos](../services/contenido-inicial/README.md). El [sitio original](../infra/legacy/README.md) se usa solo en una máquina local. No hay nada publicado.
 
 Un **modelo de amenazas** dice qué podría salir mal, a propósito o por error, y qué se hace para evitarlo. Se escribe antes de programar: es más barato cambiar una idea que un programa.
 
 1. [Qué protegemos y de quién](#1-qué-protegemos-y-de-quién)
 2. [Cómo leer las tablas](#2-cómo-leer-las-tablas)
 3. [Amenazas](#3-amenazas)
-4. [Lo que ninguna tarea pide](#4-lo-que-ninguna-tarea-pide)
+4. [Lo que se sumó al plan](#4-lo-que-se-sumó-al-plan)
 5. [Riesgos que se aceptan por ahora](#5-riesgos-que-se-aceptan-por-ahora)
-6. [Falta elegir](#6-falta-elegir)
+6. [Decisiones tomadas](#6-decisiones-tomadas)
 7. [Cuándo se revisa](#7-cuándo-se-revisa)
 8. [Fuentes](#8-fuentes)
 
@@ -79,7 +79,7 @@ Las dos columnas se combinan como propone [OWASP](https://owasp.org/www-communit
 
 **Estado:** *planeado* es que no existe. *Parcial* es que una parte ya está, y se dice cuál. Todavía no hay ninguna *hecha*.
 
-"Cómo se evita" es una propuesta: cada tarea la confirma. `D` y un número remiten a [una decisión pendiente](#6-falta-elegir).
+"Cómo se evita" es una propuesta: cada tarea la confirma. `D` y un número remiten a [una decisión tomada](#6-decisiones-tomadas).
 
 ## 3. Amenazas
 
@@ -97,12 +97,12 @@ Las dos columnas se combinan como propone [OWASP](https://owasp.org/www-communit
 
 | N.º | Qué puede pasar | Contra qué | Grave / probable | Cómo se evita | Cómo se va a comprobar | Tarea y estado |
 |---|---|---|---|---|---|---|
-| 6 | Roban una sesión abierta, o una cuenta suspendida sigue adentro | Identidad: sesiones | Alta / media | El *token*, la prueba de que ya entraste, dura poco y va en una cookie que los scripts no leen. Se renueva cada vez: si aparece uno ya usado, se cierra esa sesión. Salir, suspender o cambiar la contraseña corta en el momento, en todos los servicios | Cada servicio rechaza un token vencido, alterado, sin firma, ya renovado o de una cuenta suspendida | MONO-5, WEB-2, MICRO-3, MICRO-6. Planeado |
+| 6 | Roban una sesión abierta, o una cuenta suspendida sigue adentro | Identidad: sesiones | Alta / media | El *token*, la prueba de que ya entraste, dura poco y va en una cookie que los scripts no leen. Se renueva cada vez: si aparece uno ya usado, se cierra esa sesión. Hay que volver a entrar a los 30 días; la administradora, al día o tras una hora sin uso (D3). Salir, suspender o cambiar la contraseña corta en el momento, en todos los servicios | Cada servicio rechaza un token vencido, alterado, sin firma, ya renovado o de una cuenta suspendida | MONO-5, WEB-2, MICRO-3, MICRO-6. Planeado |
 | 7 | Un alias, una nota, una consulta o un mensaje trae un script y corre en el navegador de otra persona (*XSS*) | Identidad, Aprendizaje, Comunidad y, sobre todo, el panel | Alta / media | Todo se muestra como texto, nunca como HTML. Los enlaces se validan. Largo máximo en el servidor | Un texto con etiquetas se ve tal cual en cada campo, en el panel y en los emails | MONO-12, WEB-1, ADMIN-3, ADMIN-4, APREN-11, COMU-8. Planeado |
-| 8 | Se apropian de una cuenta al unirla con Google o GitHub | Identidad: cuentas unidas | Alta / media | Se une por el identificador fijo del proveedor, con el email verificado de los dos lados. La respuesta del proveedor vale solo si el pedido salió de ese navegador. Cómo se une: D4 | Se rechaza un email sin verificar de cada lado, y una respuesta que nadie pidió | MONO-8. Planeado |
-| 9 | Averiguan si un email está registrado | Identidad: email | Media / alta | En el ingreso, la recuperación y los códigos, la misma respuesta y en un tiempo parecido, exista o no la cuenta. En el registro, según D2 | Se comparan las respuestas con un email que existe y otro que no | MONO-5, MONO-6, MONO-7. Planeado |
+| 8 | Se apropian de una cuenta al unirla con Google o GitHub | Identidad: cuentas unidas | Alta / media | Se une por el identificador fijo del proveedor, con el email verificado de los dos lados. La respuesta del proveedor vale solo si el pedido salió de ese navegador. Si el email ya tiene cuenta, se pide entrar a ella y ahí se une (D4) | Se rechaza un email sin verificar de cada lado, una respuesta que nadie pidió y unir sin haber entrado a la cuenta | MONO-8. Planeado |
+| 9 | Averiguan si un email está registrado | Identidad: email | Media / alta | En el ingreso, el registro, la recuperación y los códigos, la misma respuesta y en un tiempo parecido, exista o no la cuenta. Si alguien se registra con un email que ya tiene cuenta, se avisa a ese email (D2) | Se comparan las respuestas con un email que existe y otro que no | MONO-5, MONO-6, MONO-7. Planeado |
 | 10 | Llenan de emails a alguien, o mandan basura por el formulario de contacto | Notificaciones, Administración | Media / alta | Límite por destino y por origen, y "no soy un robot" comprobado en el servidor. El email no repite textos de quien lo pidió | Se piden muchos códigos para el mismo email y salen pocos | MONO-6, MONO-7, ADMIN-4. Planeado |
-| 11 | Hacen trampa con respuestas, tiempo o puntos | Aprendizaje, Comunidad | Media / alta | El servidor corrige, mide el tiempo y suma, sin usar la nota que diga el navegador. Cuándo se ve la correcta, según D5. Si repetir suma, según D7 | La API y el buscador no muestran la correcta antes de lo que fije D5. Un envío tarde, repetido o con puntos inventados no suma | MONO-9, APREN-5, APREN-10, COMU-3, COMU-4, COMU-10, COMU-11. Planeado |
+| 11 | Hacen trampa con respuestas, tiempo o puntos | Aprendizaje, Comunidad | Media / alta | El servidor corrige, mide el tiempo y suma, sin usar la nota que diga el navegador. La correcta y su explicación se ven recién al terminar (D5). Un cuestionario suma solo la primera vez (D7) | La API y el buscador no muestran la correcta antes de terminar. Un envío tarde, repetido o con puntos inventados no suma | MONO-9, APREN-5, APREN-10, COMU-3, COMU-4, COMU-10, COMU-11. Planeado |
 | 12 | Molestan, mandan basura o publican datos de otra persona en una conversación | Comunidad | Media / alta | Solo texto, límite de mensajes, celular verificado, y reportar, ocultar o suspender. El perfil público nunca muestra email ni celular | Pruebas del límite, de la suspensión y de qué campos trae el perfil público | COMU-6, COMU-7, COMU-8. Planeado |
 | 13 | El archivo con todos los datos de una persona llega a otra | Identidad: descarga | Alta / media | Lo baja solo su dueña, con la sesión abierta. Vence y se borra | Otra cuenta con el mismo enlace recibe un rechazo. Al vencer, el archivo no existe | MONO-12, MICRO-8. Planeado |
 | 14 | Un texto que empieza como fórmula se ejecuta al abrir un informe | Administración, y la computadora de quien lo abre | Alta / media | En Excel, lo que escribió una persona se guarda como celda de texto. En el PDF, no se interpreta como HTML | Se exportan textos que parecen fórmulas y se revisa el tipo de cada celda | ADMIN-7. Planeado |
@@ -139,11 +139,11 @@ Se usó STRIDE, una [lista de Microsoft](https://learn.microsoft.com/en-us/azure
 
 La 12 es abuso entre personas y no entra en esa lista.
 
-## 4. Lo que ninguna tarea pide
+## 4. Lo que se sumó al plan
 
-Nada de esto figura en el criterio de aceptación de una tarea: puede cerrarse sin hacerlo. Qué se suma al plan lo decide la dueña del proyecto.
+Al escribir este documento, ninguna tarea pedía esto. El 2026-12-26 la dueña del proyecto decidió sumarlo: cada cosa es ahora una condición para cerrar la tarea que figura en su fila. Sigue planeado: nada de esto está hecho.
 
-**Amenazas de la sección 3 que ningún criterio nombra,** y dónde pedirlas:
+**Amenazas de la sección 3 que ningún criterio nombraba:**
 
 | Amenaza | Tarea |
 |---|---|
@@ -155,13 +155,13 @@ Nada de esto figura en el criterio de aceptación de una tarea: puede cerrarse s
 | 21, copias: acceso, cifrado y vencimiento | FINAL-4 |
 | 26, errores con datos internos | MONO-14 |
 
-**Lo que falta y no está en la sección 3:**
+**Lo que no está en la sección 3:**
 
-| N.º | Qué falta | Grave / probable | Dónde pedirlo |
+| N.º | Qué se pide | Grave / probable | Tarea |
 |---|---|---|---|
-| F1 | Rechazar contraseñas cortas o muy usadas: D1 | Alta / alta | MONO-5 |
+| F1 | Rechazar contraseñas de menos de 15 caracteres o de una lista de prohibidas (D1) | Alta / alta | MONO-5 |
 | F2 | Impedir que otro sitio haga que tu navegador mande un pedido con tu cookie (*CSRF*): no apagar la protección de Spring Security, y usar `SameSite`, que limita cuándo viaja la cookie | Alta / media | MONO-5 |
-| F3 | Cómo nace la cuenta administradora, fuera de la web, y si tiene un segundo paso: D6 | Alta / media | ADMIN-1 |
+| F3 | Que la cuenta administradora se cree fuera de la web y use un segundo paso (D6) | Alta / media | ADMIN-1 |
 | F4 | Volver a pedir la contraseña o un código para cambiar el email, descargar los datos o borrar la cuenta, y avisar al email anterior | Alta / media | MONO-12 |
 | F5 | HTTPS, la conexión cifrada, y reglas que limiten qué corre en la página (*CSP*) | Alta / media | WEB-1, FINAL-6 |
 | F6 | Una edad mínima para las conversaciones. Conviene consultarlo con alguien que sepa de leyes | Alta / media | WEB-10, COMU-8 |
@@ -174,33 +174,33 @@ Nada de esto figura en el criterio de aceptación de una tarea: puede cerrarse s
 
 ## 5. Riesgos que se aceptan por ahora
 
-Estado: **propuesto**. Valen mientras el sitio no esté publicado. Antes de publicar, cada uno se vuelve a decidir.
+Estado: **propuesto**, salvo el primero, que se aceptó en D8 y vale también al publicar. Los demás valen mientras el sitio no esté publicado. Antes de publicar, cada uno se vuelve a decidir.
 
 | Riesgo | Por qué se acepta | Se decide de nuevo en |
 |---|---|---|
-| Las respuestas correctas [están en el repo público](../services/contenido-inicial/README.md). Ocultarlas en la API no frena a quien las busque ahí | El sitio es para practicar: quien las mira se engaña solo | COMU-10, con D8 |
+| Las respuestas correctas [están en el repo público](../services/contenido-inicial/README.md). Ocultarlas en la API no frena a quien las busque ahí | El sitio es para practicar: quien las mira se engaña solo. El ranking va a avisar que es un juego y no certifica nada | Ya se decidió: D8 |
 | El sitio original tiene fallas conocidas | Solo se ve desde la máquina donde se levanta, con datos inventados | WEB-8, cuando se retira |
 | En local no hay HTTPS | El sitio no sale de la máquina | FINAL-6 |
 | Un ataque con muchísimos pedidos puede voltear el sitio | El límite de intentos no alcanza para eso, y no hay nada publicado | FINAL-6 |
 | Las cuentas comunes entran sin un segundo paso | Suma dificultad para quien recién empieza. OWASP recomienda pedirlo a todas | FINAL-2 |
-| Al registrarse se sabe si un nombre de usuario está ocupado | Tiene que ser único y hay que poder elegir otro. Si pasa lo mismo con el email depende de D2 | MONO-12, si el alias público es el nombre de usuario |
+| Al registrarse se sabe si un nombre de usuario está ocupado | Tiene que ser único y hay que poder elegir otro. Con el email no va a pasar (D2) | MONO-12, si el alias público es el nombre de usuario |
 
-## 6. Falta elegir
+## 6. Decisiones tomadas
 
-Lo decide la dueña del proyecto. Las tres primeras frenan MONO-5.
+Las tomó la dueña del proyecto el 2026-12-26. Todavía no están programadas.
 
-| N.º | Pregunta | Opciones | Recomendación | Antes de |
+| N.º | Pregunta | Opciones | Qué se eligió y por qué | Se aplica en |
 |---|---|---|---|---|
-| D1 | ¿Qué largo mínimo tiene la contraseña? | a) 15 caracteres. b) 8 | a, con una lista de contraseñas prohibidas y sin exigir símbolos. NIST, el organismo de estándares de Estados Unidos, pide las tres cosas si la contraseña es lo único que se usa para entrar | MONO-5 |
+| D1 | ¿Qué largo mínimo tiene la contraseña? | a) 15 caracteres. b) 8 | a, con una lista de contraseñas prohibidas y sin exigir símbolos. NIST, el organismo de estándares de Estados Unidos, pide siempre la lista y no exigir símbolos. Los 15 caracteres los pide si la contraseña es lo único que se usa para entrar | MONO-5 |
 | D2 | ¿Qué se responde al registrarse si el email ya tiene cuenta? | a) Lo mismo que siempre, y se avisa a ese email. b) "Ya existe" | a. La b revela quién usa el sitio | MONO-5 |
 | D3 | ¿Cada cuánto hay que volver a entrar? El plazo corre desde el ingreso, aunque la sesión se use todos los días: renovar el token no lo reinicia | a) 30 días. b) 7 días. c) Un día | Cuentas comunes: a, el máximo que recomienda NIST en su nivel básico. Administradora con segundo paso: c, y cierre tras una hora sin uso, los máximos que recomienda para ese nivel | MONO-5 |
 | D4 | Si Google o GitHub traen un email que ya tiene cuenta, ¿qué pasa? | a) Se pide entrar a la cuenta y ahí se une. b) Se une sola si los dos están verificados | a. Prueba que las dos son tuyas | MONO-8 |
-| D5 | ¿Cuándo se ven la correcta y su explicación? MONO-9 muestra la correcta al terminar. APREN-2 muestra la explicación "después de responder", y no aclara si es cada pregunta o todo el cuestionario | a) Todo al terminar. b) Después de cada una, y esa respuesta ya no se cambia | a. La b cambia MONO-9 y no sirve para exámenes ni duelos | MONO-9 |
+| D5 | ¿Cuándo se ven la correcta y su explicación? MONO-9 muestra la correcta al terminar. APREN-2 muestra la explicación "después de responder", y no aclara si es cada pregunta o todo el cuestionario | a) Todo al terminar. b) Después de cada una, y esa respuesta ya no se cambia | a, también para la explicación de APREN-2. La b cambia MONO-9 y no sirve para exámenes ni duelos | MONO-9, APREN-2 |
 | D6 | ¿La administradora usa un segundo paso? | a) Sí, desde que existe el panel. b) Sí, antes de publicar. c) No | a. Es una sola cuenta y puede ver casi todo | ADMIN-1 |
 | D7 | ¿Repetir un cuestionario suma puntos? | a) Solo la primera vez. b) Cada vez menos. c) Siempre igual | a. Después de terminar ya se conocen las respuestas | COMU-3 |
 | D8 | ¿Qué se hace con las respuestas públicas cuando haya ranking? | a) Se acepta, también al publicar. b) Preguntas nuevas, fuera del repo, para ligas y duelos | a para empezar, avisando que el ranking es un juego y no certifica nada | COMU-10 |
 
-Además siguen abiertas las de [borrado, auditoría y copias](modulos.md#falta-definir).
+Siguen abiertas las de [borrado, auditoría y copias](modulos.md#falta-definir).
 
 ## 7. Cuándo se revisa
 
