@@ -1,0 +1,237 @@
+# Modelo de amenazas
+
+> **Estado: propuesto.** Casi todo lo que sigue está planeado. Del sitio nuevo existen un [backend](../services/monolito/README.md) que arranca y responde un chequeo de salud, el [paquete de diseño](../packages/diseno/README.md) y las [preguntas pasadas a datos](../services/contenido-inicial/README.md). El [sitio original](../infra/legacy/README.md) se usa solo en una máquina local. No hay nada publicado.
+
+Un **modelo de amenazas** dice qué podría salir mal, a propósito o por error, y qué se hace para evitarlo. Se escribe antes de programar: es más barato cambiar una idea que un programa.
+
+1. [Qué protegemos y de quién](#1-qué-protegemos-y-de-quién)
+2. [Cómo leer las tablas](#2-cómo-leer-las-tablas)
+3. [Amenazas](#3-amenazas)
+4. [Lo que ninguna tarea pide](#4-lo-que-ninguna-tarea-pide)
+5. [Riesgos que se aceptan por ahora](#5-riesgos-que-se-aceptan-por-ahora)
+6. [Falta elegir](#6-falta-elegir)
+7. [Cuándo se revisa](#7-cuándo-se-revisa)
+8. [Fuentes](#8-fuentes)
+
+Los códigos como `MONO-5` son tareas del plan del proyecto. Los módulos están en [Módulos del backend](modulos.md).
+
+## 1. Qué protegemos y de quién
+
+**Qué:**
+
+- **Las cuentas:** contraseñas, sesiones y códigos.
+- **Los datos personales:** email, celular opcional, perfil, historial, notas y mensajes.
+- **El panel de administración:** quien entra ahí ve y cambia casi todo.
+- **La confianza en los resultados:** puntos, ranking y duelos.
+- **El proyecto:** el repo, que es público, y lo que se construye con él.
+
+**De quién:** programas automáticos, personas con cuenta que quieren ver lo ajeno o hacer trampa, quien consiguió una sesión o una copia, una librería alterada y los errores propios.
+
+**Por dónde pasan los datos.** Cada recuadro es una zona. El borde es una **frontera de confianza**: lo que lo cruza se vuelve a comprobar del lado que recibe. Las pantallas corren en el navegador de cada persona, que puede cambiarlas: por eso **ocultar un botón no protege nada**, y decide el backend.
+
+```mermaid
+flowchart LR
+    subgraph Z1["Internet: no se confía"]
+        V["Visitante"]
+        U["Usuaria"]
+        A["Administradora"]
+        W["Pantallas"]
+    end
+    subgraph Z2["Infotest"]
+        B["Backend"]
+    end
+    subgraph Z3["Datos"]
+        D[("Base")]
+        L["Logs"]
+        C["Copias"]
+    end
+    subgraph Z4["Otras empresas"]
+        G["Google y GitHub"]
+        E["Email y SMS"]
+    end
+    subgraph Z5["Desarrollo"]
+        R["Repo y controles"]
+    end
+    V -->|"registro, consulta"| W
+    U -->|"respuestas, textos"| W
+    A -->|"cambios"| W
+    W -->|"pedido y cookie"| B
+    B -->|"solo lo permitido"| W
+    B <-->|"consultas"| D
+    B -->|"sin datos personales"| L
+    D -->|"todo"| C
+    G -->|"quién es"| B
+    B -->|"códigos, avisos"| E
+    R -->|"programa"| B
+```
+
+## 2. Cómo leer las tablas
+
+El riesgo se piensa **como si el sitio estuviera publicado y sin protección**.
+
+| Nivel | Qué tan grave | Qué tan probable |
+|---|---|---|
+| Alta | Alguien usa una cuenta ajena o el panel, o se filtran datos personales | Alcanza con un navegador o un programa automático |
+| Media | Se pierde la confianza en los puntos, molesta a varias personas o corta una función | Hace falta engañar a alguien, aprovechar un error o conocer un detalle |
+| Baja | Es una molestia que se arregla fácil | Hace falta haber entrado antes a otra parte |
+
+Las dos columnas se combinan como propone [OWASP](https://owasp.org/www-community/OWASP_Risk_Rating_Methodology), una organización que publica guías de seguridad: alta y alta es **crítico**; alta y media es **alto**; media y media, o alta y baja, es **medio**. Sirve para ordenar; no es una medición.
+
+**Estado:** *planeado* es que no existe. *Parcial* es que una parte ya está, y se dice cuál. Todavía no hay ninguna *hecha*.
+
+"Cómo se evita" es una propuesta: cada tarea la confirma. `D` y un número remiten a [una decisión pendiente](#6-falta-elegir).
+
+## 3. Amenazas
+
+### Riesgo crítico
+
+| N.º | Qué puede pasar | Contra qué | Grave / probable | Cómo se evita | Cómo se va a comprobar | Tarea y estado |
+|---|---|---|---|---|---|---|
+| 1 | Entran a una cuenta probando contraseñas, comunes o filtradas de otros sitios | Identidad: cuentas | Alta / alta | Límite por cuenta y por origen. Contraseñas con *hash*, un cálculo lento hecho para que no se pueda deshacer | Muchos intentos a la vez quedan frenados. En la base no hay contraseñas legibles | MONO-5, MONO-6. Planeado |
+| 2 | Cambian un número en el pedido y ven o tocan datos de otra persona | Todos los módulos | Alta / alta | La cuenta sale de la sesión, nunca del pedido. Cada operación comprueba de quién es el dato | Con dos cuentas, cada operación privada rechaza a la otra | MONO-10, MONO-12, APREN-11. Planeado |
+| 3 | Adivinan un código de verificación o de recuperación | Identidad: códigos | Alta / alta | Código al azar, que vence, sirve una vez y para un solo fin. Pedir otro no reinicia los intentos. Se guarda con hash | Se rechaza un código vencido, usado, de otra cuenta o de otro fin | MONO-6, MONO-7, COMU-7. Planeado |
+| 4 | Una cuenta común llega a ser administradora | Identidad: rol. Administración | Alta / alta | Lo no permitido se rechaza por defecto, también adentro del módulo. El registro y el perfil aceptan solo una lista de campos, sin el rol | Una cuenta común recibe un rechazo en cada operación del panel. Mandar el rol en el registro no cambia nada | ADMIN-1, MONO-5, MONO-12. Planeado |
+| 5 | Un texto escrito por alguien se ejecuta como una orden en la base (*inyección SQL*) | La base de todos los módulos | Alta / alta | Los datos viajan separados de la consulta, con parámetros. Nunca se pegan como texto | El análisis de código frena el PR. Una prueba busca con comillas y símbolos | MONO-3, MONO-4, APREN-10. Planeado |
+
+### Riesgo alto
+
+| N.º | Qué puede pasar | Contra qué | Grave / probable | Cómo se evita | Cómo se va a comprobar | Tarea y estado |
+|---|---|---|---|---|---|---|
+| 6 | Roban una sesión abierta, o una cuenta suspendida sigue adentro | Identidad: sesiones | Alta / media | El *token*, la prueba de que ya entraste, dura poco y va en una cookie que los scripts no leen. Se renueva cada vez: si aparece uno ya usado, se cierra esa sesión. Salir, suspender o cambiar la contraseña corta en el momento, en todos los servicios | Cada servicio rechaza un token vencido, alterado, sin firma, ya renovado o de una cuenta suspendida | MONO-5, WEB-2, MICRO-3, MICRO-6. Planeado |
+| 7 | Un alias, una nota, una consulta o un mensaje trae un script y corre en el navegador de otra persona (*XSS*) | Identidad, Aprendizaje, Comunidad y, sobre todo, el panel | Alta / media | Todo se muestra como texto, nunca como HTML. Los enlaces se validan. Largo máximo en el servidor | Un texto con etiquetas se ve tal cual en cada campo, en el panel y en los emails | MONO-12, WEB-1, ADMIN-3, ADMIN-4, APREN-11, COMU-8. Planeado |
+| 8 | Se apropian de una cuenta al unirla con Google o GitHub | Identidad: cuentas unidas | Alta / media | Se une por el identificador fijo del proveedor, con el email verificado de los dos lados. La respuesta del proveedor vale solo si el pedido salió de ese navegador. Cómo se une: D4 | Se rechaza un email sin verificar de cada lado, y una respuesta que nadie pidió | MONO-8. Planeado |
+| 9 | Averiguan si un email está registrado | Identidad: email | Media / alta | En el ingreso, la recuperación y los códigos, la misma respuesta y en un tiempo parecido, exista o no la cuenta. En el registro, según D2 | Se comparan las respuestas con un email que existe y otro que no | MONO-5, MONO-6, MONO-7. Planeado |
+| 10 | Llenan de emails a alguien, o mandan basura por el formulario de contacto | Notificaciones, Administración | Media / alta | Límite por destino y por origen, y "no soy un robot" comprobado en el servidor. El email no repite textos de quien lo pidió | Se piden muchos códigos para el mismo email y salen pocos | MONO-6, MONO-7, ADMIN-4. Planeado |
+| 11 | Hacen trampa con respuestas, tiempo o puntos | Aprendizaje, Comunidad | Media / alta | El servidor corrige, mide el tiempo y suma, sin usar la nota que diga el navegador. Cuándo se ve la correcta, según D5. Si repetir suma, según D7 | La API y el buscador no muestran la correcta antes de lo que fije D5. Un envío tarde, repetido o con puntos inventados no suma | MONO-9, APREN-5, APREN-10, COMU-3, COMU-4, COMU-10, COMU-11. Planeado |
+| 12 | Molestan, mandan basura o publican datos de otra persona en una conversación | Comunidad | Media / alta | Solo texto, límite de mensajes, celular verificado, y reportar, ocultar o suspender. El perfil público nunca muestra email ni celular | Pruebas del límite, de la suspensión y de qué campos trae el perfil público | COMU-6, COMU-7, COMU-8. Planeado |
+| 13 | El archivo con todos los datos de una persona llega a otra | Identidad: descarga | Alta / media | Lo baja solo su dueña, con la sesión abierta. Vence y se borra | Otra cuenta con el mismo enlace recibe un rechazo. Al vencer, el archivo no existe | MONO-12, MICRO-8. Planeado |
+| 14 | Un texto que empieza como fórmula se ejecuta al abrir un informe | Administración, y la computadora de quien lo abre | Alta / media | En Excel, lo que escribió una persona se guarda como celda de texto. En el PDF, no se interpreta como HTML | Se exportan textos que parecen fórmulas y se revisa el tipo de cada celda | ADMIN-7. Planeado |
+| 15 | Una librería, una imagen o una herramienta del PR viene alterada o con una falla | El proyecto entero | Alta / media | Versiones fijas y revisión automática. El control del PR tiene permisos mínimos, y un PR ajeno no llega a las claves | Un PR de prueba con una librería vulnerable queda frenado | MONO-3, FINAL-8. Parcial: las imágenes de Docker tienen versión y huella fijas, y `master` cambia solo por PR |
+| 16 | Una clave o un dato real termina en el repo público | El proyecto, datos personales | Alta / media | Las claves van en `.env`, fuera de git, y un control las busca en cada PR. Las pruebas usan datos inventados. Una clave que se escapa se cambia | Un PR de prueba con una clave falsa queda frenado | MONO-3. Parcial: git ignora los `.env` |
+| 17 | La cuenta de demostración se usa para tocar datos reales o dejar contenido ofensivo | Todos los módulos | Media / alta | Datos ficticios y separados, sin panel real, sin envíos y con reinicio automático | Desde la demo se intenta leer una cuenta real y mandar un email | FINAL-1. Planeado |
+| 18 | Alguien falla a propósito con el usuario de otra persona, y el límite la deja afuera | Identidad: acceso | Media / alta | Frenar cada vez más, sin bloquear para siempre, y que la dueña pueda entrar recuperando la contraseña | Después de muchos intentos ajenos, la dueña logra entrar | MONO-6, MONO-7. Planeado |
+
+### Riesgo medio
+
+| N.º | Qué puede pasar | Contra qué | Grave / probable | Cómo se evita | Cómo se va a comprobar | Tarea y estado |
+|---|---|---|---|---|---|---|
+| 19 | Alguien lee un código dentro de un aviso entre módulos, porque [viaja a la vista](decisiones/2026-12-26-modulo-identidad.md#consecuencias) | Identidad, Notificaciones | Alta / baja | Se borra del aviso al entregarse o al vencer. No va a los logs ni al panel de avisos fallidos | Después de entregar, el código no aparece en la base ni en los logs | MONO-7, MICRO-4, MICRO-5, MICRO-12. Planeado |
+| 20 | Los logs guardan datos personales, contraseñas o tokens | Todos los módulos | Alta / baja | Se anotan el número de cuenta y el del pedido, no el email ni el contenido. | Se hace un registro completo y se buscan esos datos en los logs | MONO-13. Planeado |
+| 21 | Alguien se lleva una copia de seguridad, o al restaurarla vuelven datos ya borrados | Todos los módulos | Alta / baja | Pocos accesos, copia cifrada y con vencimiento. Después de restaurar se repiten los borrados | Se restaura una copia y se busca una cuenta borrada | FINAL-4. Planeado |
+| 22 | Se pide borrar la cuenta y queda una parte | Todos los módulos | Media / media | Cada módulo confirma lo suyo. Un aviso que llega tarde no vuelve a crear datos | Después de borrar, se busca a la persona en todas las tablas | MONO-12, WEB-10, MICRO-8. Planeado |
+| 23 | Un cambio de la administradora no queda anotado, o alguien edita el registro | Administración: auditoría | Media / media | El cambio y su aviso se guardan juntos: si uno falla, no queda ninguno. El programa solo puede agregar | Se intenta editar y borrar un renglón, y se hace fallar el aviso | ADMIN-2, ADMIN-8. Planeado |
+| 24 | El mismo envío llega dos veces y duplica una cuenta, un resultado o puntos | Identidad, Aprendizaje, Comunidad | Media / media | Una clave por envío, ligada a la cuenta y única en la base | Dos envíos iguales y simultáneos dejan un solo resultado | MONO-11, MICRO-4, COMU-3. Planeado |
+| 25 | Con los servicios separados, llaman a uno sin pasar por la puerta de entrada | Todos los servicios | Alta / baja | Solo la puerta queda a la vista. Cada servicio comprueba el token y tiene su propia base | Un pedido directo, sin token, recibe un rechazo en cada servicio | MICRO-3, MICRO-6, MICRO-7. Planeado |
+| 26 | Una página técnica o un error muestra datos internos | Backend | Media / media | Se publica solo el chequeo de salud, sin detalles. Los errores dan un mensaje general y un número para buscarlo | Pruebas de cada página técnica y de un error provocado | MONO-13, MONO-14. Parcial: [el chequeo de salud no muestra detalles](../services/monolito/README.md) y tiene pruebas |
+
+### Para no olvidar nada
+
+Se usó STRIDE, una [lista de Microsoft](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats) con seis tipos de amenaza.
+
+| Pregunta | Amenazas |
+|---|---|
+| ¿Pueden hacerse pasar por otra persona? | 1, 3, 6, 8 |
+| ¿Pueden cambiar algo que no deben? | 5, 7, 11, 14, 15, 17, 24 |
+| ¿Pueden negar lo que hicieron? | 23 |
+| ¿Pueden ver algo que no deben? | 2, 9, 13, 16, 19, 20, 21, 22, 26 |
+| ¿Pueden dejar algo sin funcionar? | 10, 18 |
+| ¿Pueden tener más permisos? | 4, 25 |
+
+La 12 es abuso entre personas y no entra en esa lista.
+
+## 4. Lo que ninguna tarea pide
+
+Nada de esto figura en el criterio de aceptación de una tarea: puede cerrarse sin hacerlo. Qué se suma al plan lo decide la dueña del proyecto.
+
+**Amenazas de la sección 3 que ningún criterio nombra,** y dónde pedirlas:
+
+| Amenaza | Tarea |
+|---|---|
+| 5, inyección SQL | MONO-3 |
+| 7, textos con scripts | MONO-12, WEB-1 |
+| 9, saber si un email existe | MONO-5, MONO-7 |
+| 13, descarga en manos ajenas | MONO-12 |
+| 18, dejar afuera a la dueña de una cuenta | MONO-6 |
+| 21, copias: acceso, cifrado y vencimiento | FINAL-4 |
+| 26, errores con datos internos | MONO-14 |
+
+**Lo que falta y no está en la sección 3:**
+
+| N.º | Qué falta | Grave / probable | Dónde pedirlo |
+|---|---|---|---|
+| F1 | Rechazar contraseñas cortas o muy usadas: D1 | Alta / alta | MONO-5 |
+| F2 | Impedir que otro sitio haga que tu navegador mande un pedido con tu cookie (*CSRF*): no apagar la protección de Spring Security, y usar `SameSite`, que limita cuándo viaja la cookie | Alta / media | MONO-5 |
+| F3 | Cómo nace la cuenta administradora, fuera de la web, y si tiene un segundo paso: D6 | Alta / media | ADMIN-1 |
+| F4 | Volver a pedir la contraseña o un código para cambiar el email, descargar los datos o borrar la cuenta, y avisar al email anterior | Alta / media | MONO-12 |
+| F5 | HTTPS, la conexión cifrada, y reglas que limiten qué corre en la página (*CSP*) | Alta / media | WEB-1, FINAL-6 |
+| F6 | Una edad mínima para las conversaciones. Conviene consultarlo con alguien que sepa de leyes | Alta / media | WEB-10, COMU-8 |
+| F7 | Que una cuenta sin verificar venza, para que nadie deje ocupado un email ajeno | Media / alta | MONO-4, MONO-7 |
+| F8 | Pasos ante una filtración y alertas de ataques | Alta / baja | FINAL-7 |
+| F9 | Una clave por servicio en la mensajería, para que nadie invente un aviso | Alta / baja | MICRO-4 |
+| F10 | Mandar lo mínimo a las empresas de email, SMS y "no soy un robot", con un tope de gasto | Media / media | WEB-10, COMU-7 |
+| F11 | Revisar los enlaces de estudio: uno puede cambiar de dueño y llevar a un sitio malo | Media / media | ADMIN-2 |
+| F12 | Un `SECURITY.md` que diga cómo avisar una falla en privado | Media / media | FINAL-2 |
+
+## 5. Riesgos que se aceptan por ahora
+
+Estado: **propuesto**. Valen mientras el sitio no esté publicado. Antes de publicar, cada uno se vuelve a decidir.
+
+| Riesgo | Por qué se acepta | Se decide de nuevo en |
+|---|---|---|
+| Las respuestas correctas [están en el repo público](../services/contenido-inicial/README.md). Ocultarlas en la API no frena a quien las busque ahí | El sitio es para practicar: quien las mira se engaña solo | COMU-10, con D8 |
+| El sitio original tiene fallas conocidas | Solo se ve desde la máquina donde se levanta, con datos inventados | WEB-8, cuando se retira |
+| En local no hay HTTPS | El sitio no sale de la máquina | FINAL-6 |
+| Un ataque con muchísimos pedidos puede voltear el sitio | El límite de intentos no alcanza para eso, y no hay nada publicado | FINAL-6 |
+| Las cuentas comunes entran sin un segundo paso | Suma dificultad para quien recién empieza. OWASP recomienda pedirlo a todas | FINAL-2 |
+| Al registrarse se sabe si un nombre de usuario está ocupado | Tiene que ser único y hay que poder elegir otro. Si pasa lo mismo con el email depende de D2 | MONO-12, si el alias público es el nombre de usuario |
+
+## 6. Falta elegir
+
+Lo decide la dueña del proyecto. Las tres primeras frenan MONO-5.
+
+| N.º | Pregunta | Opciones | Recomendación | Antes de |
+|---|---|---|---|---|
+| D1 | ¿Qué largo mínimo tiene la contraseña? | a) 15 caracteres. b) 8 | a, con una lista de contraseñas prohibidas y sin exigir símbolos. NIST, el organismo de estándares de Estados Unidos, pide las tres cosas si la contraseña es lo único que se usa para entrar | MONO-5 |
+| D2 | ¿Qué se responde al registrarse si el email ya tiene cuenta? | a) Lo mismo que siempre, y se avisa a ese email. b) "Ya existe" | a. La b revela quién usa el sitio | MONO-5 |
+| D3 | ¿Cada cuánto hay que volver a entrar? El plazo corre desde el ingreso, aunque la sesión se use todos los días: renovar el token no lo reinicia | a) 30 días. b) 7 días. c) Un día | Cuentas comunes: a, el máximo que recomienda NIST en su nivel básico. Administradora con segundo paso: c, y cierre tras una hora sin uso, los máximos que recomienda para ese nivel | MONO-5 |
+| D4 | Si Google o GitHub traen un email que ya tiene cuenta, ¿qué pasa? | a) Se pide entrar a la cuenta y ahí se une. b) Se une sola si los dos están verificados | a. Prueba que las dos son tuyas | MONO-8 |
+| D5 | ¿Cuándo se ven la correcta y su explicación? MONO-9 muestra la correcta al terminar. APREN-2 muestra la explicación "después de responder", y no aclara si es cada pregunta o todo el cuestionario | a) Todo al terminar. b) Después de cada una, y esa respuesta ya no se cambia | a. La b cambia MONO-9 y no sirve para exámenes ni duelos | MONO-9 |
+| D6 | ¿La administradora usa un segundo paso? | a) Sí, desde que existe el panel. b) Sí, antes de publicar. c) No | a. Es una sola cuenta y puede ver casi todo | ADMIN-1 |
+| D7 | ¿Repetir un cuestionario suma puntos? | a) Solo la primera vez. b) Cada vez menos. c) Siempre igual | a. Después de terminar ya se conocen las respuestas | COMU-3 |
+| D8 | ¿Qué se hace con las respuestas públicas cuando haya ranking? | a) Se acepta, también al publicar. b) Preguntas nuevas, fuera del repo, para ligas y duelos | a para empezar, avisando que el ranking es un juego y no certifica nada | COMU-10 |
+
+Además siguen abiertas las de [borrado, auditoría y copias](modulos.md#falta-definir).
+
+## 7. Cuándo se revisa
+
+- **Al separar los servicios:** en MICRO-1 por los límites; en MICRO-3 y MICRO-4 por la puerta de entrada y la mensajería; en MICRO-5, MICRO-6 y MICRO-7 con cada servicio; en MICRO-8 por el borrado y la descarga. En MICRO-13, si los límites de intentos pasan a la caché, hay que decidir qué pasa cuando se apaga.
+- **Antes de publicar,** en FINAL-2, junto con los riesgos de la sección 5.
+- **Con cada dato personal nuevo,** antes de guardarlo, y con cada empresa externa que se sume.
+- **Después de una falla de seguridad.**
+
+Al cerrar una tarea que figura acá, se actualiza su estado con la prueba que lo demuestra.
+
+## 8. Fuentes
+
+Consultadas el 2026-12-26, en las partes que se usan. Lo que no figura sale de leer este proyecto y su plan.
+
+| Para | Fuente |
+|---|---|
+| Método | [OWASP, modelado de amenazas](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) |
+| 1, 9, 18, D1, D2 | OWASP: [autenticación](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) y [guardar contraseñas](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). [Spring Security, contraseñas](https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html). [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) |
+| 2, 4 | OWASP: [permisos](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [datos ajenos](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html) y [campos de más](https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html). [Spring Security, permisos por método](https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html) |
+| 3, 10 | [OWASP, contraseña olvidada](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) y NIST SP 800-63B-4 |
+| 5 | [OWASP, inyección SQL](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) |
+| 6, D3 | [OWASP, sesiones](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), [RFC 8725, JWT](https://www.rfc-editor.org/rfc/rfc8725), [RFC 9700, renovación de tokens](https://www.rfc-editor.org/rfc/rfc9700) y NIST SP 800-63B-4, secciones 2.1.3, 2.2.3 y 5.2 |
+| 7, F5 | OWASP: [XSS](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) y [CSP](https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html) |
+| 8 | [Google, OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect) y [GitHub, emails de una cuenta](https://docs.github.com/en/rest/users/emails) |
+| 14 | [OWASP, fórmulas en planillas](https://owasp.org/www-community/attacks/CSV_Injection) |
+| 15, 16, F12 | [GitHub, uso seguro de Actions](https://docs.github.com/en/actions/reference/security/secure-use) y [OWASP, seguridad del pipeline](https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html) |
+| 20, 23 | [OWASP, logs](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) |
+| 21 | [OWASP, bases de datos](https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html) |
+| 25, F9 | [OWASP, microservicios](https://cheatsheetseries.owasp.org/cheatsheets/Microservices_Security_Cheat_Sheet.html) |
+| 26 | [Spring Boot, páginas técnicas](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html) |
+| F2 | [OWASP, CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) y [Spring Security, CSRF](https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html) |
+| F3, F4, D6 | [OWASP, segundo paso](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html) |
+
+[Volver a docs](README.md)
