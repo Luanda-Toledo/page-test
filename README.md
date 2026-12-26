@@ -28,7 +28,7 @@ El repositorio ya está ordenado y el sitio original se puede ver en Docker. **E
 
 1. Documentar el sitio original: sus [flujos](docs/sitio-original/flujos.md), su [base de datos](docs/sitio-original/base-de-datos.md) y sus [preguntas y material de estudio pasados a datos](services/contenido-inicial/README.md).
 2. Rehacer el backend como un solo programa ordenado por módulos, con pruebas y una base de datos nueva.
-3. Definir una identidad visual nueva: están las [piezas y su catálogo](packages/diseno/README.md); faltan los avatares y el diseño de las pantallas.
+3. Definir una identidad visual nueva: están las [piezas y su catálogo](packages/diseno/README.md); falta el diseño de las pantallas.
 4. Rehacer las pantallas y retirar el sitio original cuando la versión nueva haga todo lo que hace.
 5. Sumar un panel para administrar preguntas y usuarios.
 6. Agregar rutas de estudio y repaso de lo que se falló.

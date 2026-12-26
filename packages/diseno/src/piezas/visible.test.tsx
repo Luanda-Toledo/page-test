@@ -4,6 +4,8 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import { corregidas, es } from '../catalogo/textos';
 import { contraste, diferencia, foto, pixelesDe } from '../pruebas/pantalla';
+import { Avatar } from './Avatar';
+import { AVATARES, type IdDeAvatar } from './avatares';
 import { BandaDeProgreso } from './BandaDeProgreso';
 import { BloqueDeCodigo } from './BloqueDeCodigo';
 import { Boton } from './Boton';
@@ -16,6 +18,7 @@ import { Logro } from './Logro';
 import { OpcionesDeRespuesta } from './OpcionesDeRespuesta';
 import { ParadasDelCuestionario } from './ParadasDelCuestionario';
 import { RachaSemanal } from './RachaSemanal';
+import { SelectorDeAvatar } from './SelectorDeAvatar';
 
 // Corre tres veces: normal, y con los colores forzados de Windows en claro y en oscuro.
 const FORZADOS = matchMedia('(forced-colors: active)').matches;
@@ -39,6 +42,9 @@ const racha = (
   ]} />
 );
 const banda = <BandaDeProgreso titulo="x" hechas={3} total={10} texto="x" />;
+const selector = (elegido: IdDeAvatar | null, deshabilitado = false) => (
+  <SelectorDeAvatar leyenda="x" nombres={es.avatares} elegido={elegido} deshabilitado={deshabilitado} />
+);
 const logro = <Logro tema="css" titulo="x" texto="x" marcas={['correcta', 'incorrecta']} />;
 
 /** Qué parte, en qué pieza, y cuántos píxeles tiene que poner como mínimo. */
@@ -67,6 +73,12 @@ const PARTES: [string, ReactElement, string, number][] = [
   ['flecha del botón', <Boton key="b" flecha="derecha">x</Boton>, 'button svg', 50],
   ['logo', <Logo key="l" />, '[data-parte="letras"]', 500],
   ['logo en el campo', <Campo key="c"><Logo /></Campo>, '[data-parte="letras"]', 500],
+  ...AVATARES.flatMap((id): typeof PARTES => [
+    [`avatar ${id}`, <Avatar key={id} id={id} tamano={24} />, '[data-parte="figura"]', 60],
+    [`placa del avatar ${id}`, <Avatar key={id} id={id} tamano={24} />, '[data-parte="placa"]', 60],
+  ]),
+  ['tilde del avatar elegido', selector('rana'), '[data-parte="signo"]', 25],
+  ['tilde del avatar elegido, deshabilitado', selector('rana', true), '[data-parte="signo"]', 25],
   ['la i del símbolo', <Logo key="s" variante="simbolo" />, '[data-parte="i"]', 50],
 ];
 
@@ -78,6 +90,8 @@ const INTERACTIVAS: [string, ReactElement][] = [
   ['cabecera', <Cabecera key="4" {...es.cabecera} />],
   ['línea de tema', linea('en-curso')],
   ['opciones', opciones(null)],
+  ['selector de avatar', selector(null)],
+  ['selector con un avatar elegido', selector('rana')],
   ['bloque de código', <BloqueDeCodigo key="5" codigo="x" etiqueta="x" />],
 ];
 
@@ -106,6 +120,40 @@ describe.each(TEMAS.flatMap((tema) => [800, 360].map((ancho) => [tema, ancho] as
     // Además del tamaño, cambia el centro: se distingue sin tener otra al lado para comparar.
     const x = (centro.left + centro.right) / 2, y = (centro.top + centro.bottom) / 2;
     expect(diferencia(libre, elegida, { left: x - 4, right: x + 4, top: y - 4, bottom: y + 4 })).toBeGreaterThanOrEqual(30);
+  });
+
+  it.each([false, true])('el avatar elegido no se ve como los demás (deshabilitado: %s)', async (deshabilitado) => {
+    const { container, rerender } = await render(selector(null, deshabilitado));
+    const ficha = container.querySelector('[data-avatar="rana"]')!.closest('label')!.getBoundingClientRect();
+    const libre = await foto();
+    await rerender(selector('rana', deshabilitado));
+    // La diferencia es de claridad, no solo de color.
+    expect(diferencia(libre, await foto(), ficha)).toBeGreaterThanOrEqual(400);
+  });
+
+  it.each([['sin elegir', 'oruga'], ['elegida', 'rana']])('el selector deshabilitado no se ve como el habilitado: ficha %s', async (_, id) => {
+    const { container, rerender } = await render(selector('rana'));
+    const ficha = container.querySelector(`[data-avatar="${id}"]`)!.closest('label')!.getBoundingClientRect();
+    const habilitado = await foto();
+    await rerender(selector('rana', true));
+    // Cuenta diferencias de claridad: el cambio de color solo no alcanza.
+    expect(diferencia(habilitado, await foto(), ficha)).toBeGreaterThanOrEqual(150);
+  });
+
+  it('dos avatares no se confunden a 24 px, tampoco en gris', async () => {
+    const { container } = await render(<>{AVATARES.map((id) => <Avatar key={id} id={id} tamano={24} />)}</>);
+    const pantalla = await foto();
+    const lugares = [...container.querySelectorAll('svg')].map((s) => s.getBoundingClientRect());
+    // El contraste compara claridad: dos colores distintos con la misma claridad cuentan como iguales.
+    const distintos = (a: DOMRect, b: DOMRect) => {
+      let total = 0;
+      for (let y = 0; y < 24; y++) for (let x = 0; x < 24; x++)
+        if (contraste(pantalla.color(Math.round(a.left) + x, Math.round(a.top) + y), pantalla.color(Math.round(b.left) + x, Math.round(b.top) + y)) >= 3) total++;
+      return total;
+    };
+    const pares = lugares.flatMap((a, i) => lugares.slice(i + 1).map((b, j) => ({ par: `${AVATARES[i] ?? ''} y ${AVATARES[i + 1 + j] ?? ''}`, n: distintos(a, b) })));
+    expect(pares).toHaveLength((AVATARES.length * (AVATARES.length - 1)) / 2);
+    expect(pares.filter(({ n }) => n < 80)).toEqual([]);
   });
 
   it('se ve la línea que une las opciones', async () => {

@@ -69,6 +69,7 @@
   --color-simbolo-i: #F3F7FE;
   --color-simbolo-senal: #F9968F;
   --color-simbolo-linea: #6DE1E8;
+  --color-lila: #C9B8FF;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -103,6 +104,7 @@
     --color-simbolo-i: #11264D;
     --color-simbolo-senal: #11264D;
     --color-simbolo-linea: #11264D;
+    --color-lila: #C9B8FF;
   }
 }
 
@@ -137,6 +139,7 @@
   --color-simbolo-i: #11264D;
   --color-simbolo-senal: #11264D;
   --color-simbolo-linea: #11264D;
+  --color-lila: #C9B8FF;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -177,5 +180,6 @@
     --color-simbolo-i: Canvas;
     --color-simbolo-senal: Canvas;
     --color-simbolo-linea: Canvas;
+    --color-lila: CanvasText;
   }
 }

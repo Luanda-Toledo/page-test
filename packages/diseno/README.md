@@ -48,6 +48,7 @@ El paquete se entrega como TypeScript y CSS Modules: lo compila la aplicación q
 - **Foco al corregir:** al deshabilitar las opciones, el foco se pierde. La pantalla lo tiene que llevar al veredicto con `refTitulo` de `CartelDeResultado`: `ref.current?.focus()`.
 - **Avance:** en `BandaDeProgreso` la línea es aproximada en las puntas, para que una sola respuesta se note y una que falta no parezca completo. El dato exacto va en `texto`.
 - **Campo:** `LineaDeTema` va dentro de `Campo`, el fondo azul. `Cabecera`, `ParadasDelCuestionario` y `Logro` ya lo traen.
+- **Avatares:** son una colección fija. `Avatar` recibe un `id` y no acepta una dirección ni una imagen: no hay forma de subir una foto. Si el `id` no está en la colección, muestra el murciélago. Con el nombre de la persona escrito al lado va sin `nombre`; si va solo, con `nombre`. Para elegir uno está `SelectorDeAvatar`.
 - **Clases globales:** `estilos.css` también trae `campo`, `a-lo-ancho` (todo el ancho, con el contenido centrado y margen a los costados), `recorte` (dos esquinas cortadas) y `solo-lector` (se lee y no se ve).
 
 ## Agregar o cambiar un valor
@@ -72,6 +73,18 @@ En `src/piezas/`, con el mismo nombre:
 2. `Pieza.tsx` y `Pieza.module.css`.
 3. `Pieza.stories.tsx`, con todos sus estados, un texto largo y un ejemplo en inglés. Si tiene un signo o recibe el foco, sumala a `visible.test.tsx`.
 4. Exportala en `src/index.ts`.
+
+## Sumar un avatar
+
+1. Dibujalo en `src/piezas/avatares.tsx`, sobre una placa de 64 por 64 que ya está puesta, con `Forma`, `Linea`, `Punto` y `Ojo`. Va con líneas gruesas, esquinas a 45 grados y las tintas de la lista. La clave es su `id`: una vez publicada no se cambia, porque queda guardada en las cuentas.
+2. Poné su nombre en `src/catalogo/textos.ts`, en español y en inglés. Los tipos avisan si falta.
+3. Actualizá la cantidad en `Avatar.test.tsx`, que dice doce. Las demás pruebas toman la lista sola.
+4. Corré `npm run pruebas`. Falla si no se ve a 24 px o si, sin color, se confunde con otro.
+5. Miralo en el catálogo, en "Avatar / Tamaños", y revisá que no se parezca a la mascota de otra marca.
+
+El orden del dibujo es el del selector: sumalo al final. Con más de doce, revisá cómo queda el último renglón.
+
+`sin-archivos.test.tsx` lee el código de todas las piezas y falla si alguna pide un archivo o carga una imagen de las formas más comunes. Es una alarma para un descuido, no una garantía: se puede esquivar, así que quien revisa lo tiene que mirar igual.
 
 ## Letras
 

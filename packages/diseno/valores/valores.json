@@ -88,7 +88,8 @@
       "simbolo": "#11264D",
       "simbolo-i": "#F3F7FE",
       "simbolo-senal": "#F9968F",
-      "simbolo-linea": "#6DE1E8"
+      "simbolo-linea": "#6DE1E8",
+      "lila": "#C9B8FF"
     },
     "oscuro": {
       "fondo": "#0A1428",
@@ -119,7 +120,8 @@
       "simbolo": "#6DE1E8",
       "simbolo-i": "#11264D",
       "simbolo-senal": "#11264D",
-      "simbolo-linea": "#11264D"
+      "simbolo-linea": "#11264D",
+      "lila": "#C9B8FF"
     },
     "forzado": {
       "fondo": "Canvas",
@@ -150,7 +152,8 @@
       "simbolo": "CanvasText",
       "simbolo-i": "Canvas",
       "simbolo-senal": "Canvas",
-      "simbolo-linea": "Canvas"
+      "simbolo-linea": "Canvas",
+      "lila": "CanvasText"
     }
   },
   "pares": [
@@ -192,6 +195,12 @@
     { "frente": "simbolo-linea", "fondo": "simbolo", "minimo": 3, "uso": "La línea del símbolo" },
     { "frente": "borde-senal", "fondo": "superficie", "minimo": 3, "uso": "Borde del botón sobre superficie" },
     { "frente": "principal", "fondo": "acierto-campo", "minimo": 3, "uso": "Tilde de la barra" },
-    { "frente": "principal", "fondo": "error-campo", "minimo": 3, "uso": "Cruz de la barra" }
+    { "frente": "principal", "fondo": "error-campo", "minimo": 3, "uso": "Cruz de la barra" },
+    { "frente": "hecho", "fondo": "principal", "minimo": 3, "uso": "Turquesa del avatar" },
+    { "frente": "senal", "fondo": "principal", "minimo": 3, "uso": "Coral del avatar" },
+    { "frente": "lila", "fondo": "principal", "minimo": 3, "uso": "Lila del avatar" },
+    { "frente": "sobre-principal", "fondo": "principal", "minimo": 3, "uso": "Blanco del avatar" },
+    { "frente": "via", "fondo": "fondo", "minimo": 3, "uso": "Borde del avatar" },
+    { "frente": "via", "fondo": "superficie", "minimo": 3, "uso": "Borde del avatar elegido" }
   ]
 }
