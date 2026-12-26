@@ -11,7 +11,8 @@ Un **modelo de amenazas** dice qué podría salir mal, a propósito o por error,
 5. [Riesgos que se aceptan por ahora](#5-riesgos-que-se-aceptan-por-ahora)
 6. [Decisiones tomadas](#6-decisiones-tomadas)
 7. [Cuándo se revisa](#7-cuándo-se-revisa)
-8. [Fuentes](#8-fuentes)
+8. [Recomendaciones para publicar](#8-recomendaciones-para-publicar)
+9. [Fuentes](#9-fuentes)
 
 Los códigos como `MONO-5` son tareas del plan del proyecto. Los módulos están en [Módulos del backend](modulos.md).
 
@@ -179,9 +180,9 @@ Estado: **propuesto**, salvo el primero, que se aceptó en D8 y vale también al
 | Riesgo | Por qué se acepta | Se decide de nuevo en |
 |---|---|---|
 | Las respuestas correctas [están en el repo público](../services/contenido-inicial/README.md). Ocultarlas en la API no frena a quien las busque ahí | El sitio es para practicar: quien las mira se engaña solo. El ranking va a avisar que es un juego y no certifica nada | Ya se decidió: D8 |
-| El sitio original tiene fallas conocidas | Solo se ve desde la máquina donde se levanta, con datos inventados | WEB-8, cuando se retira |
+| El sitio original tiene [fallas conocidas](../infra/legacy/README.md#fallas-del-sitio-original), de seguridad y del programa. De seguridad: guarda las claves sin cifrar y escribe en los logs los datos de todos los usuarios. Del programa: se traba en el cuarto intento de inicio de sesión | Sería un riesgo solo si alguien lo publicara, porque otras personas podrían aprovecharlas. Hoy se ve solo desde la máquina donde se levanta, con datos inventados | WEB-8, cuando se retira |
 | En local no hay HTTPS | El sitio no sale de la máquina | FINAL-6 |
-| Un ataque con muchísimos pedidos puede voltear el sitio | El límite de intentos no alcanza para eso, y no hay nada publicado | FINAL-6 |
+| Un ataque con muchísimos pedidos puede dejar el sitio sin responder. El servidor atiende una cantidad limitada a la vez: si se llena de pedidos falsos, no les contesta a las personas. El sitio deja de andar, pero eso solo no roba ni borra datos | No hay nada publicado. El límite de intentos no alcanza para frenarlo: al publicar hace falta [ayuda de la nube](#8-recomendaciones-para-publicar) | FINAL-6 |
 | Las cuentas comunes entran sin un segundo paso | Suma dificultad para quien recién empieza. OWASP recomienda pedirlo a todas | FINAL-2 |
 | Al registrarse se sabe si un nombre de usuario está ocupado | Tiene que ser único y hay que poder elegir otro. Con el email no va a pasar (D2) | MONO-12, si el alias público es el nombre de usuario |
 
@@ -211,7 +212,30 @@ Siguen abiertas las de [borrado, auditoría y copias](modulos.md#falta-definir).
 
 Al cerrar una tarea que figura acá, se actualiza su estado con la prueba que lo demuestra.
 
-## 8. Fuentes
+## 8. Recomendaciones para publicar
+
+**Hoy Infotest no es una plataforma en producción.** Funciona solo en una máquina local. Lo que sigue son recomendaciones para fortalecer la seguridad si algún día se publica. Nada está hecho ni contratado, y el proveedor se elige en FINAL-6.
+
+La **nube** son servidores y servicios que se alquilan a otra empresa. Esa empresa cuida sus máquinas. Configurar bien lo que se alquila, y el código, siguen siendo tarea del proyecto.
+
+| Configuración | Contra qué | Qué parte resuelve | Qué sigue siendo del código o del proyecto |
+|---|---|---|---|
+| Protección contra muchos pedidos: una red intermedia (*CDN*) y un filtro *anti-DDoS* | Sección 5: muchísimos pedidos | Reparte los pedidos y descarta muchos de los falsos antes de que lleguen al servidor | Que ninguna operación sea tan pesada que pocos pedidos alcancen para trabarlo |
+| Filtro de pedidos (*WAF*) con límite por origen | 1, 3, 5, 7, 10 | Frena ataques conocidos y a quien repite demasiado desde un mismo lugar | Consultas con parámetros, textos que se muestran como texto y límites por cuenta y por destino. El filtro no reconoce todo |
+| HTTPS administrado por el proveedor | 6, F5. Sección 5: sin HTTPS | Cifra lo que viaja y renueva el certificado, que es lo que prueba qué sitio es | Que la cookie viaje solo por HTTPS, y las reglas de la página (CSP) |
+| Base y servicios internos sin acceso desde internet | 25 | Desde afuera se llega solo a la puerta de entrada | Que cada servicio compruebe el token igual |
+| Permisos mínimos: cada persona y cada programa accede solo a lo que necesita | 16, 21 | Una clave robada sirve para menos cosas, y pocos llegan a las copias | Decidir quién necesita qué, y revisarlo |
+| Segundo paso en la cuenta de la nube, que es aparte de las cuentas del sitio | 21 | Con la contraseña sola no se entra a la cuenta que maneja los servidores y las copias | Activarlo en cada cuenta que pueda entrar |
+| Claves en un gestor de secretos, un lugar cifrado hecho para guardarlas | 16 | Las claves no quedan en archivos sueltos, y se ve quién las usó | No escribirlas en el código ni en los logs, y cambiar la que se escape |
+| Copias cifradas y con vencimiento | 21 | Una copia robada no se lee sin su clave, y las viejas se borran solas | Repetir los borrados después de restaurar, y probar que la copia sirve |
+| Registro de accesos y alertas | F8 | Avisa cuando pasa algo raro. No lo frena | Decidir qué se avisa, y tener escritos los pasos a seguir |
+| Tope de gasto | Sección 5: muchísimos pedidos | Limita la cuenta a pagar si un ataque hace crecer el uso | Comprobar si el tope corta o solo avisa. Si corta, el sitio también se detiene |
+
+**Cuánto cubre:** ayuda con 9 de las 26 amenazas de la sección 3, 2 de las 12 cosas F de la sección 4 y 2 de los 6 riesgos de la sección 5. En todas resuelve una parte, no el problema entero.
+
+**Lo que la nube no arregla:** que una cuenta vea datos ajenos (2), que consiga permisos de más (4) o que haga trampa (11). Para la nube son pedidos normales. Eso lo tiene que rechazar el código.
+
+## 9. Fuentes
 
 Consultadas el 2026-12-26, en las partes que se usan. Lo que no figura sale de leer este proyecto y su plan.
 
@@ -233,5 +257,6 @@ Consultadas el 2026-12-26, en las partes que se usan. Lo que no figura sale de l
 | 26 | [Spring Boot, páginas técnicas](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html) |
 | F2 | [OWASP, CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) y [Spring Security, CSRF](https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html) |
 | F3, F4, D6 | [OWASP, segundo paso](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html) |
+| Sección 8 | OWASP: [nube](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.html), [ataques con muchos pedidos](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html), [WAF](https://community.owasp.org/Web_Application_Firewall), [HTTPS](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html), [secretos](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html), [bases de datos](https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html) y [logs](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). [CISA, cómo funciona un ataque con muchos pedidos](https://www.cisa.gov/news-events/news/understanding-denial-service-attacks). Como ejemplos, sin elegir proveedor: AWS, [permisos y segundo paso](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) y [qué cuida cada parte](https://aws.amazon.com/compliance/shared-responsibility-model/); Google Cloud, [topes de gasto](https://docs.cloud.google.com/billing/docs/how-to/budgets) |
 
 [Volver a docs](README.md)
