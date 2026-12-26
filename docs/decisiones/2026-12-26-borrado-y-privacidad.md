@@ -20,9 +20,13 @@ En negrita, la elegida.
 | Cuándo se borra | **A los 30 días** | Se puede recuperar | Los datos quedan un mes más |
 | Resultados | Se borran | No queda nada de la persona | Las estadísticas cambian cada vez que alguien se va |
 | Resultados | Quedan sin ningún número | Es más difícil saber de quién eran | No se pueden relacionar entre sí |
-| Resultados | **Quedan con el número de cuenta** | Las estadísticas siguen completas | Con pocas personas se puede deducir de quién son |
+| Resultados | **Quedan con el número de cuenta** | Las estadísticas siguen completas y se puede dar soporte | La administradora puede deducir de quién son |
+| Rankings | Queda la posición, como "Cuenta eliminada" | El ranking no cambia | Con pocas personas, otra puede deducir quién era |
+| Rankings | **Desaparece de todos** | Los demás no la vuelven a ver | Cambia lo que muestra un ranking ya cerrado |
+| Soporte después del borrado | Guardar el email para buscarla | Es fácil de encontrar | Queda un dato personal que se prometió borrar |
+| Soporte después del borrado | **Un código en el último email** | No se guarda ningún dato personal | Quien pierde ese email no puede pedir soporte sobre esa cuenta |
 | Mismo email en esos 30 días | Crear otra cuenta | Se empieza de cero enseguida | La anterior ya no se recupera |
-| Mismo email en esos 30 días | **No crear otra y avisar por email** | Nadie pierde su cuenta por error | Para empezar de cero hay que esperar o usar otro email |
+| Mismo email en esos 30 días | **No crear otra y avisar por email** | Nadie pierde su cuenta por error | Para empezar de cero hay que esperar, usar otro email o escribir a atención al cliente |
 | Mensajes | Se borran siempre | Es lo más simple | Las conversaciones quedan cortadas |
 | Mensajes | **Elige la persona** | Decide sobre lo que escribió | Hay dos caminos para probar |
 | Visitas | No contarlas | No hace falta otro permiso | No se sabe qué páginas se usan |
@@ -38,8 +42,9 @@ Todas las decisiones, con su porqué, están en [Módulos](../modulos.md#decisio
 
 - **Se gana:** la persona puede arrepentirse, sabe qué queda y elige qué pasa con sus mensajes.
 - **Se pierde:** el borrado no es inmediato. Contando las copias, tarda unos 60 días, si no queda nada pendiente.
-- **Riesgo por confirmar:** con pocas personas, se podría deducir de quién es un resultado que quedó. Falta que la dueña del proyecto diga si lo acepta. Si lo acepta, se avisa en la página de privacidad.
+- **Consecuencia elegida:** la administradora sigue viendo los resultados, unidos al número de cuenta, para las estadísticas y para dar soporte. Con pocas personas, o con el código, puede saber de quién son. Por los rankings, los demás no pueden deducirlo. Se avisa en la página de privacidad.
 - **Hay que cuidar:** el remitente de un email se puede falsificar. Antes de borrar una consulta a pedido, hay que comprobar que lo pide su dueña. Cómo se hace se define en ADMIN-4.
+- **También hay que cuidar:** el código no permite entrar ni recuperar nada. No va a los logs, y se borra del envío al entregarse.
 - **Hay que cambiar:** faltan [detalles por definir](../modulos.md#falta-definir), por ejemplo qué pasa con los textos libres y los duelos.
 
 ## Cuándo revisarla
