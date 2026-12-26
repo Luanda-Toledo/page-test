@@ -1,0 +1,4 @@
+# Solo entra lo que hace falta para compilar.
+*
+!pom.xml
+!src

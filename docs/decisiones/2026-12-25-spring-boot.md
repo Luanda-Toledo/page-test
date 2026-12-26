@@ -30,10 +30,10 @@ Se empieza con un monolito dividido en módulos: un solo programa, con cada tema
 
 - **Se gana:** una estructura conocida, con herramientas para pruebas, seguridad y chequeos de salud.
 - **Se pierde:** simpleza al principio. Spring Boot configura muchas cosas solo, y hay que aprender qué hace.
-- **Hay que cambiar:** los Servlets pasan a ser controladores de Spring y las reglas van a clases propias. Está planeado; hoy [`services/`](../../services/README.md) no tiene código.
+- **Hay que cambiar:** los Servlets pasan a ser controladores de Spring y las reglas van a clases propias. Está planeado; el [proyecto nuevo](../../services/monolito/README.md) todavía no tiene controladores ni reglas.
 - **Hay que cuidar:** el soporte gratuito de cada rama dura alrededor de un año, así que hay que actualizar seguido.
 
 ## Cuándo revisarla
 
-- Antes de crear el proyecto, por si hay una corrección más nueva de la rama 4.2.
+- Cuando salga una corrección de la rama 4.2.
 - Antes del 2027-12-31, cuando termina el soporte gratuito.

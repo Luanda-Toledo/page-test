@@ -39,8 +39,8 @@ Una base nueva, creada desde cero, con nombre de usuario y email únicos: no pue
 
 - **Se gana:** un esquema escrito en el repositorio. Está planeado que cada cambio sea una migración: un archivo con el paso exacto, guardado junto al código.
 - **Se pierde:** cualquier cuenta que exista en una base vieja tendría que crearse de nuevo.
-- **Hay que cambiar:** está planeado diseñar las tablas y armar los archivos de Docker. Que el nombre y el email no se repitan lo tiene que asegurar la base, no solo la pantalla.
-- **Hay que cuidar:** escribir `9.7.4.1` completo en Docker. La etiqueta `9.7` [apunta a la última de esa rama](https://hub.docker.com/_/mysql) y cambia sola. La `9.7.4.1` también [se puede volver a publicar](https://docs.docker.com/build/building/best-practices/) con otro contenido, así que está planeado fijar además el identificador `sha256` de la imagen al armar Docker.
+- **Hay que cambiar:** los [archivos de Docker](../../infra/local/README.md) ya están; diseñar las tablas está planeado. Que el nombre y el email no se repitan lo tiene que asegurar la base, no solo la pantalla.
+- **Hay que cuidar:** escribir `9.7.4.1` completo en Docker. La etiqueta `9.7` [apunta a la última de esa rama](https://hub.docker.com/_/mysql) y cambia sola. La `9.7.4.1` también [se puede volver a publicar](https://docs.docker.com/build/building/best-practices/) con otro contenido, así que en Docker se fija además el identificador `sha256` de la imagen.
 
 ## Cuándo revisarla
 
