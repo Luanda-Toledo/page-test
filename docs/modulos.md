@@ -148,7 +148,7 @@ Solo viaja lo necesario. Las cuentas se nombran por su número interno, no por e
 
 | Módulo | Les pide a otros | Avisa |
 |---|---|---|
-| Identidad | Nada | Código para entregar, cuenta suspendida, cuenta desactivada, borrado para hacer, último email para enviar, descarga pedida |
+| Identidad | Nada | Código para entregar, intento de registro con un email que ya tiene cuenta, cuenta suspendida, cuenta desactivada, borrado para hacer, último email para enviar, descarga pedida |
 | Aprendizaje | A Identidad: si la cuenta está activa y si es la administradora | Cuestionario terminado, desafío del día listo |
 | Comunidad | A Identidad: si la cuenta está activa, si es la administradora, alias, avatar y si el celular está verificado, nunca el número. A Aprendizaje: las preguntas de un duelo | Logro ganado, resumen semanal listo, duelo terminado |
 | Notificaciones | A Identidad: si la cuenta está activa, y el email, el celular y el idioma al enviar. La excepción es un código: el aviso ya trae el destino. Le confirma cuándo salió el último email de un borrado | Nada |
@@ -168,7 +168,7 @@ Nadie toca datos ajenos. Identidad guarda el pedido y avisa, con el número inte
 |---|---|
 | Pedirlo | En Perfil > Configuración > Eliminar mi cuenta. La persona ve qué se borra y qué queda, puede descargar sus datos antes y elige qué pasa con sus mensajes. Confirma con su código de seguridad |
 | Al empezar | Identidad desactiva la cuenta y cierra las sesiones. Sale un email con la fecha final |
-| Durante 30 días | Si la persona entra, se le ofrece recuperar la cuenta |
+| Durante 30 días | Si la persona entra, se le ofrece recuperar la cuenta. Con ese email no se crea otra |
 | A los 30 días | Cada módulo borra la información personal que tiene y lo confirma. Identidad borra la suya, menos la dirección de email |
 | Al terminar | Sale el último email e Identidad borra la dirección. Del pedido quedan el número, las fechas y el estado |
 | Si falta una parte | Queda pendiente y se completa después |
@@ -192,7 +192,7 @@ Las tomó la dueña del proyecto el 2026-12-26. Todavía no están programadas. 
 | N.º | Tema | Qué se decidió | Por qué |
 |---|---|---|---|
 | 1 | Eliminar la cuenta (MONO-12) | Se pide en Perfil > Configuración > Eliminar mi cuenta y se confirma con el código de seguridad. Queda desactivada 30 días y se puede recuperar entrando. Un email avisa al empezar y otro al terminar | Da tiempo a arrepentirse, y la persona se entera aunque ya no pueda entrar |
-| 2 | Historial de jugadas (MONO-10) | En el perfil: fecha, cuestionario, nivel, nota, aciertos, errores, tiempo y qué respondió en cada pregunta | La persona puede repasar cómo le fue |
+| 2 | Historial de jugadas (MONO-10) | En el perfil: fecha, cuestionario, nota, aciertos, errores, tiempo y un resumen por nivel, por ejemplo "5 fáciles, 3 medias, 2 difíciles". Al abrir la jugada se ve qué respondió en cada pregunta y su nivel. El cuestionario no tiene un nivel propio | La persona puede repasar cómo le fue. El nivel ya es de cada pregunta (APREN-1): no se suma un dato |
 | 3 | Mensajes publicados (COMU-8) | La persona elige: se borran, o quedan como "Cuenta eliminada". Si no elige, se borran | Son suyos. Sin respuesta, se toma la opción que guarda menos |
 | 4 | Resultados y auditoría (MONO-12, ADMIN-8) | Se borra solo la información personal. El resto queda unido al número de cuenta. La auditoría guarda solo números | Las estadísticas siguen completas, y la auditoría no se puede editar |
 | 5 | Consultas sin cuenta (ADMIN-4) | Se borran a los 12 meses, o antes a pedido. Cómo se comprueba quién lo pide se define en ADMIN-4 | No hay una cuenta que avise cuándo borrarlas |
@@ -201,6 +201,7 @@ Las tomó la dueña del proyecto el 2026-12-26. Todavía no están programadas. 
 | 8 | Uso y textos legales (ADMIN-5, WEB-10, WEB-12, ADMIN-9) | "Uso" cuenta cuestionarios y visitas. El permiso para las visitas se pide en las cookies y en los términos, y se puede rechazar: el sitio se usa igual. En el pie hay páginas de privacidad, términos y atención al cliente. Las edita solo la administradora, cada cambio crea una versión, y al entrar hay que leerla y aceptarla | Cada persona sabe qué se guarda, y queda registrado qué versión aceptó |
 | 9 | Zona horaria (COMU-3) | Una sola, la de Argentina. Se muestra a qué hora equivale para cada persona | El día y la semana cortan igual para todas |
 | 10 | Suspender (ADMIN-3, COMU-8) | La administradora bloquea la entrada, sin cambiar la contraseña. La persona escribe a atención al cliente sin iniciar sesión, y la administradora la habilita cuando se resuelve. No existe "solo no puede escribir" | Un solo nivel es más fácil de entender y de comprobar |
+| 11 | Mismo email durante los 30 días (MONO-12) | No se crea otra cuenta. La pantalla responde lo mismo que a cualquiera, y sale un email: la cuenta está desactivada y se recupera entrando. Si prefiere empezar de cero, le recomienda esperar a que pasen los 30 días, registrarse con otro email o escribir a atención al cliente | Nadie pierde su cuenta por error, y no se puede averiguar si un email tiene cuenta |
 
 ## Falta definir
 
@@ -214,12 +215,11 @@ Lo decide la dueña del proyecto. La recomendación es una propuesta, no una dec
 | **Duelo terminado** (COMU-11) | a) Queda, con "Cuenta eliminada". b) Se borra para las dos personas | a. La otra persona conserva su historial |
 | **Duelo en curso** al desactivar la cuenta (COMU-11) | a) Cuenta como abandono. b) Espera los 30 días | a. La otra persona no queda esperando |
 | **Los 30 días:** qué ven los demás | a) Se ocultan el perfil, el alias y los mensajes, y vuelven si se recupera la cuenta. b) Todo sigue a la vista hasta el final | a. Quien pidió irse deja de verse enseguida |
-| **Mismo email durante los 30 días** | a) No se crea otra cuenta: se responde lo de siempre y un email avisa que se puede recuperar. b) Se crea otra, y la anterior ya no se recupera | a. Respeta que cada email sea único y no revela si tiene cuenta |
+| **Adelantar el borrado** (MONO-12): si la persona se lo pide a atención al cliente | a) Se puede, comprobando antes que es la dueña de la cuenta. b) No: hay que esperar los 30 días | a. Es quien decide, y puede volver a usar su email antes |
 | **Último email que no sale** | a) Se reintenta unos días y la dirección se borra igual. b) Se guarda hasta que salga | a, con 3 días. Con la b puede quedar guardada para siempre |
 | **No aceptar un texto nuevo** (WEB-12) | a) No usa el sitio, pero puede descargar sus datos y eliminar la cuenta. b) No puede hacer nada | a. Nadie queda sin acceso a sus datos |
 | **Visitas** (ADMIN-5) | a) Se guardan sin número de cuenta: página y día. b) Con número, y quedan después del borrado | a. Alcanza para contar y guarda menos |
 | **Permiso de quien visita sin cuenta** (WEB-10, ADMIN-5) | a) Su elección queda solo en su navegador. b) No se cuentan visitas sin cuenta | a. Respeta lo que eligió sin guardar un dato nuevo en el servidor |
 | **Cuenta suspendida** que quiere descargar o eliminar sus datos | a) Lo pide por atención al cliente. b) Espera a que la habiliten | a, comprobando antes que es la dueña de la cuenta |
-| **Nivel en el historial** (MONO-10): el plan le pone nivel a cada pregunta (APREN-1), no al cuestionario | a) Se muestra en cada pregunta. b) El cuestionario tiene uno propio | a. No suma un dato nuevo |
 
 [Volver a docs](README.md)

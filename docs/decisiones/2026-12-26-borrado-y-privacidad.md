@@ -21,6 +21,8 @@ En negrita, la elegida.
 | Resultados | Se borran | No queda nada de la persona | Las estadísticas cambian cada vez que alguien se va |
 | Resultados | Quedan sin ningún número | Es más difícil saber de quién eran | No se pueden relacionar entre sí |
 | Resultados | **Quedan con el número de cuenta** | Las estadísticas siguen completas | Con pocas personas se puede deducir de quién son |
+| Mismo email en esos 30 días | Crear otra cuenta | Se empieza de cero enseguida | La anterior ya no se recupera |
+| Mismo email en esos 30 días | **No crear otra y avisar por email** | Nadie pierde su cuenta por error | Para empezar de cero hay que esperar o usar otro email |
 | Mensajes | Se borran siempre | Es lo más simple | Las conversaciones quedan cortadas |
 | Mensajes | **Elige la persona** | Decide sobre lo que escribió | Hay dos caminos para probar |
 | Visitas | No contarlas | No hace falta otro permiso | No se sabe qué páginas se usan |
@@ -30,7 +32,7 @@ En negrita, la elegida.
 
 ## Decisión
 
-Las diez decisiones completas, con su porqué, están en [Módulos](../modulos.md#decisiones-tomadas). El recorrido está en [Borrar la cuenta](../modulos.md#borrar-la-cuenta-y-descargar-los-datos).
+Todas las decisiones, con su porqué, están en [Módulos](../modulos.md#decisiones-tomadas). El recorrido está en [Borrar la cuenta](../modulos.md#borrar-la-cuenta-y-descargar-los-datos).
 
 ## Consecuencias
 
