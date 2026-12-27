@@ -18,7 +18,7 @@ Acá está el porqué de las decisiones importantes del proyecto: qué problema 
 | 2026-12-26 | [Límite de Notificaciones: hacer llegar un mensaje](2026-12-26-modulo-notificaciones.md) | aceptada |
 | 2026-12-26 | [Límite de Administración: el trabajo interno](2026-12-26-modulo-administracion.md) | aceptada |
 | 2026-12-26 | [Límite de Comunidad: lo que pasa entre personas](2026-12-26-modulo-comunidad.md) | aceptada |
-| 2026-12-26 | [Borrado de la cuenta y privacidad](2026-12-26-borrado-y-privacidad.md) | propuesta |
+| 2026-12-26 | [Borrado de la cuenta y privacidad](2026-12-26-borrado-y-privacidad.md) | aceptada |
 
 ## Cómo leerlas
 

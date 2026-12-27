@@ -1,9 +1,8 @@
 # Borrado de la cuenta y privacidad
 
-- **Estado:** propuesta
+- **Estado:** aceptada
 - **Fecha:** 2026-12-26
 - **Quién decidió:** la dueña del proyecto
-- **Motivos:** falta que confirme el texto
 - **Tarea:** MONO-20, su código en el plan del proyecto
 
 ## Problema
