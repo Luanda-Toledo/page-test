@@ -118,8 +118,8 @@ Las dos columnas se combinan como propone [OWASP](https://owasp.org/www-communit
 |---|---|---|---|---|---|---|
 | 19 | Alguien lee un código dentro de un aviso entre módulos, porque [viaja a la vista](decisiones/2026-12-26-modulo-identidad.md#consecuencias) | Identidad, Notificaciones | Alta / baja | Se borra del aviso al entregarse o al vencer. No va a los logs ni al panel de avisos fallidos | Después de entregar, el código no aparece en la base ni en los logs | MONO-7, MICRO-4, MICRO-5, MICRO-12. Planeado |
 | 20 | Los logs guardan datos personales, contraseñas o tokens | Todos los módulos | Alta / baja | Se anotan el número de cuenta y el del pedido, no el email ni el contenido. | Se hace un registro completo y se buscan esos datos en los logs | MONO-13. Planeado |
-| 21 | Alguien se lleva una copia de seguridad, o al restaurarla vuelven datos ya borrados | Todos los módulos | Alta / baja | Pocos accesos, copia cifrada y con vencimiento. Después de restaurar se repiten los borrados | Se restaura una copia y se busca una cuenta borrada | FINAL-4. Planeado |
-| 22 | Se pide borrar la cuenta y queda una parte | Todos los módulos | Media / media | Cada módulo confirma lo suyo. Un aviso que llega tarde no vuelve a crear datos | Después de borrar, se busca a la persona en todas las tablas | MONO-12, WEB-10, MICRO-8. Planeado |
+| 21 | Alguien se lleva una copia de seguridad, o al restaurarla vuelven datos ya borrados | Todos los módulos | Alta / baja | Pocos accesos, copia cifrada y que vence a los 30 días. Después de restaurar se repiten los borrados | Se restaura una copia y se busca una cuenta borrada | FINAL-4. Planeado |
+| 22 | Se pide borrar la cuenta y queda una parte | Todos los módulos | Media / media | Cada módulo confirma lo suyo. Un aviso que llega tarde no vuelve a crear datos | Después de borrar, se buscan sus datos personales en todas las tablas. Los resultados quedan, [unidos solo al número de cuenta](decisiones/2026-12-26-borrado-y-privacidad.md) | MONO-12, WEB-10, MICRO-8. Planeado |
 | 23 | Un cambio de la administradora no queda anotado, o alguien edita el registro | Administración: auditoría | Media / media | El cambio y su aviso se guardan juntos: si uno falla, no queda ninguno. El programa solo puede agregar | Se intenta editar y borrar un renglón, y se hace fallar el aviso | ADMIN-2, ADMIN-8. Planeado |
 | 24 | El mismo envío llega dos veces y duplica una cuenta, un resultado o puntos | Identidad, Aprendizaje, Comunidad | Media / media | Una clave por envío, ligada a la cuenta y única en la base | Dos envíos iguales y simultáneos dejan un solo resultado | MONO-11, MICRO-4, COMU-3. Planeado |
 | 25 | Con los servicios separados, llaman a uno sin pasar por la puerta de entrada | Todos los servicios | Alta / baja | Solo la puerta queda a la vista. Cada servicio comprueba el token y tiene su propia base | Un pedido directo, sin token, recibe un rechazo en cada servicio | MICRO-3, MICRO-6, MICRO-7. Planeado |
@@ -163,7 +163,7 @@ Al escribir este documento, ninguna tarea pedía esto. El 2026-12-26 la dueña d
 | F1 | Rechazar contraseñas de menos de 15 caracteres o de una lista de prohibidas (D1) | Alta / alta | MONO-5 |
 | F2 | Impedir que otro sitio haga que tu navegador mande un pedido con tu cookie (*CSRF*): no apagar la protección de Spring Security, y usar `SameSite`, que limita cuándo viaja la cookie | Alta / media | MONO-5 |
 | F3 | Que la cuenta administradora se cree fuera de la web y use un segundo paso, como todas (D6, D9) | Alta / media | ADMIN-1, MONO-19 |
-| F4 | Volver a pedir la contraseña o un código para cambiar el email, descargar los datos o borrar la cuenta, y avisar al email anterior. Para cambiar el segundo paso, pedir un código de ese paso o uno de respaldo, y avisar por email a la persona | Alta / media | MONO-12, MONO-19 |
+| F4 | Volver a pedir la contraseña o un código para cambiar el email o descargar los datos, y avisar al email anterior. Para borrar la cuenta, pedir el código de seguridad y avisar por email. Para cambiar el segundo paso, pedir un código de ese paso o uno de respaldo, y avisar por email a la persona | Alta / media | MONO-12, MONO-19 |
 | F5 | HTTPS, la conexión cifrada, y reglas que limiten qué corre en la página (*CSP*) | Alta / media | WEB-1, FINAL-6 |
 | F6 | Una edad mínima para las conversaciones. Conviene consultarlo con alguien que sepa de leyes | Alta / media | WEB-10, COMU-8 |
 | F7 | Que una cuenta sin verificar venza, para que nadie deje ocupado un email ajeno | Media / alta | MONO-4, MONO-7 |
@@ -204,7 +204,7 @@ Las tomó la dueña del proyecto el 2026-12-26. Todavía no están programadas.
 Siguen abiertas:
 
 - Cómo recupera su cuenta quien pierde el celular y los códigos de respaldo. Se define antes de MONO-19.
-- Las de [borrado, auditoría y copias](modulos.md#falta-definir).
+- Los detalles de [borrado y privacidad](modulos.md#falta-definir) que faltan. Lo principal [ya se decidió](modulos.md#decisiones-tomadas).
 
 ## 7. Cuándo se revisa
 
