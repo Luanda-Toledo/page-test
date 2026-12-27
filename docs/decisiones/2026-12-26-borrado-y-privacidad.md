@@ -41,7 +41,8 @@ Todas las decisiones, con su porqué, están en [Módulos](../modulos.md#decisio
 
 - **Se gana:** la persona puede arrepentirse, sabe qué queda y elige qué pasa con sus mensajes.
 - **Se pierde:** el borrado no es inmediato. Contando las copias, tarda unos 60 días, si no queda nada pendiente.
-- **Consecuencia elegida:** la administradora sigue viendo los resultados, unidos al número de cuenta, para las estadísticas y para dar soporte. Con pocas personas, o con el código, puede saber de quién son. Por los rankings, los demás no pueden deducirlo. Se avisa en la página de privacidad.
+- **La administradora puede saber de quién es un resultado.** Es consecuencia de que siga viendo el registro, para las estadísticas y para dar soporte: con pocas personas, o con el código, se puede deducir. Se propone avisarlo en la página de privacidad (WEB-12).
+- **Los demás no ven a la persona en los rankings.** Si pueden notar que alguien se fue depende de si queda un hueco, que [falta definir](../modulos.md#falta-definir).
 - **Hay que cuidar:** el remitente de un email se puede falsificar. Antes de borrar una consulta a pedido, hay que comprobar que lo pide su dueña. Cómo se hace se define en ADMIN-4.
 - **También hay que cuidar:** el código no permite entrar ni recuperar nada. No va a los logs, y se borra del envío al entregarse.
 - **Hay que cambiar:** faltan [detalles por definir](../modulos.md#falta-definir), por ejemplo qué pasa con los textos libres y los duelos.
