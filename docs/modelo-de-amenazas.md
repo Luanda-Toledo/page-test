@@ -21,7 +21,7 @@ Los códigos como `MONO-5` son tareas del plan del proyecto. Los módulos están
 **Qué:**
 
 - **Las cuentas:** contraseñas, sesiones y códigos.
-- **Los datos personales:** email, celular opcional, perfil, historial, notas y mensajes.
+- **Los datos personales:** email, celular opcional, perfil con nombre, apellido, sexo y fecha de nacimiento, también opcionales, historial, notas y mensajes.
 - **El panel de administración:** quien entra ahí ve y cambia casi todo.
 - **La confianza en los resultados:** puntos, ranking y duelos.
 - **El proyecto:** el repo, que es público, y lo que se construye con él.
@@ -105,7 +105,7 @@ Las dos columnas se combinan como propone [OWASP](https://owasp.org/www-communit
 | 10 | Llenan de emails a alguien, o mandan basura por el formulario de contacto | Notificaciones, Administración | Media / alta | Límite por destino y por origen, y "no soy un robot" comprobado en el servidor. El email no repite textos de quien lo pidió | Se piden muchos códigos para el mismo email y salen pocos | MONO-6, MONO-7, ADMIN-4. Planeado |
 | 11 | Hacen trampa con respuestas, tiempo o puntos | Aprendizaje, Comunidad | Media / alta | El servidor corrige, mide el tiempo y suma, sin usar la nota que diga el navegador. La correcta y su explicación se ven recién al terminar (D5). Un cuestionario suma solo la primera vez (D7) | La API y el buscador no muestran la correcta antes de terminar. Un envío tarde, repetido o con puntos inventados no suma | MONO-9, APREN-5, APREN-10, COMU-3, COMU-4, COMU-10, COMU-11. Planeado |
 | 12 | Molestan, mandan basura o publican datos de otra persona en una conversación | Comunidad | Media / alta | Solo texto, límite de mensajes, celular verificado, y reportar, ocultar o suspender. El perfil público nunca muestra email ni celular | Pruebas del límite, de la suspensión y de qué campos trae el perfil público | COMU-6, COMU-7, COMU-8. Planeado |
-| 13 | El archivo con todos los datos de una persona llega a otra | Identidad: descarga | Alta / media | Lo baja solo su dueña, con la sesión abierta. Vence y se borra | Otra cuenta con el mismo enlace recibe un rechazo. Al vencer, el archivo no existe | MONO-12, MICRO-8. Planeado |
+| 13 | El archivo con todos los datos de una persona llega a otra | Identidad: descarga | Alta / media | Lo baja solo su dueña, con la sesión abierta. Se arma y se entrega en el momento: no se guarda | El mismo pedido, desde otra cuenta, trae solo los datos de esa otra. Después de entregarlo, no queda ningún archivo en el servidor | MONO-12, MICRO-8. Planeado |
 | 14 | Un texto que empieza como fórmula se ejecuta al abrir un informe | Administración, y la computadora de quien lo abre | Alta / media | En Excel, lo que escribió una persona se guarda como celda de texto. En el PDF, no se interpreta como HTML | Se exportan textos que parecen fórmulas y se revisa el tipo de cada celda | ADMIN-7. Planeado |
 | 15 | Una librería, una imagen o una herramienta del PR viene alterada o con una falla | El proyecto entero | Alta / media | Versiones fijas y revisión automática. El control del PR tiene permisos mínimos, y un PR ajeno no llega a las claves | Un PR de prueba con una librería vulnerable queda frenado | MONO-3, FINAL-8. Parcial: las imágenes de Docker tienen versión y huella fijas, y `master` cambia solo por PR |
 | 16 | Una clave o un dato real termina en el repo público | El proyecto, datos personales | Alta / media | Las claves van en `.env`, fuera de git, y un control las busca en cada PR. Las pruebas usan datos inventados. Una clave que se escapa se cambia | Un PR de prueba con una clave falsa queda frenado | MONO-3. Parcial: git ignora los `.env` |
@@ -175,7 +175,7 @@ Al escribir este documento, ninguna tarea pedía esto. El 2026-12-26 la dueña d
 
 ## 5. Riesgos que se aceptan por ahora
 
-Estado: **propuesto**, salvo el primero, que se aceptó en D8 y vale también al publicar. Los otros cuatro valen mientras el sitio no esté publicado. Antes de publicar, cada uno de esos se vuelve a decidir.
+Estado: **propuesto**, salvo el primero y el último, que salen de D8 y D11 y valen también al publicar. Los otros cuatro valen mientras el sitio no esté publicado. Antes de publicar, cada uno de esos se vuelve a decidir.
 
 | Riesgo | Por qué se acepta | Se decide de nuevo en |
 |---|---|---|
@@ -183,11 +183,12 @@ Estado: **propuesto**, salvo el primero, que se aceptó en D8 y vale también al
 | El sitio original tiene [fallas conocidas](../infra/legacy/README.md#fallas-del-sitio-original), de seguridad y del programa. De seguridad: guarda las claves sin cifrar y escribe en los logs los datos de todos los usuarios. Del programa: se traba en el cuarto intento de inicio de sesión | Sería un riesgo solo si alguien lo publicara, porque otras personas podrían aprovecharlas. Hoy se ve solo desde la máquina donde se levanta, con datos inventados | WEB-8, cuando se retira |
 | En local no hay HTTPS | El sitio no sale de la máquina | FINAL-6 |
 | Un ataque con muchísimos pedidos puede dejar el sitio sin responder. El servidor atiende una cantidad limitada a la vez: si se llena de pedidos falsos, no les contesta a las personas. El sitio deja de andar, pero eso solo no roba ni borra datos | No hay nada publicado. El límite de intentos no alcanza para frenarlo: al publicar hace falta [ayuda de la nube](#8-recomendaciones-para-publicar) | FINAL-6 |
-| Al registrarse se sabe si un nombre de usuario está ocupado | Tiene que ser único y hay que poder elegir otro. Con el email no va a pasar (D2) | MONO-12, si el alias público es el nombre de usuario |
+| Al terminar el registro se sabe si un nombre de usuario está ocupado | Tiene que ser único y hay que poder elegir otro. Se ve recién después de verificar el email, y no dice de quién es. Con el email no va a pasar (D2, D10) | MONO-12, si el alias público es el nombre de usuario |
+| Puede haber dos usuarios casi iguales, como `pena` y `peña`. Alguien puede usarlo para hacerse pasar por otra persona | Son nombres distintos en español, y cada persona puede usar el suyo. Las letras de otros alfabetos que se ven iguales no se admiten | Ya se decidió: D11. Conviene mirarlo en COMU-6, cuando otras personas vean los nombres |
 
 ## 6. Decisiones tomadas
 
-Las tomó la dueña del proyecto el 2026-12-26. Todavía no están programadas.
+Las tomó la dueña del proyecto el 2026-12-26; D10 y D11, el 2026-12-27. Todavía no están programadas.
 
 | N.º | Pregunta | Opciones | Qué se eligió y por qué | Se aplica en |
 |---|---|---|---|---|
@@ -200,6 +201,8 @@ Las tomó la dueña del proyecto el 2026-12-26. Todavía no están programadas.
 | D7 | ¿Repetir un cuestionario suma puntos? | a) Solo la primera vez. b) Cada vez menos. c) Siempre igual | a. Después de terminar ya se conocen las respuestas | COMU-3 |
 | D8 | ¿Qué se hace con las respuestas públicas cuando haya ranking? | a) Se acepta, también al publicar. b) Preguntas nuevas, fuera del repo, para ligas y duelos | a para empezar, avisando que el ranking es un juego y no certifica nada | COMU-10 |
 | D9 | ¿Con qué se hace el segundo paso y quién lo usa? | a) Una aplicación de códigos, como Google Authenticator. b) SMS. c) Los dos. Quién: todas las cuentas, o solo la administradora | a, y obligatorio en todas las cuentas, también al entrar con Google o GitHub. OWASP recomienda pedirlo a todas las personas. El costo: suma un paso a quien recién empieza, y hace falta un celular o un programa de códigos en la computadora. La aplicación es gratis y funciona sin señal. NIST trata el SMS como un método restringido, y OWASP desaconseja usarlo donde hay datos personales. Por eso el SMS sirve solo para validar el celular, no para entrar. Al configurarlo se dan códigos de respaldo, que sirven una vez cada uno, por si se pierde el celular. La clave que comparten la aplicación y el servidor se guarda cifrada | MONO-19, MONO-8 |
+| D10 | ¿Qué se pide primero al registrarse? | a) El email; usuario y contraseña, después de verificarlo. b) Todo junto | a. Con la b, el nombre de usuario [delata si un email tiene cuenta](modelo-de-datos.md#el-registro) | MONO-5, MONO-7 |
+| D11 | ¿Qué nombres de usuario se admiten, y cuáles son el mismo? | Letras: a) una lista cerrada. b) Cualquiera. Acentos y eñe: c) no distinguen. d) Distinguen | a y d. La lista evita letras de otros alfabetos que se ven iguales. `pena` y `peña` son dos nombres. Las mayúsculas no distinguen | MONO-5 |
 
 Siguen abiertas:
 
@@ -234,7 +237,7 @@ La **nube** son servidores y servicios que se alquilan a otra empresa. Esa empre
 | Registro de accesos y alertas | F8 | Avisa cuando pasa algo raro. No lo frena | Decidir qué se avisa, y tener escritos los pasos a seguir |
 | Tope de gasto | Sección 5: muchísimos pedidos | Avisa o corta, según el proveedor, si un ataque hace crecer el gasto | Comprobar si el tope corta o solo avisa. Si corta, el sitio también se detiene |
 
-**Cuánto cubre:** ayuda con 9 de las 26 amenazas de la sección 3, 2 de las 12 cosas F de la sección 4 y 2 de los 5 riesgos de la sección 5. En todas resuelve una parte, no el problema entero.
+**Cuánto cubre:** ayuda con 9 de las 26 amenazas de la sección 3, 2 de las 12 cosas F de la sección 4 y 2 de los 6 riesgos de la sección 5. En todas resuelve una parte, no el problema entero.
 
 **Lo que la nube no arregla:** que una cuenta vea datos ajenos (2), que consiga permisos de más (4) o que haga trampa (11). Para la nube son pedidos normales. Eso lo tiene que rechazar el código.
 

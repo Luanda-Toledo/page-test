@@ -1,8 +1,8 @@
 # Una base y un usuario por módulo
 
-- **Estado:** propuesta
-- **Fecha:** 2026-12-26
-- **Quién decidió:** falta que elija la dueña del proyecto
+- **Estado:** aceptada
+- **Fecha:** 2026-12-26. Aceptada el 2026-12-27
+- **Quién decidió:** la dueña del proyecto
 - **Tarea:** MONO-4, su código en el plan del proyecto
 
 ## Problema
@@ -17,18 +17,18 @@ Cómo se separan:
 |---|---|---|
 | A. Una base, con el módulo en el nombre de cada tabla | No cambia nada en infraestructura. Es lo más simple | Nada impide mezclar tablas: depende de revisar cada consulta. Al separar los servicios hay que mudar las tablas |
 | B. Una base por módulo, con un solo usuario | Las tablas ya están separadas. Una sola conexión para configurar | Ese usuario puede leer todo: también depende de una revisión |
-| **C. Una base y un usuario por módulo** (recomendada) | La base rechaza una consulta a otro módulo. Si alguien se aprovecha de una falla en Aprendizaje, por ahí no llega a las contraseñas | Una conexión y una clave más por módulo. Un cambio no puede abarcar dos módulos a la vez |
+| **C. Una base y un usuario por módulo** (elegida) | La base rechaza una consulta a otro módulo. Si alguien logra meter una orden en una consulta de Aprendizaje (*inyección SQL*), por ahí no llega a las contraseñas | Una conexión y una clave más por módulo. Un cambio no puede abarcar dos módulos a la vez |
 
 Con qué se hacen las migraciones, los archivos que crean y cambian las tablas:
 
 | Opción | A favor | En contra |
 |---|---|---|
-| **Flyway** (recomendada) | Se escriben en SQL, el mismo lenguaje de la base. Se probó con MySQL 9.7.4.1 y funcionó | Avisa que [está verificado hasta MySQL 9.4](https://documentation.red-gate.com/flyway/reference/database-driver-reference/mysql) |
+| **Flyway** (elegida) | Se escriben en SQL, el mismo lenguaje de la base. Creó una primera versión de estas tablas en MySQL 9.7.4.1 | Avisa que [está verificado hasta MySQL 9.4](https://documentation.red-gate.com/flyway/reference/database-driver-reference/mysql) |
 | Liquibase | Admite otros formatos y volver atrás un cambio | Suma un formato para aprender. Su versión 5.0 [está verificada hasta MySQL 8.4](https://docs.liquibase.com/community/integration-guide-5-0/what-support-does-liquibase-have-for-mysql). No se probó |
 
 ## Decisión
 
-Se propone la C, con Flyway:
+La C, con Flyway:
 
 1. `infotest_identidad` e `infotest_aprendizaje` ahora. Las demás, cuando su módulo tenga la primera tabla.
 2. El usuario de cada módulo tiene solo los permisos que usa. No puede crear ni borrar tablas.
@@ -38,9 +38,11 @@ Se propone la C, con Flyway:
 
 - **Se gana:** el control que faltaba para la regla 2 del monolito lo hace la base, no una revisión. Al separar un servicio, su base ya está aparte.
 - **Se pierde:** guardar algo en dos módulos de una sola vez. Ya estaba decidido que se hablen con pedidos y avisos.
-- **Hay que cuidar:** MySQL permite una clave foránea entre dos bases, y el usuario de migraciones podría crearla. Hace falta una prueba que las busque. También hay que configurar a mano una conexión y un Flyway por módulo: no se probó en Java.
+- **Hay que cuidar:** MySQL permite una clave foránea entre dos bases, y el usuario de migraciones podría crearla. Hace falta una prueba que las busque. En los permisos, el guion bajo del nombre de la base [es un comodín](https://dev.mysql.com/doc/refman/9.7/en/grant.html): hay que escribirlo `infotest\_identidad`.
+- **No protege de todo:** los módulos corren en el mismo programa, que tiene las claves de los dos usuarios. Frena una consulta equivocada y una inyección SQL. No frena a quien logre ejecutar código en el servidor. Eso mejora al separar los servicios.
+- **Condición para la segunda parte de MONO-4:** antes de escribir las migraciones, probar en Java que dos conexiones y dos Flyway funcionan juntos. Todavía no se probó. Si no funciona, se vuelve a esta decisión.
 - **También hay que cuidar:** si una migración falla por la mitad, MySQL no deshace las tablas que ya creó. Conviene que cada una sea chica, y probarla en una base vacía.
-- **Hay que cambiar:** `infra/local` tiene que crear las bases, los usuarios y sus claves. Quien ya tenga la base local la borra y la vuelve a crear: no tiene datos.
+- **Hay que cambiar:** `infra/local` tiene que crear las bases, los usuarios y sus claves, y acortar cuánto guarda MySQL su [registro de cambios](../modelo-de-datos.md#el-registro-de-cambios-de-mysql). Quien ya tenga la base local la borra y la vuelve a crear: no tiene datos.
 
 ## Cuándo revisarla
 
