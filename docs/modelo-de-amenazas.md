@@ -163,7 +163,7 @@ Al escribir este documento, ninguna tarea pedía esto. El 2026-12-26 la dueña d
 | F1 | Rechazar contraseñas de menos de 15 caracteres o de una lista de prohibidas (D1) | Alta / alta | MONO-5 |
 | F2 | Impedir que otro sitio haga que tu navegador mande un pedido con tu cookie (*CSRF*): no apagar la protección de Spring Security, y usar `SameSite`, que limita cuándo viaja la cookie | Alta / media | MONO-5 |
 | F3 | Que la cuenta administradora se cree fuera de la web y use un segundo paso, como todas (D6, D9) | Alta / media | ADMIN-1, MONO-19 |
-| F4 | Volver a pedir la contraseña o un código para cambiar el email o descargar los datos, y avisar al email anterior. Para borrar la cuenta, pedir el código de seguridad y avisar por email. Para cambiar el segundo paso, pedir un código de ese paso o uno de respaldo, y avisar por email a la persona | Alta / media | MONO-12, MONO-19 |
+| F4 | Volver a pedir la contraseña o un código para cambiar el email o descargar los datos, y avisar al email anterior. Para borrar la cuenta, pedir el código de seguridad y avisar por email. Para cambiar el segundo paso, pedir un código de ese paso o uno de respaldo, y avisar por email a la persona. Avisar también cada vez que cambia la contraseña | Alta / media | MONO-7, MONO-12, MONO-19 |
 | F5 | HTTPS, la conexión cifrada, y reglas que limiten qué corre en la página (*CSP*) | Alta / media | WEB-1, FINAL-6 |
 | F6 | Una edad mínima para las conversaciones. Conviene consultarlo con alguien que sepa de leyes | Alta / media | WEB-10, COMU-8 |
 | F7 | Que una cuenta sin verificar venza, para que nadie deje ocupado un email ajeno | Media / alta | MONO-4, MONO-7 |

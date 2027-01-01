@@ -1,6 +1,6 @@
 # Modelo de datos
 
-> **Estado: decidido, sin construir.** Es el diseño de las tablas del backend nuevo. En el repo todavía no hay ninguna: las crea la segunda parte de MONO-4. Las decisiones las tomó la dueña del proyecto el 2026-12-27, y lo que queda abierto está en [Falta definir](#10-falta-definir). El diseño se probó en una base descartable: ver [Qué se comprobó](#9-qué-se-comprobó).
+> **Estado: decidido, sin construir.** Es el diseño de las tablas del backend nuevo. En el repo todavía no hay ninguna: las crea la segunda parte de MONO-4. Las decisiones las tomó la dueña del proyecto entre el 2026-12-27 y el 2027-01-01, y lo que queda abierto está en [Falta definir](#10-falta-definir). El diseño se probó en una base descartable: ver [Qué se comprobó](#9-qué-se-comprobó).
 
 Una **tabla** es como una planilla: cada fila es un registro, por ejemplo una cuenta, y cada columna es un dato. Esta página dice qué tablas hacen falta, qué guarda cada una y qué errores frena la base por su cuenta, aunque el programa se equivoque.
 
@@ -218,7 +218,7 @@ Cuenta los intentos repetidos: de entrar, de registrarse, de pedir códigos y de
 | Columna | Tipo | ¿Vacío? | Qué guarda |
 |---|---|---|---|
 | `accion` | `VARCHAR(40)` | No | Qué se intenta y contra qué se cuenta, por ejemplo entrar, por origen |
-| `clave` | `BINARY(32)` | No | Hash, con una clave del servidor, del email, de la cuenta o de la dirección de red. Así no quedan a la vista |
+| `clave` | `BINARY(32)` | No | Hash, con una clave del servidor, del número de cuenta, del email o de la dirección de red. Así no quedan a la vista. Si el email ya tiene una fila en `cuenta`, se cuenta por el número: las variantes `Ana@`, `aNa@` y `ａna@` dan hashes distintos, pero son la misma fila |
 | `cantidad` | `INT` | No | Cuántas veces |
 | `ultimo_en` | `DATETIME(6)` | No | El último, para calcular cuánto esperar |
 | `vence_en` | `DATETIME(6)` | No | Cuándo se olvida. No hay bloqueo para siempre |
@@ -289,13 +289,17 @@ Los datos opcionales. La persona los completa en su perfil: el registro no los p
 | `cuenta_id` | `BIGINT` | No | De quién es. PK y FK a `cuenta` |
 | `nombre` | `VARCHAR(100)` | Sí | Nombre |
 | `apellido` | `VARCHAR(100)` | Sí | Apellido |
-| `sexo` | `VARCHAR(20)` | Sí | Los valores [faltan definir](#10-falta-definir) |
+| `sexo` | `VARCHAR(20)` | Sí | `FEMENINO`, `MASCULINO`, `OTRO` o `PREFIERO_NO_DECIR`. Vacío: no contestó |
 | `fecha_nacimiento` | `DATE` | Sí | Día, mes y año. La edad se calcula: guardada, quedaría vieja |
 | `telefono` | `VARCHAR(20)` | Sí | Sin comprobar hasta COMU-7, que lo comprueba por SMS. Hace falta solo para publicar en la comunidad |
 
-- **Control:** un dato está completo o es `NULL`. No hay textos en blanco, que contarían como completos.
-- **El porcentaje completo no se guarda:** se calcula con estas columnas. Con él se le recuerda a la persona, cada vez que inicia sesión, lo que le falta.
+- **Controles:** `sexo` está en la lista o es `NULL`. Los otros textos están completos o son `NULL`: uno en blanco contaría como completo.
+- **El porcentaje completo no se guarda: se calcula.** Cuenta siete datos: usuario y email, que están siempre, y los cinco de esta tabla. "Prefiero no decirlo" cuenta como completo, porque es una respuesta.
+- **Cómo se redondea:** completos × 100 ÷ 7, al entero más cercano. Da 29, 43, 57, 71, 86 y 100: empieza en 29 %, y llega a 100 solo con los siete.
+- **El recordatorio:** cada vez que inicia sesión se le dice a la persona lo que le falta, hasta que llegue a 100.
 - **Por qué una tabla aparte y no más columnas en `cuenta`:** `cuenta` se lee en cada pedido para saber si la persona puede entrar, y ahí estos datos no hacen falta. Al borrar la cuenta alcanza con borrar una fila, sin sumar cinco columnas al control de cada estado. En contra, mostrar el perfil lee dos tablas.
+- **Quién lo lee:** solo su dueña. Qué puede ver la administradora se define en ADMIN-3.
+- **La fecha de nacimiento revela quién es menor de edad.** Qué se hace con eso se define en WEB-10.
 
 ### `aviso_pendiente`
 
@@ -305,11 +309,11 @@ Los avisos de seguridad que todavía no salieron por email. Se guardan junto con
 |---|---|---|---|
 | `id` | `BIGINT` | No | PK |
 | `cuenta_id` | `BIGINT` | No | A quién se le avisa. FK a `cuenta` |
-| `tipo` | `VARCHAR(40)` | No | `BORRADO_PEDIDO`, `EMAIL_CAMBIADO`, `SEGUNDO_PASO_CAMBIADO` o `REGISTRO_CON_EMAIL_EN_USO` |
+| `tipo` | `VARCHAR(40)` | No | `BORRADO_PEDIDO`, `EMAIL_CAMBIADO`, `CONTRASENA_CAMBIADA`, `SEGUNDO_PASO_CAMBIADO` o `REGISTRO_CON_EMAIL_EN_USO` |
 | `email_anterior` | `VARCHAR(254)` | Sí | Solo si cambió el email: el aviso va a la dirección anterior, que en `cuenta` ya no está |
-| `vence_en` | `DATETIME(6)` | No | Hasta cuándo se intenta mandar |
+| `vence_en` | `DATETIME(6)` | No | Hasta cuándo se intenta mandar. El plazo máximo [falta fijarlo](#10-falta-definir) |
 
-- **Nunca lleva un código.** No hay ninguna columna para eso.
+- **Nunca lleva un código ni una contraseña.** No hay ninguna columna para eso.
 - **Controles:** el tipo está en la lista. `email_anterior` está solo si cambió el email, y cumple lo mismo que el email de `cuenta`.
 - **Índice** `cuenta_id`: "avisos de esta cuenta", para borrarlos con ella.
 
@@ -508,9 +512,9 @@ Sigue el recorrido de [Borrar la cuenta](modulos.md#borrar-la-cuenta-y-descargar
 | `sesion` | Se borran al empezar, cuando la cuenta se desactiva |
 | `cuenta`: `nombre_usuario`, `contrasena_hash`, `clave_registro` | Se vacían a los 30 días |
 | `perfil`: nombre, apellido, sexo, fecha de nacimiento y teléfono | Se borra la fila a los 30 días |
-| `aviso_pendiente`, con el `email_anterior` | Se borra al enviarlo, al vencer o a los 30 días, lo que pase primero |
+| `aviso_pendiente`, con el `email_anterior` | Se borra al enviarlo, al vencer o a los 30 días, lo que pase primero. Se vuelve a borrar al pasar a `ELIMINADA`: mientras está `BORRANDO`, el email sigue ocupado y puede nacer otro aviso |
 | `cuenta.verificar_antes_de` | Ya está vacía: se vacía al verificar el email |
-| `codigo`, con el `email_nuevo` | Se borra a los 30 días, o antes, al vencer |
+| `codigo`, con el `email_nuevo` | Se borra al desactivar la cuenta. Si después nace otro, se borra al vencer o a los 30 días |
 | `segundo_paso`, `codigo_respaldo`, `cuenta_externa` | Se borran a los 30 días. Hasta ahí hacen falta para recuperar la cuenta entrando |
 | `cuenta.email` | Se vacía después del último email |
 | `limite_intentos` | No tiene el dato a la vista. Se borra solo al vencer |
@@ -560,7 +564,7 @@ Varias soluciones usan la misma idea: **un cambio con condición**. El programa 
 | Recuperar la cuenta justo cuando empieza el borrado | Las dos cosas piden que siga `DESACTIVADA` | Gana una sola |
 | Código de soporte | 128 bits al azar. Con su hash se encuentra el número de cuenta. Si el último email falla, el reintento lleva un código nuevo: vale el del último enviado | Clave única. La cuenta `ELIMINADA` no tiene contraseña: no sirve para entrar |
 | Registro repetido | El primer envío pisa el código anterior. El segundo se reconoce por su `clave_registro`: ver [El registro](#el-registro) | Email único y cambio con condición sobre `estado` |
-| Google o GitHub traen un email que alguien empezó a registrar | Se activa esa misma fila y se borra su código, todo junto. No se crea otra | El email único, y el control que impide que la fila tuviera algo más que el email |
+| Google o GitHub traen un email que alguien empezó a registrar | Se activa esa misma fila, se reemplaza su email por el que verificó el proveedor y se borra su código, todo junto. No se crea otra | El email único, y el control que impide que la fila tuviera algo más que el email |
 | Intento puntuado dos veces | Se termina con la condición de que no esté terminado. La nota y las respuestas se guardan juntas o no se guarda nada | Un segundo envío cambia 0 filas, también a la vez. Depende de que el programa ponga la condición |
 | Nivel que falta | Se completa en la versión que ya existe. Los intentos viejos lo muestran desde ese momento | La columna admite vacío. Que no se cambie uno ya cargado lo cuida el programa |
 | Inglés que llega después | Se agregan filas de texto con `en`. Mientras falta, la pregunta se muestra en español. Un intento viejo sigue en el idioma en que se vio, porque quedó anotado | PK con el idioma, y la FK de `intento_pregunta`. Que estén todas las opciones lo comprueba la carga |
@@ -571,20 +575,25 @@ Son dos envíos:
 
 | Envío | Qué trae | Qué se guarda | Si llega dos veces |
 |---|---|---|---|
-| 1. Email | El email | La fila `SIN_VERIFICAR`, solo con el email, y el hash del código | Queda una fila, porque el email es único. El código nuevo pisa el anterior |
+| 1. Email | El email | La fila `SIN_VERIFICAR`, solo con el email, y el hash del código | Queda una fila, porque el email es único. El email y el código nuevos pisan los anteriores, juntos |
 | 2. Final | Email, código, usuario, contraseña y `clave_registro` | Usuario, hash de la contraseña y clave. La cuenta pasa a `ACTIVA` y se borra el código | El que llega tarde cambia 0 filas. Lee la cuenta por su email: si la clave es la misma, es su propio envío repetido y recibe la misma respuesta. Si no, se responde lo mismo que con un código equivocado |
 
 **Por qué así.** Nadie tiene que poder averiguar si un email tiene cuenta. Con todo en un solo formulario, el usuario lo delata: alguien prueba un email ajeno con el usuario `sonda1` y después mira si `sonda1` quedó ocupado. En la prueba pasó. Con dos envíos, antes del código no se guarda ningún usuario.
 
 - **La `clave_registro` no se vacía al activar la cuenta.** La repetición llega después de eso: sin la clave, no se podría reconocer. No es única en la base, porque la cuenta se busca por el email. Solo sirve para repetir la respuesta: no abre una sesión.
 - **Si alguien registra tu email antes que vos,** no deja nada suyo. Cuando te registrás se usa la misma fila, con un código nuevo, y el usuario y la contraseña los elegís vos.
-- **Quien entra con Google o GitHub** todavía no eligió usuario. Espera en una cookie cifrada, que dura unos minutos y no se guarda en la base. La cuenta y la unión se crean juntas, al elegirlo, y ese envío también lleva `clave_registro`. Si el email ya tenía una fila `SIN_VERIFICAR`, se activa esa y se borra su código: así, el que recibió quien la empezó deja de servir.
+- **El email de una fila `SIN_VERIFICAR` se reemplaza por el último que se escribió,** en la misma transacción que el código, y el código va a esa dirección. La base toma como iguales emails que pueden ser buzones distintos: `Ana@` y `ana@`, o una `a` común y una `ａ` ancha. Si quedara el primero, el código le llegaría a quien escribió la variante. El límite de pedidos se comprueba antes, contando por número de cuenta: si se llegó, no cambia ni el email ni el código. En una cuenta ya verificada, el email no se toca.
+- **Quien entra con Google o GitHub** todavía no eligió usuario. Espera en una cookie cifrada, que dura unos minutos y no se guarda en la base. La cuenta y la unión se crean juntas, al elegirlo, y ese envío también lleva `clave_registro`. Si el email ya tenía una fila `SIN_VERIFICAR`, se activa esa, con el email que verificó el proveedor en lugar del guardado, y se borra su código. Así no queda ni la variante que escribió quien la empezó ni un código que le sirva.
 - **Si el usuario está ocupado,** se avisa y el código sigue sirviendo. No dice de qué email es.
 - **En contra:** hay que abrir el email antes de terminar.
 
 ### Los avisos de seguridad
 
-Son emails que la persona no espera: empezó el borrado de su cuenta, cambió el email, cambió el segundo paso, o alguien quiso registrarse con su email. Si otra persona entró a su cuenta, son la forma de enterarse. Por eso se guardan hasta mandarlos.
+Son emails que la persona no espera: empezó el borrado de su cuenta, cambió el email, cambió la contraseña, cambió el segundo paso, o alguien quiso registrarse con su email. Si otra persona entró a su cuenta, son la forma de enterarse. Por eso se guardan hasta mandarlos.
+
+El de la contraseña sale siempre que cambia, desde el perfil o al recuperarla. OWASP [lo recomienda al recuperarla](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html). El email no lleva la contraseña.
+
+Cada aviso va al email que la cuenta tiene al enviarlo, salvo `EMAIL_CAMBIADO`, que va al anterior. Si el email cambia antes de que salga `CONTRASENA_CAMBIADA`, ese aviso llega a la dirección nueva. A la anterior le llega igual `EMAIL_CAMBIADO`, y así se entera quien la usaba.
 
 Si el programa se apaga justo después de mandar uno y antes de borrarlo, sale dos veces. Es preferible a que no salga.
 
@@ -708,8 +717,9 @@ Con las tablas de las secciones 3 y 4 y esta lista se puede escribir la migraci�
 | `ck_codigo_email_nuevo` | Hay `email_nuevo` si y solo si el fin es `CAMBIAR_EMAIL` |
 | `ck_cuenta_externa_proveedor` | `GOOGLE` o `GITHUB` |
 | `ck_segundo_paso_clave` | Al menos una de las dos claves |
-| `ck_perfil_vacios` | Nombre, apellido, sexo y teléfono, sin textos en blanco |
-| `ck_aviso_pendiente_tipo` | `BORRADO_PEDIDO`, `EMAIL_CAMBIADO`, `SEGUNDO_PASO_CAMBIADO` o `REGISTRO_CON_EMAIL_EN_USO` |
+| `ck_perfil_vacios` | Nombre, apellido y teléfono, si están, tienen algo más que espacios comunes |
+| `ck_perfil_sexo` | `FEMENINO`, `MASCULINO`, `OTRO` o `PREFIERO_NO_DECIR`, o vacío |
+| `ck_aviso_pendiente_tipo` | `BORRADO_PEDIDO`, `EMAIL_CAMBIADO`, `CONTRASENA_CAMBIADA`, `SEGUNDO_PASO_CAMBIADO` o `REGISTRO_CON_EMAIL_EN_USO` |
 | `ck_aviso_pendiente_email_anterior` | Hay `email_anterior` si y solo si el tipo es `EMAIL_CAMBIADO` |
 | `ck_cuestionario_texto_idioma`, `ck_pregunta_texto_idioma`, `ck_opcion_texto_idioma` | `es` o `en` |
 | `ck_pregunta_version_nivel` | `FACIL`, `MEDIA` o `DIFICIL`, o vacío |
@@ -726,22 +736,41 @@ La base no alcanza para todo. Esto queda para el código y las pruebas de cada t
 | Tarea | Qué tiene que cuidar |
 |---|---|
 | MONO-5 | Solo una cuenta `ACTIVA` y sin suspender tiene sesión. El `identificador` de la sesión no sale de la cookie ni va a los logs. Quien pierde la carrera al renovar vuelve a leer la fila [fuera de su transacción](#dos-pestañas-a-la-vez). Al entrar, recordar lo que falta del perfil |
-| MONO-6 | Que los intentos ajenos no dejen afuera a la dueña de la cuenta: esperar cada vez más, sin bloquear para siempre, y contar aparte la recuperación de la contraseña. Al llegar al límite no se crea otro código, así nadie pisa el que la dueña está usando |
-| MONO-7 | El código se manda siempre al email guardado en la cuenta, nunca al que se escribió en el formulario: la base los toma como iguales, pero pueden no ser el mismo buzón. En el [segundo envío del registro](#el-registro), quien cambia 0 filas también vuelve a leer fuera de su transacción |
-| MONO-8 | Activar la fila `SIN_VERIFICAR` solo si el proveedor dice que ese email está verificado, y borrar su código en la misma transacción. Unir por `sub` de Google e `id` de GitHub, y solo con el email verificado de los dos lados |
+| MONO-5 | Entre la contraseña y el segundo paso, dar un token que sirva solo para terminar de entrar |
+| MONO-5 | Reservar nombres de usuario como `admin` o `soporte`, y poner un largo mínimo. La base no frena ninguna de las dos cosas |
+| MONO-5, MONO-6 | El intento fallido y el cierre de una sesión robada quedan guardados aunque el pedido se rechace. Van en otra transacción: en la misma, al rechazar se desharían |
+| MONO-6 | Las variantes de un email que la base toma como iguales comparten un contador. Primero se busca la cuenta y se cuenta por su número; por el email escrito, solo si no hay ninguna. Si no, cambiando mayúsculas se pisa sin fin el código de otra persona y se llena su buzón. El límite se comprueba antes de cambiar el email y el código, y la respuesta es la misma haya o no una cuenta |
+| MONO-6 | Que los intentos ajenos no dejen afuera a la dueña de la cuenta: esperar cada vez más, sin bloquear para siempre, y contar aparte la recuperación de la contraseña. Al llegar al límite no se crea otro código, así nadie pisa el que la dueña está usando. El aviso de que alguien quiso registrarse con un email en uso también tiene límite por destino |
+| MONO-7 | A qué dirección va el código. Para `CAMBIAR_EMAIL`, a `codigo.email_nuevo`. Para los demás, a `cuenta.email`, y no al que se escribió en el formulario: la base los toma como iguales, pero pueden no ser el mismo buzón. En el registro, antes se [reemplaza el guardado](#el-registro) |
+| MONO-7 | Comprobar el código antes de decir si el usuario está ocupado, y contar cada prueba. Si no, cualquiera averigua usuarios sin tener un código. Si el código no sirve, antes de rechazar hay que mirar si la `clave_registro` es la misma: en un [envío repetido](#el-registro) el código ya se borró, y corresponde la misma respuesta |
+| MONO-7 | Limpiar las cuentas vencidas de a una, cada una en su transacción: si una se traba, las demás se borran igual |
+| MONO-7 | En el [segundo envío del registro](#el-registro), quien cambia 0 filas también vuelve a leer fuera de su transacción |
+| MONO-8 | Activar la fila `SIN_VERIFICAR` solo si el proveedor dice que ese email está verificado, y, en la misma transacción, reemplazar su email por ese y borrar su código. Unir por `sub` de Google e `id` de GitHub, y solo con el email verificado de los dos lados |
+| MONO-8 | No separar la última cuenta de Google o GitHub si no hay contraseña: la persona se quedaría sin forma de entrar. Quien recupera la contraseña ve qué cuentas están unidas y puede separarlas, por si las unió otra persona |
+| MONO-8 | La cookie de espera va cifrada con un método que detecte cambios. Adentro de lo cifrado lleva cuándo vence, y sirve para un solo fin. Lleva `HttpOnly`, `Secure` y `SameSite`. Al terminar, volver a mirar el estado de la cuenta: pudo cambiar durante la espera |
 | MONO-9 | Que cada versión tenga una correcta y todas sus opciones en cada idioma. Que las preguntas del intento sean de ese cuestionario. No agregar opciones a una versión vieja |
 | MONO-10 | No cambiar un intento terminado |
 | MONO-12 | Al cambiar el email, anular los demás códigos: uno de recuperación mandado al email anterior seguiría sirviendo. La descarga sale de la sesión, sin recibir un número de cuenta, y no se entrega a una cuenta suspendida. No dejarla en un archivo temporal ni en los logs, y pedirle al navegador que no la guarde en su caché. Si falta una parte, decirlo. Vaciar todas las tablas de la sección 5 |
+| MONO-7, MONO-12 | Cada vez que cambia la contraseña, al recuperarla o desde el perfil, guardar el aviso `CONTRASENA_CAMBIADA` en la misma transacción. El email no lleva la contraseña |
+| MONO-12 | Borrar los códigos al desactivar la cuenta, y volver a borrar los avisos al pasar a `ELIMINADA` |
+| MONO-12 | Un dato del perfil que solo tiene tabuladores, saltos de línea o espacios especiales no cuenta como completo: se guarda como `NULL`. El control de la base frena solo los espacios comunes |
+| MONO-12 | Rechazar una fecha de nacimiento futura. Un control de la base no puede mirar qué día es hoy |
+| MONO-12 | No descartar `EMAIL_CAMBIADO` si hay otros avisos pendientes: puede ser el único que llegue a la dirección anterior |
+| MONO-12 | El aviso que va a la dirección anterior no dice la nueva ni el usuario |
 | COMU-7 | Si el teléfono cambia, deja de estar comprobado. Suma dónde guardarlo |
+| WEB-10 | Qué se hace si la fecha de nacimiento dice que es menor de edad |
+| ADMIN-3 | Qué datos del perfil puede ver la administradora |
 | WEB-12 | La página de privacidad nombra los datos del perfil y para qué se usan, y dice que el rol, la suspensión y la fecha de registro quedan junto al número después de borrar la cuenta |
 | MONO-13 | El error de clave repetida de MySQL trae el email escrito adentro. No puede llegar a los logs ni a la respuesta |
 | MONO-19 | Cómo recupera su cuenta quien pierde el celular y los códigos de respaldo [sigue sin definirse](modelo-de-amenazas.md#6-decisiones-tomadas). Puede sumar tablas |
+| MONO-19 | Una clave distinta para cada uso: cifrar el segundo paso, los hashes de los códigos, los de los límites y la cookie de espera. Se guardan fuera de la base y de sus copias. Definir qué pasa si se pierde una. Sin la del segundo paso, los códigos de la aplicación dejan de servir en todas las cuentas. Los de respaldo siguen sirviendo, porque su hash no usa clave |
 | ADMIN-1 | Crear a la administradora por fuera del sitio, con otro usuario de la base |
 | FINAL-4 | Al restaurar una copia, frenar primero la tarea de borrado: en la copia, una cuenta que ya se recuperó puede figurar como desactivada. Después, repetir los borrados que la copia no conoce. Su lista tiene que estar guardada fuera de la copia |
+| FINAL-4 | Restaurar las dos bases del mismo momento. Si no, puede haber intentos de una cuenta que en la otra copia no existe, y ese número se le puede dar después a otra persona |
 
 ## 9. Qué se comprobó
 
-El 2026-12-27, en un MySQL 9.7.4.1 descartable en Docker, con órdenes en SQL. Las tablas se crearon con el usuario de migraciones, sin Flyway. Una versión anterior, del 2026-12-26, sí la creó Flyway 12.11.0, la que [trae definida Spring Boot 4.2.1](https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.2.1/spring-boot-dependencies-4.2.1.pom). Pasaron las 164 pruebas:
+El 2027-01-01, en un MySQL 9.7.4.1 descartable en Docker, con órdenes en SQL. Las tablas se crearon con el usuario de migraciones, sin Flyway. Una versión anterior, del 2026-12-26, sí la creó Flyway 12.11.0, la que [trae definida Spring Boot 4.2.1](https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.2.1/spring-boot-dependencies-4.2.1.pom). Pasaron las 171 pruebas:
 
 - **Unicidad:** frena email y usuario repetidos con otra mayúscula, y el email de una cuenta desactivada. Dejó entrar `pena` y `peña`. Al eliminar una cuenta, el email vuelve a estar libre y la cuenta nueva tiene otro número.
 - **Letras del usuario:** frenó ocho nombres, entre ellos el vacío, uno con espacio, uno con un emoji y uno con la `а` rusa.
@@ -750,32 +779,32 @@ El 2026-12-27, en un MySQL 9.7.4.1 descartable en Docker, con órdenes en SQL. L
 - **Registro:** un email que alguien empezó a registrar se pudo activar como si llegara de Google, en la misma fila y sin el código anterior.
 - **A la vez, desde dos conexiones:** de dos envíos finales del mismo registro vale uno, y el otro reconoce su clave. De dos usos del mismo código de email, de respaldo o de la aplicación, vale uno. De dos renovaciones con el mismo token, una; la que pierde ve la fila vieja adentro de su transacción y la nueva afuera. De dos envíos del mismo cuestionario, uno. Entre recuperar y borrar una cuenta, gana una.
 - **Borrado de filas:** una cuenta sin verificar vencida se borra con su código. Una cuenta con sesión, segundo paso, código de respaldo, Google o GitHub, perfil o aviso no se deja borrar.
+- **Perfil y avisos:** entran los cuatro valores de `sexo` y los cinco tipos de aviso. Frena un valor que no está en la lista y un dato en blanco.
 - **Contenido:** entran las 164 preguntas y sus 507 opciones. Corregir una pregunta y sumarle el inglés no cambió un intento anterior.
 - **Separación:** el usuario de Aprendizaje no pudo leer cuentas, ni el de Identidad intentos.
 - **Índices:** MySQL usó el esperado en siete de las consultas de esta página.
 
-**Las pruebas también se prueban:** se quita o se afloja un control por vez, y tiene que fallar su prueba. Se hizo en dos vueltas:
+**Las pruebas también se prueban:** se quita o se afloja un control por vez, y tiene que fallar su prueba. Se hizo en tres vueltas. Las dos primeras fueron sobre versiones anteriores de las tablas:
 
 | Vuelta | Qué se rompió | Falló su prueba | MySQL no lo dejó quitar | Nadie lo notó |
 |---|---|---|---|---|
-| Versión anterior de las tablas | 92 | 85 | 7 | 0 |
-| Lo nuevo o cambiado el 2026-12-27 | 40 | 40 | 0 | 0 |
+| Las primeras tablas | 92 | 85 | 7 | 0 |
+| Lo nuevo o cambiado el 2026-12-27 | 45 | 44 | 1 | 0 |
+| Lo nuevo o cambiado el 2027-01-01 | 5 | 5 | 0 | 0 |
+| **Total** | **142** | **134** | **8** | **0** |
 
-Quedaron cinco sin romper en la segunda vuelta: una cuenta `ELIMINADA` con contraseña y otra con `clave_registro`, las dos mitades de `ck_intento_terminado` y el índice de `aviso_pendiente`.
+El que no dejó quitar en la segunda vuelta es el índice de `aviso_pendiente`: MySQL lo pide para su clave foránea.
 
-**No se comprobó:** nada desde Java, la velocidad con muchos datos, Flyway con esta versión de las tablas, el cifrado del segundo paso, el vencimiento de 7 días del registro de cambios, el envío de los avisos, la descarga, ni el borrado completo de una cuenta. Los últimos tres son código de MONO-7 y MONO-12.
+**No se comprobó:** nada desde Java, la velocidad con muchos datos, Flyway con esta versión de las tablas, el cifrado del segundo paso, el vencimiento de 7 días del registro de cambios, el reemplazo del email al repetir el registro o al entrar con Google o GitHub, el envío de los avisos, la descarga, ni el borrado completo de una cuenta. Los últimos cuatro son código de MONO-7, MONO-8 y MONO-12.
 
 ## 10. Falta definir
 
-Lo decide la dueña del proyecto. La recomendación es una propuesta. Los cuatro primeros tienen su explicación abajo.
-
-| Tema | Opciones | Recomendación |
-|---|---|---|
-| **Valores de `sexo`** (MONO-12, WEB-3). El sitio original usaba masculino y femenino | a) Femenino, masculino, otro y "prefiero no decirlo". b) Femenino y masculino. c) Texto libre | a. Nadie queda sin una opción, y quien no quiere decirlo puede llegar igual al 100 %. Al decidirlo se suma un control con la lista |
-| **Qué cuenta el porcentaje del perfil** (MONO-12, WEB-3) | a) Los cinco datos opcionales. b) También usuario y email | a. Usuario y email ya están siempre: con la b, un perfil sin completar ya mostraría 29 % |
+Una sola decisión abierta puede sumar tablas: cómo recupera su cuenta quien pierde el celular y los códigos de respaldo. Se define [antes de MONO-19](modelo-de-amenazas.md#6-decisiones-tomadas). Lo demás se define en su tarea y no cambia las tablas.
 
 El **formato del teléfono** se define en MONO-12, y tiene que servir para mandar el SMS de COMU-7.
 
-**Lo que este modelo no fija,** porque se confirma en su tarea: el largo mínimo de la contraseña y cuánto dura la sesión (MONO-5), cuánto tarda en vencer una cuenta sin verificar (MONO-7) y la regla de la nota (MONO-9). Son valores del programa: cambiarlos no cambia las tablas.
+**El plazo máximo de un aviso de seguridad** se fija en MONO-7, la primera tarea que los guarda, y vale también en MONO-12 y MONO-19. Se recomiendan 3 días, lo mismo que se [propone para el último email de un borrado](modulos.md#falta-definir). Sin un máximo, el email anterior de una persona podría quedar guardado de más.
+
+**Lo que este modelo no fija,** porque se confirma en su tarea: el largo mínimo de la contraseña y el del usuario, qué nombres se reservan y cuánto dura la sesión (MONO-5), cuánto tarda en vencer una cuenta sin verificar (MONO-7) y la regla de la nota (MONO-9). Son valores del programa: cambiarlos no cambia las tablas.
 
 [Volver a docs](README.md)
