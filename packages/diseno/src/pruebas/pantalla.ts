@@ -20,10 +20,24 @@ async function captura() {
   return imagen;
 }
 
+/**
+ * Si la ventana queda más baja que la página, Chrome puede perder los colores forzados al capturar, y se mediría otra cosa.
+ * `matchMedia` sigue diciendo que están: lo que cambia es `GrayText`, que es gris solo cuando se perdieron.
+ */
+function comprobarColoresForzados() {
+  if (!matchMedia('(forced-colors: active)').matches) return;
+  const muestra = document.createElement('i');
+  muestra.style.cssText = 'display: none; color: GrayText;';
+  document.documentElement.append(muestra);
+  const componentes = getComputedStyle(muestra).color.match(/\d+/g);
+  muestra.remove();
+  if (new Set(componentes).size === 1) throw new Error('No se puede medir: la captura perdió los colores forzados. ¿La página es más alta que la ventana?');
+}
+
 /** Captura toda la página, aunque sea más alta que la ventana. */
 export async function foto(): Promise<Foto> {
   await document.fonts.ready;
-  const alto = Math.max(document.documentElement.scrollHeight, 200);
+  const alto = Math.max(document.documentElement.scrollHeight, Math.ceil(document.body.getBoundingClientRect().bottom + window.scrollY), 200);
   const ventana = Math.min(alto, TRAMO);
   if (window.innerHeight < ventana) await page.viewport(window.innerWidth, ventana);
   const ancho = window.innerWidth;
@@ -39,6 +53,7 @@ export async function foto(): Promise<Foto> {
     }
     tramo.remove();
   }
+  comprobarColoresForzados();
   const { data } = lienzo.getImageData(0, 0, ancho, alto);
   return {
     ancho,
