@@ -1,10 +1,12 @@
 import type { ReactElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
+import { cdp } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import { corregidas, es } from '../catalogo/textos';
 import { contraste, diferencia, foto, pixelesDe } from '../pruebas/pantalla';
 import { Avatar } from './Avatar';
+import type { AvatarProps } from './Avatar';
 import { AVATARES, type IdDeAvatar } from './avatares';
 import { BandaDeProgreso } from './BandaDeProgreso';
 import { BloqueDeCodigo } from './BloqueDeCodigo';
@@ -95,6 +97,9 @@ const INTERACTIVAS: [string, ReactElement][] = [
   ['bloque de código', <BloqueDeCodigo key="5" codigo="x" etiqueta="x" />],
 ];
 
+/** Todos los tamaños de `Avatar`: si se suma uno y falta acá, no compila. */
+const TAMANOS = { 24: true, 32: true, 48: true, 64: true, 128: true } satisfies Record<NonNullable<AvatarProps['tamano']>, true>;
+
 // Algunas piezas cambian por debajo de 700 px: se mide de los dos lados.
 describe.each(TEMAS.flatMap((tema) => [800, 360].map((ancho) => [tema, ancho] as const)))('en %s, a %i px', (tema, ancho) => {
   beforeEach(async () => {
@@ -108,6 +113,54 @@ describe.each(TEMAS.flatMap((tema) => [800, 360].map((ancho) => [tema, ancho] as
     const parte = container.querySelector(selector);
     expect(parte).not.toBeNull();
     expect(await pixelesDe(parte!)).toBeGreaterThanOrEqual(minimo);
+  });
+
+  it.each(Object.keys(TAMANOS).map(Number) as (keyof typeof TAMANOS)[])('el borde del avatar mide 1 px o más a %i px', async (tamano) => {
+    const { container } = await render(<Avatar id="rana" tamano={tamano} />);
+    const { left, top } = container.querySelector('svg')!.getBoundingClientRect();
+    const placa = container.querySelector<SVGGeometryElement>('[data-parte="placa"]')!;
+    // La medida exacta: a 0,99 px de cada orilla, en las unidades del dibujo, todavía hay borde.
+    const medio = tamano / 2, adentro = 0.99, fondo = tamano - adentro;
+    const hayBorde = ([x, y]: readonly [number, number]) => placa.isPointInStroke(new DOMPoint((x * 64) / tamano, (y * 64) / tamano));
+    expect(([[adentro, medio], [fondo, medio], [medio, adentro], [medio, fondo]] as const).map(hayBorde)).toEqual([true, true, true, true]);
+    // Lo que se ve: un borde más fino se mezcla con lo que tiene al lado, y el píxel de la orilla ya no es de su color.
+    const pantalla = await foto();
+    const borde = getComputedStyle(placa).stroke;
+    const fin = tamano - 1;
+    const orillas = [[0, medio], [fin, medio], [medio, 0], [medio, fin]] as const;
+    expect(orillas.map(([x, y]) => `rgb(${pantalla.color(left + x, top + y).join(', ')})`)).toEqual(orillas.map(() => borde));
+  });
+
+  it.each([['sin desplazar', 0], ['desplazada', 53]])('la captura no cambia los colores de una página cuyo alto tiene decimales: %s', async (_, desplazada) => {
+    await render(<div style={{ height: 553.4, background: 'GrayText', forcedColorAdjust: 'none' }} />);
+    // Lo que hace falta para que la prueba mida algo: una página más alta que la ventana y que lo que dice `scrollHeight`.
+    const { scrollHeight } = document.documentElement;
+    expect(document.body.getBoundingClientRect().bottom).toBeGreaterThan(scrollHeight);
+    expect(scrollHeight).toBeGreaterThan(window.innerHeight);
+    window.scrollTo(0, desplazada);
+    expect(window.scrollY).toBe(desplazada);
+    // `GrayText` es gris, salvo con los colores forzados que simula Chrome. Se mira en dos capturas porque la primera puede romper la siguiente.
+    const forzada = async () => new Set((await foto()).color(10, 10)).size > 1;
+    expect([await forzada(), await forzada()]).toEqual([FORZADOS, FORZADOS]);
+  });
+
+  it('si la captura pierde los colores forzados, falla y lo dice', async () => {
+    // Con un margen negativo la página empieza por encima de 0 y es más alta que la ventana que calcula `foto`.
+    await render(<div style={{ height: 700.4, marginTop: -60.2 }} />);
+    const antes = document.documentElement.outerHTML;
+    try {
+      if (FORZADOS) await expect(foto()).rejects.toThrow('la captura perdió los colores forzados');
+      else await expect(foto()).resolves.toMatchObject({ ancho });
+      expect(document.documentElement.outerHTML).toBe(antes);
+    } finally {
+      // Chrome no los recupera solo: sin esto, fallarían también las pruebas que siguen.
+      const oscuro = matchMedia('(prefers-color-scheme: dark)').matches;
+      if (FORZADOS) await cdp().send('Emulation.setEmulatedMedia', { features: [
+        { name: 'forced-colors', value: 'active' },
+        { name: 'prefers-color-scheme', value: oscuro ? 'dark' : 'light' },
+        { name: 'prefers-reduced-motion', value: 'reduce' },
+      ] });
+    }
   });
 
   it('la opción elegida no se ve como las demás', async () => {

@@ -52,5 +52,6 @@ Las claves quedan fijadas al crear la base. Si las cambiás en `.env`, borrala y
 - **MySQL 9.7.4.1.** Si le preguntás la versión a la base, contesta `9.7.4`: el `.1` es una actualización de seguridad del paquete. Se ve con `docker compose exec db mysqld --version`, que también dice `9.7.4`, y con `docker compose exec db rpm -q mysql-community-server-minimal`, que dice `9.7.4.1`.
 - **La base no se publica** y la aplicación se ve solo desde esta máquina.
 - **La aplicación no corre como administrador** (`root`) dentro del contenedor.
+- **La base tampoco corre como `root`**: arranca como `mysql` y sin permisos de sistema. Los archivos de la base tienen que ser de `mysql`. Si copiás uno que `mysql` no puede leer ni escribir, puede no levantar, o levantar y decir `Tablespace is missing` al usar esa tabla. El motivo sale en `docker compose logs db`.
 
 [Volver a infra](../README.md)

@@ -4,6 +4,8 @@ name: infotest-local
 services:
   db:
     image: mysql:9.7.4.1@sha256:5f4a2cb7e07ec00c119d129fea05b4f6013017ff1967eec9754c33dbb076be96
+    # Sin esto la imagen arranca como root, y necesitaría permisos de sistema para pasar a mysql.
+    user: mysql
     environment:
       MYSQL_DATABASE: infotest
       MYSQL_USER: infotest
@@ -20,6 +22,7 @@ services:
       retries: 5
       start_period: 90s
     security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
 
   app:
     build:
