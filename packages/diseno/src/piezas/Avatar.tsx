@@ -17,9 +17,10 @@ const conocido = (id: unknown) => (typeof id === 'string' && Object.hasOwn(DIBUJ
 export function Avatar({ id, tamano = 48, nombre }: AvatarProps) {
   const dibujo = conocido(id);
   const lectura = nombre ? { role: 'img', 'aria-label': nombre } : { 'aria-hidden': true };
+  // Del borde se ven 1 + ancho / 2 de las 64 unidades: el resto queda recortado. A 24 px, con 2 da 0,75 px y con 10 / 3, 1 px justo.
   return (
     <svg {...lectura} className={estilos.avatar} data-avatar={dibujo} viewBox="0 0 64 64" width={tamano} height={tamano}>
-      <path data-parte="placa" className={estilos.fondo} strokeWidth="2" d="M12 1H63V52L52 63H1V12z" />
+      <path data-parte="placa" className={estilos.fondo} strokeWidth={tamano === 24 ? 10 / 3 : 2} d="M12 1H63V52L52 63H1V12z" />
       <g data-parte="figura">{DIBUJOS[dibujo]}</g>
     </svg>
   );
