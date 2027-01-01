@@ -1,0 +1,8 @@
+# CodeQL no conoce JdbcClient, de Spring: sin esto, no ve una inyección SQL ahí.
+name: infotest/jdbc-client
+version: 0.0.1
+library: true
+extensionTargets:
+  codeql/java-all: "*"
+dataExtensions:
+  - models/*.yml

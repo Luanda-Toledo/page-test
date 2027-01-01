@@ -1,0 +1,16 @@
+# Avisa con un PR cuando sale una imagen nueva de Java para el backend. No mira nada más.
+# Es a propósito: ver docs/controles.md
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /infra/local
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: eclipse-temurin
+    ignore:
+      # Pasar a otra versión mayor de Java es una decisión, no una actualización.
+      - dependency-name: eclipse-temurin
+        update-types: [version-update:semver-major]
+    commit-message:
+      prefix: chore(MONO-3)
