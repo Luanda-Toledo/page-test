@@ -1,9 +1,8 @@
 # Controles automáticos en cada PR, con GitHub Actions
 
-- **Estado:** propuesta
+- **Estado:** aceptada
 - **Fecha:** 2026-12-26
 - **Quién decidió:** la dueña del proyecto pidió que pruebas, cobertura, análisis de código, librerías y claves frenen el PR
-- **Motivos:** falta que confirme las herramientas, los mínimos y el texto
 - **Tarea:** MONO-3, su código en el plan del proyecto
 
 ## Problema
@@ -24,10 +23,10 @@ Hasta ahora cada control se corría a mano. Si alguien se olvidaba, un error pod
 
 - **Un solo control obligatorio**, `Controles`, que exige que todos los demás hayan pasado. Los controles se pueden cambiar sin tocar la configuración de GitHub.
 - **Corren todos siempre.** Correr solo los de la carpeta que cambió ahorra minutos, que en un repo público son gratis, y suma casos en los que un control no corre y nadie se entera.
-- **Cobertura mínima de 80 %** en líneas y en ramas. No cuenta la clase que arranca Spring, porque daría un porcentaje sin sentido.
-- **Una consulta a la base armada pegando texto frena.** En la prueba, las reglas por defecto de CodeQL vieron una de cuatro. Con las extendidas y una regla propia para `JdbcClient`, de Spring, se vieron las cuatro. A cambio, puede haber más falsas alarmas.
+- **Cobertura mínima de 80 %** en líneas y en ramas. Si baja, frena. No cuenta la clase que arranca Spring, porque daría un porcentaje sin sentido.
+- **Cualquier aviso del análisis de código frena.** Eso incluye una consulta a la base armada pegando texto. En la prueba, las reglas por defecto de CodeQL vieron una de cuatro. Con las extendidas y una regla propia para `JdbcClient`, de Spring, se vieron las cuatro. A cambio, puede haber más falsas alarmas.
 - **Cualquier falla conocida de una librería frena**, sin importar la gravedad. Una excepción se escribe con motivo y vencimiento.
-- **`legacy/` avisa y no frena** en librerías y código. Frenar por algo que no se puede arreglar dejaría todo en rojo hasta retirarlo.
+- **`legacy/` avisa y no frena** en librerías y código. Frenar por algo que no se puede arreglar dejaría todo en rojo hasta retirarlo. Una clave expuesta sí frena, también ahí.
 - **Dependabot abre PR solo para la imagen de Java del backend**, una vez por semana y sin cambiar de versión mayor. Para lo demás no está activado: en `legacy/` podría proponer actualizar el conector, y con eso nadie podría iniciar sesión.
 - **Versiones fijas:** las acciones por su commit, las imágenes por su `sha256` y Node por su número. **Chrome no:** se usa el que trae la máquina de GitHub, y una versión nueva puede cambiar el resultado de las pruebas de diseño.
 

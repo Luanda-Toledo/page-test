@@ -1,6 +1,6 @@
 # Controles automáticos
 
-En cada PR hacia `master`, y en cada cambio que entra a `master`, GitHub corre los controles de [`controles.yml`](../.github/workflows/controles.yml). Si uno falla, el último, **Controles**, queda en rojo. Es el que hay que marcar como obligatorio en la configuración de GitHub: hasta que eso se haga, avisa pero no impide mergear.
+En cada PR hacia `master`, y en cada cambio que entra a `master`, GitHub corre los controles de [`controles.yml`](../.github/workflows/controles.yml). Si uno falla, el último, **Controles**, queda en rojo. Por ahora avisa, pero no impide mergear: [falta marcarlo como obligatorio](#configuración-de-github).
 
 El porqué de cada herramienta está en [su decisión](decisiones/2026-12-26-controles-automaticos.md).
 
@@ -36,6 +36,19 @@ Una vez por semana, Dependabot mira si hay una imagen nueva de `eclipse-temurin`
 - **No propone pasar a otra versión mayor de Java**, por ejemplo de 25 a 26.
 - **No mira lo demás:** la imagen de Maven, MySQL, las librerías, las acciones de GitHub ni `legacy/`.
 - **Los PR salen a nombre de `dependabot[bot]`**, no de una persona.
+
+## Configuración de GitHub
+
+Esto no está en los archivos del repo: se cambia en **Settings**.
+
+**Ya está:**
+
+- Los controles de un PR de cualquier persona externa esperan la aprobación de la dueña del repo.
+- Los controles tienen permiso de solo lectura, salvo que un job pida otro. No pueden crear ni aprobar un PR.
+- GitHub busca claves en el repo (**Secret Protection**) y frena las que reconoce antes de que se suban (**Push protection**).
+- Los avisos de Dependabot están prendidos. Sus PR de seguridad (**security updates**) están apagados, por lo que se explica en [`legacy/`](#qué-pasa-con-legacy).
+
+**Falta:** hacer obligatorio **Controles** en la regla de `master`, después de la primera corrida en verde.
 
 ## Correrlos en tu máquina
 
