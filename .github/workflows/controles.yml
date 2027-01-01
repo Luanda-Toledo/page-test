@@ -45,8 +45,10 @@ jobs:
       # El pom.xml puede saltear pruebas o cobertura y terminar en verde, aunque el comando diga lo contrario.
       - name: Exigir que las pruebas y la cobertura hayan corrido
         run: |
-          grep -E 'Tests run: [1-9][0-9]*, Failures: 0, Errors: 0, Skipped: [0-9]+$' "$RUNNER_TEMP/maven.txt" \
-            || { echo '::error::Las pruebas no corrieron o alguna falló.'; exit 1; }
+          # $2 son las pruebas y $8 las salteadas: con todas en @Disabled, Maven también termina en verde.
+          awk -F '[:,] *' '/Tests run: [0-9]+, Failures: 0, Errors: 0, Skipped: [0-9]+$/ { print; if ($2 + 0 > $8 + 0) bien = 1 }
+            END { exit !bien }' "$RUNNER_TEMP/maven.txt" \
+            || { echo '::error::No corrió ninguna prueba o alguna falló.'; exit 1; }
           grep -F 'All coverage checks have been met.' "$RUNNER_TEMP/maven.txt" \
             || { echo '::error::La cobertura no se controló.'; exit 1; }
 

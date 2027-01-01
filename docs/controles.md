@@ -8,7 +8,7 @@ El porqué de cada herramienta está en [su decisión](decisiones/2026-12-26-con
 
 | Control | Falla si |
 |---|---|
-| Backend, pruebas y cobertura | No compila, una prueba falla, las pruebas o la cobertura no corrieron, o la cobertura baja de 80 % en líneas o en ramas |
+| Backend, pruebas y cobertura | No compila, una prueba falla, no corrió ninguna, la cobertura no se controló, o la cobertura baja de 80 % en líneas o en ramas |
 | Diseño, pruebas y cobertura | Falla algo de `npm run comprobar`: [la lista](../packages/diseno/README.md#controles) |
 | Datos iniciales | Las preguntas o los enlaces tienen un [error de forma](../services/contenido-inicial/README.md#comprobar-los-datos) |
 | Análisis de código | CodeQL encuentra un problema de seguridad en Java, JavaScript, TypeScript o estos mismos controles. Por ejemplo, una consulta a la base armada pegando texto (**inyección SQL**) |
@@ -48,7 +48,12 @@ Esto no está en los archivos del repo: se cambia en **Settings**.
 - GitHub busca claves en el repo (**Secret Protection**) y frena las que reconoce antes de que se suban (**Push protection**).
 - Los avisos de Dependabot están prendidos. Sus PR de seguridad (**security updates**) están apagados, por lo que se explica en [`legacy/`](#qué-pasa-con-legacy).
 
-**Falta:** hacer obligatorio **Controles** en la regla de `master`, después de la primera corrida en verde.
+**Falta**, en la regla de `master` y después de la primera corrida en verde:
+
+- Hacer obligatorio **Controles**, con origen **GitHub Actions**. Así no sirve un resultado con el mismo nombre que mande otra aplicación.
+- Comprobar que la lista de excepciones (**Bypass list**) esté vacía.
+
+**No activar** el **Default setup** de CodeQL: choca con el análisis de código que ya corre en estos controles.
 
 ## Correrlos en tu máquina
 
@@ -60,7 +65,7 @@ Con Docker abierto, desde la carpeta principal del repo, en PowerShell. No hace 
 docker run --rm -v "${PWD}/services/monolito:/src" -w /src maven:3.9.16-eclipse-temurin-25 mvn -B -ntp clean verify "-DfailIfNoTests=true" "-DskipTests=false" "-Dmaven.test.skip=false" "-Djacoco.skip=false"
 ```
 
-Al final tiene que decir `Tests run` con un número mayor que 0 y `All coverage checks have been met`. Si falta alguna de las dos, en GitHub falla aunque diga `BUILD SUCCESS`.
+Al final tiene que decir `Tests run` con un número mayor que el de `Skipped`, que son las salteadas, y `All coverage checks have been met`. Si falta alguna de las dos, en GitHub falla aunque diga `BUILD SUCCESS`.
 
 **Diseño y datos.** Necesitan [Node](../packages/diseno/README.md#ver-el-catálogo), y el de diseño, también Chrome.
 
@@ -113,6 +118,7 @@ En el PR, abrí el control en rojo y leé el final del paso que falló.
 - CodeQL y gitleaks reconocen problemas y formas conocidas. Una contraseña corta y común, escrita en el código, puede pasar.
 - CodeQL no trae la forma nueva de Spring de consultar la base, `JdbcClient`. Se la enseñamos en [`jdbc-client.yml`](../.github/codeql/extensions/jdbc-client/models/jdbc-client.yml). Si se empieza a usar otra librería para consultar la base, hay que probar que la vea.
 - OSV-Scanner revisa librerías, no el contenido de las imágenes de Docker.
+- No hay una corrida semanal. Una falla de librería publicada hoy se ve recién en el próximo PR o cambio en `master`. Los avisos de Dependabot no lo cubren del todo: no ven las versiones que pone Spring Boot.
 - La cobertura dice qué se recorrió, no si la prueba comprueba lo correcto.
 - El arranque con la base de datos: se prueba con [Docker](../infra/local/README.md).
 

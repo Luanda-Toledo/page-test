@@ -17,7 +17,7 @@ Hasta ahora cada control se corría a mano. Si alguien se olvidaba, un error pod
 | Cobertura del backend | [JaCoCo](https://www.jacoco.org/jacoco/), dentro de Maven | Un servicio que muestre el porcentaje: pide otra cuenta |
 | Análisis de código | [CodeQL](https://codeql.github.com/docs/), de GitHub, con sus reglas de seguridad extendidas | SonarQube Cloud: pide otra cuenta |
 | Librerías | [OSV-Scanner](https://google.github.io/osv-scanner/), con la lista completa que arma Maven | La revisión de dependencias de GitHub: por defecto, para Maven lee solo el `pom.xml`, donde no están las versiones que pone Spring Boot |
-| Claves | [gitleaks](https://github.com/gitleaks/gitleaks), sobre los commits nuevos | El [freno de GitHub al subir](https://docs.github.com/en/code-security/concepts/secret-security/push-protection): conviene activarlo también, pero no es un control del PR |
+| Claves | [gitleaks](https://github.com/gitleaks/gitleaks), sobre los commits nuevos | El [freno de GitHub al subir](https://docs.github.com/en/code-security/concepts/secret-security/push-protection): está activado como complemento, pero no es un control del PR |
 
 ## Decisión
 
